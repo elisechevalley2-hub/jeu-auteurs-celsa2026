@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeu des auteurs CELSA</title>
-<meta name="claude:search" content="Jeu de révision en trois niveaux pour mémoriser les auteurs de sciences humaines et de communication, leurs ouvrages et leurs thèses, par thème. Niveau 1 : relier auteurs et thèses puis choisir l'auteur d'une thèse ; niveau 2 : taper l'auteur ou l'ouvrage ; niveau 3 : taper les deux, avec correction de l'orthographe. Tableau de bord clair avec cartes de couleur pervenche, citron vert, rose et lavande, sur fond bleu nuit pour le texte.">
+<meta name="claude:search" content="Outil de révision en cinq niveaux pour le concours CELSA : reconnaître, restituer et maîtriser les auteurs, ouvrages, dates et thèses des sciences de l'information et de la communication, appliquer les théories à des campagnes réelles et distinguer des auteurs proches. Banque de fiches avec références exactes des bibliographies CELSA et Cours Tocqueville, suivi par compétence et profils séparés. Cartes pastel et texte bleu nuit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +18,25 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 .pill{min-height:54px;border-radius:16px;border:0;background:var(--btn);color:var(--btnInk);font-weight:700;padding:0 26px;width:100%;transition:transform .1s,opacity .2s}
 .pill:active{transform:scale(.98)}.pill.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--hair)}.pill:disabled{opacity:.35;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--peach:#FFE3C7}
+.b-both{background:var(--navy);color:#fff}.b-p{background:var(--bg);color:var(--ink)}
+.cg{margin-bottom:8px}.cgl{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.lv{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:820px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.lv{grid-template-columns:minmax(0,1fr)}}
+.opt.miss{border-style:dashed;border-color:var(--ok)}
+.case{background:var(--sky);color:var(--navy);border-radius:22px;padding:20px;margin-bottom:16px}.case p{margin:8px 0 0;font-size:17px;font-weight:600;line-height:1.45}.case .tag{background:#ffffffa6;color:var(--navy)}
+.ta{width:100%;padding:12px 16px;border-radius:16px;border:2px solid var(--hair);background:var(--bg);font:inherit;font-size:16px;resize:vertical}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.du{border-radius:20px;padding:14px;color:var(--navy);display:grid;gap:4px;justify-items:start}.du small{font-size:13px}.vs{font-weight:800;color:var(--soft)}
+.st5{align-items:center;flex-wrap:wrap;cursor:default}.st5 small{display:block}.ab{display:flex;gap:6px;flex:none}
+.abt{min-height:40px;border-radius:12px;border:1.5px solid var(--hair);background:var(--card);padding:0 12px;font-weight:700;font-size:14px}.abt.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.card2{display:grid;gap:4px;justify-items:start;text-align:left;border:2px solid var(--hair);border-radius:20px;padding:14px;background:var(--card);color:var(--ink)}
+.card2 small{color:var(--soft);font-size:12.5px}.card2 .bd{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--hair)}.dots i.d1{background:#ffd27a}.dots i.d2{background:#5fcf98}.dots i.dk{background:#f09aa6}
+.fh{display:flex;gap:14px;align-items:center}.fh h2{font-size:26px}
+.box{border-radius:18px;padding:14px 16px;margin:8px 0;color:var(--navy)}.box p{margin:6px 0 0}
+.ul{margin:0;padding-left:20px}.ul li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -108,116 +127,482 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 </style>
 <script>
 {
-const N={distance:'Distance',suspicion:'Suspicion',image:'Image',verite:'Vérité',desir:'Désir',attention:'Attention',influence:'Influence',silence:'Silence',crise:'La crise',transparence:'Transparence',nostalgie:'Nostalgie',vitesse:'Vitesse',theories:'Théories de la com'};
+const N={distance:"Distance",suspicion:"Suspicion",image:"Image",verite:"Vérité",desir:"Désir",attention:"Attention",influence:"Influence",silence:"Silence",crise:"La crise",transparence:"Transparence",nostalgie:"Nostalgie",vitesse:"Vitesse",marque:"Marque et consommation",theories:"Théories de la com"};
+// Champs : a auteur(s), k noms acceptés, o titre exact, typ type de texte, dates [[année, nature]],
+// bib citations exactes par source (c = CELSA commune, m = CELSA parcours Marque, t = Cours Tocqueville),
+// cat bib | cours | opt, pr priorité 1-3, t thèse, cs concepts, dom domaine, ex exemples {f fait, an analyse, mob mobilisation, lim limite},
+// n notions, av point à vérifier, alt variantes acceptées du MÊME titre.
 const B=[
-// Bibliographie CELSA (c) et Cours Tocqueville (t)
-{id:'aimbilliet',p:'gt',a:'Aïm et Billiet',k:['Aïm','Aim','Billiet'],o:'Communication',y:2020,d:'2020',t:"Communiquer n'est pas transmettre une information : c'est produire du sens ensemble, à travers des médiations, des dispositifs et des rapports de pouvoir.",i:["Le manuel de référence des enseignants du CELSA, chez Dunod."],n:['theories']},
-{id:'barthes',p:'gt',a:'Roland Barthes',k:['Barthes'],o:'Mythologies',y:1957,d:'1957',t:"La culture de masse fait passer l'histoire pour la nature : ce qui est construit et idéologique se présente comme évident.",i:["La DS Citroën présentée comme un objet tombé du ciel, presque sacré.","Le soldat noir qui salue le drapeau français en couverture de Paris Match.","Volkswagen vantait un « Clean Diesel », deux idées contradictoires réunies, jusqu'au Dieselgate (2015).","Perrier et Nestlé Waters (depuis janvier 2024) : des eaux traitées vendues comme « minérales naturelles ».","Patagonia, « Don't Buy This Jacket » (2011) : la marque se forge une image responsable par son discours."],n:['suspicion','verite','crise','distance']},
-{id:'barthes2',a:'Roland Barthes',k:['Barthes'],o:"Rhétorique de l'image",y:1964,d:'1964 (Communications n°4)',t:"Une affiche publicitaire ne se contente pas de montrer : elle suggère un sens second, culturel, qui fait vendre plus que l'objet.",i:["Une publicité Panzani : pâtes, tomate, oignon dans un filet, sur fond rouge… et l'« italianité » qui en surgit.","American Eagle, « Sydney Sweeney Has Great Jeans » (2025) : beaucoup entendent « genes », et la pub est accusée de connotations raciales."],n:['image']},
-{id:'barthes3',p:'k',a:'Roland Barthes',k:['Barthes'],o:"L'Aventure sémiologique",y:1985,d:'1985',t:"Tout objet social peut se lire comme un langage : derrière l'usage, il y a un sens à décoder.",i:["Bibliographie parcours Marque : les textes de méthode du sémiologue des Mythologies."],n:['image']},
-{id:'baud1',p:'kt',a:'Jean Baudrillard',k:['Baudrillard'],o:'Le Système des objets',y:1968,d:'1968',t:"On n'achète pas un usage mais une place dans un code de signes : chaque objet vaut par la différence qu'il marque.",i:["Supreme × Louis Vuitton (juin 2017) : files d'attente et revente immédiate, on achète la différence que le logo affiche."],n:['desir']},
-{id:'baudconso',p:'k',a:'Jean Baudrillard',k:['Baudrillard'],o:'La Société de consommation',y:1970,d:'1970',t:"Nos besoins ne précèdent pas les produits, ils sont fabriqués par le système : acheter, c'est se classer socialement.",i:["Acheter le dernier iPhone moins pour téléphoner que pour ce qu'il dit de soi.","Volkswagen et le « diesel propre » : un signe vendu à la place d'une réalité (ta dissertation n°3)."],n:['desir']},
-{id:'baud2',a:'Jean Baudrillard',k:['Baudrillard'],o:'Pour une critique de l\'économie politique du signe',alt:['Requiem pour les media','La parole sans réponse'],y:1972,d:'1972 (« Requiem pour les media », sujet 2010)',t:"Les médias parlent sans jamais permettre de répondre : leur pouvoir tient à cette parole à sens unique.",i:["La télévision des années 1970 : un émetteur, des millions de récepteurs muets.","Likes, emojis, commentaires : sont-ce de vraies réponses ?","Une IA qui répond toujours, jusqu'à la limite de ses tokens : est-ce un échange ?","McDonald's lance #McDStories sur Twitter (2012) et le public détourne le hashtag."],n:['attention','silence','theories']},
-{id:'baud3',a:'Jean Baudrillard',k:['Baudrillard'],o:'Simulacres et simulation',alt:['Le Crime parfait'],y:1981,d:'1981',t:"Les copies ne renvoient plus à aucun original : elles finissent par remplacer le réel.",i:["Le pape François en doudoune blanche (mars 2023), image générée par IA qui circule comme une vraie photo.","Lil Miquela, influenceuse virtuelle que le public suit comme une personne réelle."],n:['suspicion','image','nostalgie','verite']},
-{id:'bougnoux',p:'gt',a:'Daniel Bougnoux',k:['Bougnoux'],o:'Introduction aux sciences de la communication',y:2001,d:'2001',t:"La relation l'emporte sur le contenu : on échange d'abord pour faire lien, l'information passe après.",i:["Manuel de la bibliographie commune, recommandé aussi par la prépa."],n:['theories']},
-{id:'cervulle',p:'g',a:'Cervulle et Quemener',k:['Cervulle','Quemener','Quéméner'],o:'Cultural Studies. Théories et méthodes',alt:['Cultural Studies'],y:2018,d:'2018',t:"La culture populaire n'est pas un simple divertissement : c'est un terrain où se jouent et se contestent les rapports de pouvoir (classe, genre, race).",i:["Manuel de la bibliographie commune, dans la lignée de Stuart Hall."],n:['influence','theories']},
-{id:'froissart',p:'g',a:'Pascal Froissart',k:['Froissart'],o:'La Rumeur. Histoire et fantasmes',alt:['La Rumeur'],y:2010,d:'2010',t:"Ce qu'on qualifie ainsi n'est pas une catégorie d'information : c'est une étiquette qui sert à disqualifier une parole non autorisée.",i:["La photo retouchée de Kate Middleton (10 mars 2024), retirée par l'AFP, AP et Reuters, déclenche une vague de rumeurs."],n:['suspicion','verite']},
-{id:'jeanollivier',p:'g',a:'Jeanneret et Ollivier',k:['Jeanneret','Ollivier'],o:"Les Sciences de l'information et de la communication",y:2004,d:'2004 (revue Hermès n°38)',t:"Étudier la communication exige une interdiscipline qui croise technique, langage et société, au-delà des seuls médias.",i:["Le numéro 38 de la revue Hermès (CNRS Éditions), dans la bibliographie commune."],n:['theories']},
-{id:'jeanneret',p:'t',a:'Yves Jeanneret',k:['Jeanneret','Souchier','Ollivier'],o:'Y a-t-il (vraiment) des technologies de l\'information ?',alt:["discours d'escorte",'Y a-t-il vraiment des technologies de l\'information'],y:2007,d:'2007 (avec Souchier : le « discours d\'escorte », 2001, sujet 2021)',t:"Les machines ne transportent pas du sens : elles mettent en forme des écrits que des humains doivent interpréter, et des discours d'accompagnement fabriquent leur valeur.",i:["Sujet d'annales 2021 : les « nouvelles technologies » et les discours qui les accompagnent.","Le gabarit d'un post Instagram décide d'avance de ce que tu peux écrire."],n:['verite','theories']},
-{id:'habermas',p:'g',a:'Jürgen Habermas',k:['Habermas'],o:"L'Espace public",alt:["L'Espace public. Archéologie de la publicité","Théorie de l'agir communicationnel"],y:1962,d:'1962',t:"Rendre public servait à soumettre le pouvoir à la critique : c'est devenu un moyen de fabriquer l'adhésion.",i:["Élisabeth II : aucune interview en soixante-dix ans de règne ; son allocution du 5 avril 2020 porte parce qu'elle est rare.","Pepsi, « Live for Now » avec Kendall Jenner (2017) : une manifestation réduite à une canette."],n:['distance','suspicion','silence','theories']},
-{id:'shall',p:'g',a:'Stuart Hall',k:['Hall','Stuart Hall'],o:'Identités et cultures',alt:['Encoding/Decoding','Codage/décodage','Identités et cultures. Politiques des cultural studies'],y:1973,d:'« Codage/décodage » 1973, recueil 2008',t:"Le sens d'un message n'est pas fixé par celui qui l'émet : il se négocie à la réception, selon la position sociale du public.",i:["Le deinfluencing sur TikTok (2023) : des consommateurs opposent leur lecture à celle des marques.","Bud Light (2023) : une partie du public rejette en bloc le partenariat de la marque.","Dove, publicité Facebook pour un gel douche accusée de racisme (octobre 2017).","Dove, « Real Beauty » (2004) : le même message lu de façons opposées.","Sydney Sweeney nue pour l'appli de paris sportifs Novig (9 septembre 2026) : « une idée amusante » pour elle, une hypersexualisation pour des sportives."],n:['influence','theories']},
-{id:'julliard',p:'g',a:'Julliard et Saemmer',k:['Julliard','Saemmer'],o:'Étudier les communautés interprétatives et émotionnelles',alt:['communautés interprétatives'],y:2022,d:'2022 (Communication & Langages)',t:"Les publics se regroupent en communautés qui partagent une même façon d'interpréter et de ressentir ; pour les étudier, il faut bricoler ses méthodes.",i:["Article de la bibliographie commune sur les « bricolages méthodologiques » pour étudier les publics."],n:['distance','influence']},
-{id:'patrin',p:'g',a:'Patrin, Marti de Montety et Berthelot-Guiet',k:['Patrin','Patrin-Leclère','Marti de Montety','Berthelot-Guiet','Berthelot'],o:'Fin de la publicité ?',y:2014,d:'2014',t:"Moins de publicité visible ne veut pas dire moins de discours de marque : les marques s'infiltrent dans les contenus et la vie quotidienne.",i:["Duolingo annonce la « mort » de sa chouette Duo (février 2025) : des millions de réactions, sans avoir l'air d'une pub."],n:['distance','attention']},
-{id:'wrona',p:'g',a:'Adeline Wrona',k:['Wrona'],o:'Face au portrait. De Sainte-Beuve à Facebook',alt:['Face au portrait'],y:2012,d:'2012',t:"La presse puis les profils numériques fabriquent des figures publiques plus qu'ils ne décrivent des personnes.",i:["Dove, « Real Beauty Sketches » (avril 2013) : un portraitiste dessine des femmes d'après leur propre description, puis celle d'inconnus."],n:['image','distance']},
-{id:'aim',a:'Olivier Aïm',k:['Aïm','Aim'],o:'Les Théories de la surveillance',alt:['Les Théories de la surveillance. Du panoptique aux Surveillance Studies'],y:2020,d:'2020',t:"Le regard qui contrôle n'est plus seulement celui de l'État : il devient diffus, consenti, et chacun observe chacun.",i:["Du panoptique aux Surveillance Studies : une histoire des façons de surveiller."],n:['suspicion']},
-{id:'benjamin',a:'Walter Benjamin',k:['Benjamin'],o:"L'Œuvre d'art à l'époque de sa reproductibilité technique",alt:["L'Œuvre d'art"],y:1935,d:'1935',t:"Copier mécaniquement un chef-d'œuvre lui fait perdre son unicité et son caractère sacré, mais le rend accessible à tous.",i:["Le sac Birkin d'Hermès, absent du site, obtenu après une relation avec un vendeur : on achète l'accès autant que l'objet.","Jacquemus (2023) : des sacs Le Bambino géants en images de synthèse dans les rues de Paris, que beaucoup croient réels."],n:['distance','image','attention']},
-{id:'winkin',p:'t',a:'Yves Winkin',k:['Winkin'],o:'La Nouvelle Communication',alt:['Anthropologie de la communication'],y:1981,d:'1981',t:"Communiquer n'est pas envoyer un message d'un point A à un point B : c'est jouer sa partie dans un orchestre sans chef, selon des règles partagées.",i:["L'école de Palo Alto présentée aux lecteurs français : chacun joue sa partie sans chef d'orchestre."],n:['theories']},
-{id:'dalmeida',p:'t',a:"Nicole d'Almeida",k:["d'Almeida",'Almeida','DAlmeida'],o:'Les Promesses de la communication',y:2006,d:'2006',t:"Les organisations ne font pas qu'informer : elles racontent des engagements qui les obligent et fondent leur légitimité.",i:["Une entreprise qui s'engage publiquement prend le risque d'être jugée sur sa parole."],n:['verite']},
-{id:'fere',p:'k',a:'Julien Féré (dir.)',k:['Féré','Fere'],o:'Les Dessous du marketing et de la communication',alt:['Les Dessous du marketing'],y:2019,d:'2019',t:"Les discours de marque puisent dans des représentations collectives (nature, authenticité, enfance…) qu'on peut repérer et critiquer.",i:["Ouvrage collectif du parcours Marque, sous-titré « Cartographie des imaginaires »."],n:['desir']},
-{id:'publictionnaire',p:'k',a:'Publictionnaire',k:['Publictionnaire'],o:'entrée « Influenceurs »',alt:['Influenceurs','Influenceur'],d:'en ligne',t:"L'influenceur n'est pas un simple relais : c'est une figure construite par les plateformes et les marques, qui monnaie une relation de proximité.",i:["La loi du 9 juin 2023 impose la mention « publicité » ou « collaboration commerciale » aux influenceurs."],n:['influence']},
-{id:'citton',p:'t',a:'Yves Citton',k:['Citton'],o:'Médiarchie',y:2017,d:'2017',t:"Nous ne vivons pas seulement en démocratie : le pouvoir réel passe par les médias, qui conditionnent ce que nous percevons et pensons.",i:["Les journaux des années 1830 qui vendaient l'attention de leurs lecteurs aux annonceurs."],n:['attention']},
-{id:'citton2',a:'Yves Citton',k:['Citton'],o:"Pour une écologie de l'attention",y:2014,d:'2014',t:"Notre capacité à nous concentrer n'est pas un bien individuel à exploiter mais un milieu collectif à protéger.",i:["Le hook des 3 secondes, le scroll infini, les notifications.","Spotify Wrapped : attention portée à l'utilisateur ou captation de ses données ?"],n:['attention']},
-{id:'flichy',p:'t',a:'Patrice Flichy',k:['Flichy'],o:"L'Imaginaire d'internet",y:2001,d:'2001',t:"Le réseau mondial ne s'est pas imposé par la seule technique : des utopies l'ont rendu désirable et ont orienté ses usages.",i:["Une histoire des technologies de l'information et de la place d'internet dans la société."],n:[]},
-{id:'villette',p:'t',a:'Michel Villette',k:['Villette'],o:'Sociologie du conseil en management',y:2003,d:'2003',t:"Les consultants vendent aux dirigeants des méthodes et une légitimité extérieure qui servent à justifier le changement.",i:["Une enquête sur les consultants qui conseillent les entreprises."],n:[]},
-{id:'libaert',a:'Thierry Libaert',k:['Libaert'],o:'La Communication de crise',y:2001,d:'2001',t:"Un accident de réputation se prépare avant, se gère pendant et se répare après : bien conduit, il peut renforcer la confiance.",i:["Tylenol (1982) : Johnson & Johnson retire 31 millions de flacons alors que seuls quelques-uns étaient touchés.","Jaguar, rebranding « Copy Nothing » (novembre 2024) : une nouvelle identité qui déclenche une tempête en ligne."],n:['crise']},
-// Prépa, fiches notions, annales
-{id:'watz',a:'Paul Watzlawick',k:['Watzlawick','Bateson','Beavin','Jackson'],o:'La Réalité de la réalité',alt:['Une logique de la communication'],y:1978,d:'1978 (et Une logique de la communication, 1967)',t:"Ce que nous croyons objectif est construit par nos échanges, et tout comportement, même se taire, envoie un message.",i:["Sujet de prépa : « De toutes les illusions, la plus périlleuse consiste à penser qu'il n'existe qu'une seule réalité. »","Le « vu » sans réponse sur WhatsApp.","Bottega Veneta supprime ses comptes Instagram, Twitter et Facebook (janvier 2021) : le retrait est très commenté."],n:['verite','silence','suspicion','theories']},
-{id:'mcluhan',a:'Marshall McLuhan',k:['McLuhan','Mc Luhan'],o:'Pour comprendre les médias',alt:['La Galaxie Gutenberg'],y:1964,d:'1964 (et La Galaxie Gutenberg, 1962)',t:"C'est la forme d'un support, et non ce qu'il transporte, qui transforme les sociétés ; l'électricité rétrécit le monde.",i:["L'ampoule électrique, média sans contenu qui change pourtant nos vies.","TikTok et ses vidéos de 15 secondes.","Une polémique de marque qui fait le tour du monde en quelques heures."],n:['distance','theories']},
-{id:'wolton',a:'Dominique Wolton',k:['Wolton'],o:"Informer n'est pas communiquer",alt:['Il faut sauver la communication','Penser la communication'],y:2009,d:'2009',t:"Échanger toujours plus de messages rend l'autre plus visible dans sa différence : se comprendre reste l'exception, il faut négocier une cohabitation.",i:["Une publicité mondiale, diffusée partout en même temps, mal comprise dans un pays à cause de la culture.","McDonald's Brésil sépare ses deux arches en mars 2020.","Coca-Cola espace les lettres de son nom à Times Square (mars 2020)."],n:['distance','theories']},
-{id:'cochoy',a:'Franck Cochoy',k:['Cochoy'],o:"De la curiosité. L'art de la séduction marchande",alt:['De la curiosité','Une histoire du marketing','Une sociologie du packaging'],y:2011,d:'2011',t:"Le commerce séduit en cachant plutôt qu'en montrant : il fait naître l'envie de savoir ce qu'il y a derrière.",i:["Les affiches Myriam pour l'afficheur Avenir (1981) : « Le 2 septembre, j'enlève le haut ».","Usinage contre butinage : faire ses courses ou faire du shopping.","Le conte de Barbe Bleue et la porte qu'il ne faut pas ouvrir."],n:['desir']},
-{id:'debord',a:'Guy Debord',k:['Debord'],o:'La Société du spectacle',y:1967,d:'1967',t:"La vie vécue est remplacée par sa représentation : les rapports entre les gens passent par des images.",i:["Intermarché et les « émeutes du Nutella » (janvier 2018).","Macron, allocution du 16 mars 2020 : « Nous sommes en guerre »."],n:['image','crise']},
-{id:'bourdieu',a:'Pierre Bourdieu',k:['Bourdieu'],o:'La Distinction',y:1979,d:'1979',t:"Les goûts paraissent personnels mais sont des marqueurs de classe : les dominants montrent qu'ils sont loin de la nécessité.",i:["Le « quiet luxury » popularisé par Succession (2023) : casquette Loro Piana sans logo, sac Burberry trop visible moqué."],n:['distance','silence']},
-{id:'goffman',a:'Erving Goffman',k:['Goffman'],o:'La Mise en scène de la vie quotidienne',alt:["Les Rites d'interaction"],y:1956,d:'1956 (et Les Rites d\'interaction, 1967)',t:"La vie sociale est un théâtre avec ses coulisses : chacun joue un rôle et protège la « face » qu'il montre aux autres.",i:["Une boutique Hermès comme mise en scène.","BeReal : la spontanéité imposée reste une mise en scène.","Balenciaga, campagne « Gift Shop » (novembre 2022) : retrait, excuses, la marque tente de sauver la face."],n:['image','transparence','crise']},
-{id:'lipo',a:'Gilles Lipovetsky',k:['Lipovetsky'],o:'Le Bonheur paradoxal',alt:["L'Ère du vide","L'Empire de l'éphémère"],y:2006,d:'2006',t:"L'hyperconsommateur cherche son épanouissement dans l'achat, mais plus il consomme, plus il se sent insatisfait.",i:["La marque doit donner sans combler : le désir vit du manque."],n:['desir','influence']},
-{id:'horton',a:'Horton et Wohl',k:['Horton','Wohl'],o:'Mass Communication and Para-Social Interaction',alt:['Para-Social Interaction'],y:1956,d:'1956',t:"Le public noue avec les personnes médiatiques une intimité à sens unique, qui donne l'illusion d'une relation réciproque.",i:["Une influenceuse que je suis depuis des années me semble une amie, mais elle ne sait pas que j'existe."],n:['distance','influence']},
-{id:'ethall',a:'Edward T. Hall',k:['Hall','Edward Hall'],o:'La Dimension cachée',y:1966,d:'1966',t:"L'espace entre les corps est un langage silencieux, codé différemment selon les cultures.",i:["On ne se tient pas aussi près de quelqu'un partout dans le monde."],n:['distance']},
-{id:'virilio',a:'Paul Virilio',k:['Virilio'],o:"L'Inertie polaire",alt:['Vitesse et politique'],y:1990,d:'1990',t:"La vitesse des télécommunications abolit l'étendue : on peut être partout sans bouger.",i:["Visio, livraison, streaming : tout vient à nous sans que nous bougions."],n:['distance','vitesse']},
-{id:'durkheim',a:'Émile Durkheim',k:['Durkheim'],o:'Les Formes élémentaires de la vie religieuse',alt:['Les Formes élémentaires'],y:1912,d:'1912',t:"Le sacré naît de la séparation d'avec le profane, et ce que le groupe vénère, c'est lui-même.",i:["L'opposition du sacré et du profane."],n:['distance','verite']},
-{id:'boltanski',a:'Luc Boltanski',k:['Boltanski'],o:'La Souffrance à distance',y:1993,d:'1993',t:"Le spectateur du malheur lointain, vu à la télévision, est tenu moralement sans pouvoir agir : comment transformer la pitié en engagement ?",i:["Les images d'une guerre lointaine au journal télévisé."],n:['distance']},
-{id:'morin',a:'Edgar Morin',k:['Morin'],o:'Pour une crisologie',alt:["L'Esprit du temps","La Rumeur d'Orléans"],y:1976,d:'1976 (Communications n°25)',t:"Quand un système se dérègle, il révèle ce qui était caché et peut être poussé à se réinventer : le moment critique n'est pas que destruction.",i:["Après 1982, Tylenol invente l'emballage scellé, devenu la norme."],n:['crise']},
-{id:'foucault',a:'Michel Foucault',k:['Foucault'],o:'Surveiller et punir',alt:["L'Ordre du discours"],y:1975,d:'1975 (et L\'Ordre du discours, 1970, sujet 2014)',t:"Le pouvoir moderne ne châtie plus les corps en public : il les observe et les normalise, jusqu'à ce que chacun se contrôle lui-même.",i:["Une tour centrale d'où un gardien peut tout voir sans être vu."],n:['suspicion','transparence']},
-{id:'han',a:'Byung-Chul Han',k:['Han','Byung-Chul Han'],o:'La Société de la transparence',y:2012,d:'2012',t:"L'exigence de tout montrer n'apporte pas la confiance : elle installe le contrôle et nourrit la défiance.",i:["Burger King, « Moldy Whopper » (février 2020) : la marque montre son burger qui moisit pendant 34 jours.","Everlane et sa « Radical Transparency »."],n:['suspicion','transparence']},
-{id:'sarraute',a:'Nathalie Sarraute',k:['Sarraute'],o:"L'Ère du soupçon",y:1956,d:'1956',t:"Le lecteur moderne ne croit plus aux personnages : le roman doit douter de ses propres conventions.",i:["Le roman ne peut plus faire comme si ses personnages étaient réels."],n:['suspicion']},
-{id:'debray',a:'Régis Debray',k:['Debray'],o:"Vie et mort de l'image",y:1992,d:'1992',t:"Chaque époque transmet ses représentations visuelles selon un régime lié à ses techniques : logosphère, graphosphère, vidéosphère.",i:["À Rome, les imagines étaient les masques de cire des ancêtres."],n:['image']},
-{id:'sontag',a:'Susan Sontag',k:['Sontag'],o:'Devant la douleur des autres',y:2003,d:'2003',t:"Montrer des victimes ne suffit pas à faire comprendre ni agir : la répétition des images peut aussi anesthésier le regard.",i:["Le décret de 2017 impose la mention « photographie retouchée » sur certaines publicités."],n:['image']},
-{id:'arendt',a:'Hannah Arendt',k:['Arendt'],o:'La Crise de la culture',alt:['Vérité et politique',"La crise de l'éducation"],y:1961,d:'1961',t:"Quand les repères s'effondrent, il faut juger par soi-même : les réponses toutes faites rendent la situation catastrophique. Et les faits sont fragiles face au mensonge organisé.",i:["Le mouvement lycéen de l'automne 2026.","Le bus Vote Leave et ses « £350 million a week » (2016).","Les Décodeurs du Monde (2014) : la vérification des faits devient un format.","Messages antisémites de 2013 attribués à Jordan Bardella, révélés par Mediapart fin septembre 2026 : il dément et porte plainte en diffamation. Crise pour les uns, pas pour les autres."],n:['crise','verite']},
-{id:'bernays',a:'Edward Bernays',k:['Bernays'],o:'Propaganda',y:1928,d:'1928',t:"On peut fabriquer le consentement des masses en orientant leurs désirs inconscients : c'est le métier des relations publiques.",i:["« Torches of Freedom » (31 mars 1929) : des femmes défilent cigarette à la main sur la Cinquième Avenue."],n:['desir','influence']},
-{id:'girard',a:'René Girard',k:['Girard'],o:'Mensonge romantique et vérité romanesque',y:1961,d:'1961',t:"Nous ne désirons jamais seuls : nous désirons ce que désire un modèle que nous imitons.",i:["Marilyn Monroe dit dormir avec quelques gouttes de Chanel N°5 (1952)."],n:['desir','influence']},
-{id:'netflix',a:'Gomez-Uribe et Hunt',k:['Gomez-Uribe','Gomez','Hunt'],o:'The Netflix Recommender System',y:2015,d:'2015',t:"L'essentiel de ce que nous choisissons de regarder nous a d'abord été proposé par une machine.",i:["Les algorithmes de recommandation face à l'hyperchoix."],n:['desir']},
-{id:'simon',a:'Herbert Simon',k:['Simon'],o:'Designing Organizations for an Information-Rich World',alt:['Designing Organizations'],y:1971,d:'1971',t:"L'abondance d'information crée une pénurie de ce qui permet de la recevoir.",i:["Patrick Le Lay (TF1, 2004) : vendre à Coca-Cola « du temps de cerveau humain disponible »."],n:['attention']},
-{id:'bronner',a:'Gérald Bronner',k:['Bronner'],o:'Apocalypse cognitive',y:2021,d:'2021',t:"Le temps de cerveau libéré par la technique est capté par des écrans qui flattent nos biais cognitifs.",i:["Notifications et défilement infini exploitent nos biais cognitifs."],n:['attention']},
-{id:'rosa',a:'Hartmut Rosa',k:['Rosa'],o:'Accélération',alt:['Accélération. Une critique sociale du temps'],y:2010,d:'2010 (sujet 2012)',t:"La modernité s'emballe (techniques, changement social, rythme de vie) et ce mouvement nous aliène au monde.",i:["Les technologies de communication mettent chacun, à tout instant, en contact avec n'importe qui."],n:['vitesse','attention']},
-{id:'dayan',a:'Dayan et Katz',k:['Dayan','Katz'],o:'La Télévision cérémonielle',y:1992,d:'1992 (trad. 1996)',t:"Certains événements retransmis en direct suspendent la vie ordinaire et rassemblent une société comme un rituel.",i:["Le couronnement d'Élisabeth II (2 juin 1953), premier couronnement retransmis à la télévision."],n:['attention','silence']},
-{id:'wu',a:'Tim Wu',k:['Wu','Tim Wu'],o:'The Attention Merchants',y:2016,d:'2016',t:"Les médias gratuits ne vendent pas des contenus : ils revendent notre temps de cerveau aux annonceurs.",i:["Apple, « 1984 », diffusé une seule fois pendant le Super Bowl (22 janvier 1984)."],n:['attention']},
-{id:'lazarsfeld',a:'Lazarsfeld et Katz',k:['Lazarsfeld','Katz','Berelson','Gaudet'],o:'Personal Influence',alt:["The People's Choice"],y:1955,d:'1955 (et The People\'s Choice, 1944)',t:"Les médias ne touchent pas directement les individus : leur effet passe par des proches qui servent de relais.",i:["Kylie Jenner tweete qu'elle n'ouvre plus Snapchat (21 février 2018) : l'action Snap chute.","Les influenceurs comme leaders d'opinion.","Diesel, « Be a Follower » (février 2019, Publicis Italie) : la marque se moque des influenceurs et célèbre leurs followers."],n:['influence','theories']},
-{id:'kbg',a:'Katz, Blumler et Gurevitch',k:['Blumler','Gurevitch','Katz'],o:'Uses and Gratifications Research',alt:['usages et gratifications'],y:1973,d:'1973',t:"Ce ne sont pas les médias qui agissent sur le public, c'est le public qui se sert des médias selon ses besoins.",i:["On regarde une série pour se détendre, s'informer, ou avoir de quoi parler le lendemain."],n:['influence','theories']},
-{id:'cialdini',a:'Robert Cialdini',k:['Cialdini'],o:'Influence et manipulation',y:1984,d:'1984',t:"Quelques mécanismes psychologiques universels (rareté, preuve sociale, autorité, réciprocité) suffisent à faire dire oui.",i:["Fyre Festival : le 12 décembre 2016, des centaines d'influenceuses publient au même moment un carré orange."],n:['influence']},
-{id:'asch',a:'Solomon Asch',k:['Asch'],o:'Opinions and Social Pressure',y:1955,d:'1955',t:"Face à un groupe unanime, l'individu préfère souvent se conformer plutôt que se fier à ce qu'il voit.",i:["Une expérience de lignes à comparer où les autres participants se trompent exprès."],n:['influence']},
-{id:'weber',a:'Max Weber',k:['Weber'],o:'Économie et société',y:1922,d:'1922',t:"On obéit parfois à une personne parce qu'on lui prête des qualités extraordinaires : c'est l'autorité charismatique.",i:["Le pouvoir d'un influenceur ne tient ni à la loi ni à la tradition."],n:['influence']},
-{id:'bloom',a:'Harold Bloom',k:['Bloom'],o:"L'Angoisse de l'influence",y:1973,d:'1973',t:"Tout créateur se construit en luttant contre les maîtres qui l'ont formé.",i:["Chaque poète lutte contre le grand prédécesseur qui l'a formé."],n:['influence']},
-{id:'noelle',a:'Elisabeth Noelle-Neumann',k:['Noelle-Neumann','Noelle','Neumann'],o:'The Spiral of Silence',alt:['Spiral of Silence','spirale du silence'],y:1974,d:'1974',t:"Plus on croit son opinion minoritaire, plus on se tait, ce qui la rend encore plus minoritaire.",i:["#MeToo (octobre 2017) : « briser le silence »."],n:['silence','influence']},
-{id:'lebreton',a:'David Le Breton',k:['Le Breton','Breton','LeBreton'],o:'Du silence',y:1997,d:'1997',t:"Se taire n'est pas un vide : c'est une manière d'être au monde, devenue rare et suspecte dans une société du bruit.",i:["Un anthropologue sur la valeur du silence dans nos sociétés bruyantes."],n:['silence']},
-{id:'shannon',a:'Shannon et Weaver',k:['Shannon','Weaver'],o:'A Mathematical Theory of Communication',alt:['Mathematical Theory of Communication','Théorie mathématique de la communication'],y:1949,d:'1949 (article de Shannon, 1948)',t:"Transmettre, c'est faire passer un signal d'un émetteur à un récepteur en luttant contre le bruit, sans se soucier du sens.",i:["Le schéma de la communication pensé par des ingénieurs des télécommunications."],n:['silence','theories']},
-{id:'lasswell',a:'Harold Lasswell',k:['Lasswell'],o:'The Structure and Function of Communication in Society',alt:['Structure and Function of Communication'],y:1948,d:'1948',t:"Toute communication peut se décrire par une suite de questions : qui dit quoi, par quel canal, à qui, avec quel effet.",i:["Analyser une campagne en cinq questions, de l'émetteur à l'effet."],n:['theories']},
-{id:'wiener',a:'Norbert Wiener',k:['Wiener'],o:'Cybernétique et société',y:1950,d:'1950',t:"Les machines comme les êtres vivants se régulent grâce à l'information qui leur revient de leurs propres actions.",i:["Une référence jugée hors sujet par ton correcteur dans ta copie sur l'attention."],n:['theories']},
-{id:'meadblumer',a:'Mead et Blumer',k:['Blumer','Mead'],o:'Symbolic Interactionism',alt:['interactionnisme symbolique'],y:1969,d:'1969',t:"Nous agissons envers les choses selon le sens qu'elles ont pour nous, et ce sens naît des interactions.",i:["Un même objet n'a pas le même sens selon le groupe qui l'utilise."],n:['theories']},
-{id:'hoggart',a:'Richard Hoggart',k:['Hoggart'],o:'La Culture du pauvre',y:1957,d:'1957 (trad. 1970)',t:"Les classes populaires ne subissent pas passivement la culture de masse : elles la consomment avec distance et ironie.",i:["Regarder une pub d'un œil distrait et ironique."],n:['attention','theories']},
-{id:'certeau',a:'Michel de Certeau',k:['Certeau','de Certeau'],o:"L'Invention du quotidien",y:1980,d:'1980',t:"Le consommateur n'est pas passif : il ruse, détourne et s'approprie ce qu'on lui impose.",i:["Des internautes qui détournent les codes d'une marque en mèmes."],n:['influence','theories']},
-{id:'liebes',a:'Liebes et Katz',k:['Liebes','Katz'],o:'The Export of Meaning',y:1990,d:'1990',t:"Un même programme n'a pas le même sens partout : chaque culture le relit à travers ses propres valeurs.",i:["Dallas vue par des groupes de téléspectateurs de cultures différentes."],n:['distance','theories']},
-{id:'jauss',a:'Hans Robert Jauss',k:['Jauss'],o:'Pour une esthétique de la réception',y:1978,d:'1978 (trad. fr.)',t:"Une œuvre est reçue selon les attentes de son public, et sa valeur tient à l'écart qu'elle crée avec elles.",i:["Un lecteur ne lit jamais un texte vierge : il arrive avec ses attentes."],n:['theories']},
-{id:'eco',a:'Umberto Eco',k:['Eco'],o:'Lector in fabula',y:1979,d:'1979',t:"Un texte ne dit pas tout : il compte sur un lecteur capable de combler ses blancs.",i:["Toute publicité suppose un lecteur qui comprend ses clins d'œil."],n:['theories']},
-{id:'veron',a:'Eliseo Verón',k:['Verón','Veron'],o:'Le contrat de lecture',alt:["L'analyse du contrat de lecture"],y:1985,d:'1985',t:"Un média fidélise moins par ce qu'il dit que par la relation et le ton qu'il installe avec son lecteur.",i:["Le ton d'Innocent face à celui de Chanel."],n:['theories']},
-{id:'davallon',a:'Jean Davallon',k:['Davallon'],o:"L'Exposition à l'œuvre",alt:['La médiation : la communication en procès ?','La médiation'],y:1999,d:'1999 (et « La médiation… », MEI, 2003)',t:"Exposer, c'est construire une rencontre entre un public et des objets : cette médiation produit du sens.",i:["L'exposition « Christian Dior, couturier du rêve » (2017).","La Fondation Louis Vuitton."],n:['theories']},
-{id:'barbero',a:'Jesús Martín-Barbero',k:['Martín-Barbero','Martin-Barbero','Barbero'],o:'Des médias aux médiations',y:1987,d:'1987',t:"Pour comprendre les médias, il faut partir des cultures populaires qui s'approprient leurs messages.",i:["Les telenovelas latino-américaines et leurs publics populaires."],n:['theories']},
-{id:'hermes25',a:'Revue Hermès n°25',k:['Hermès','Hermes'],o:'Le dispositif. Entre usage et concept',alt:['Le dispositif'],y:1999,d:'1999',t:"Un agencement technique cadre les usages sans les déterminer entièrement.",i:["Une revue du CNRS qui fait le point sur un concept venu de Foucault."],n:['theories']},
-{id:'galloway',a:'Alexander Galloway',k:['Galloway'],o:'The Interface Effect',alt:['Protocol'],y:2012,d:'2012 (et Protocol, 2004)',t:"L'écran par lequel on agit n'est pas une fenêtre transparente : il organise ce qu'on peut voir et faire.",i:["Apple, campagne « Privacy. That's iPhone. » (2019).","Les fils infinis d'Instagram et TikTok."],n:['attention','theories']},
-{id:'deleuze',a:'Gilles Deleuze',k:['Deleuze'],o:'Post-scriptum sur les sociétés de contrôle',y:1990,d:'1990',t:"Après l'enfermement des disciplines vient un contrôle continu, à l'air libre, par des codes et des données.",i:["Cambridge Analytica (mars 2018) : des données Facebook utilisées pour cibler des messages politiques."],n:['suspicion','influence','theories']},
-{id:'althusser',a:'Louis Althusser',k:['Althusser'],o:"Idéologie et appareils idéologiques d'État",y:1970,d:'1970',t:"Les institutions nous font croire que nous choisissons librement : elles nous interpellent, et nous nous y reconnaissons.",i:["Une publicité qui t'interpelle par « vous » et te fait te reconnaître."],n:['theories']},
-{id:'mauss',a:'Marcel Mauss',k:['Mauss'],o:'Essai sur le don',y:1925,d:'1925',t:"Donner n'est jamais gratuit : cela crée l'obligation de recevoir et de rendre.",i:["Un cadeau de marque qui oblige un peu celui qui le reçoit."],n:['theories']},
-{id:'enzensberger',a:'Hans Magnus Enzensberger',k:['Enzensberger'],o:'Constituents of a Theory of the Media',alt:['Baukasten zu einer Theorie der Medien'],y:1970,d:'1970',t:"Les médias pourraient devenir émancipateurs si chaque récepteur devenait aussi émetteur.",i:["Le texte auquel répond « Requiem pour les media »."],n:['theories']},
-{id:'fraser',a:'Nancy Fraser',k:['Fraser'],o:'Rethinking the Public Sphere',y:1990,d:'1990',t:"Le débat public n'a jamais été unique : les groupes exclus se forment des contre-publics pour se faire entendre.",i:["Une critique féministe de L'Espace public."],n:['theories']},
-{id:'gramsci',a:'Antonio Gramsci',k:['Gramsci'],o:'Cahiers de prison',y:1930,d:'1930',t:"Le moment critique, c'est quand l'ancien ordre meurt et que le nouveau ne peut pas encore naître.",i:["Les gilets jaunes (à partir de novembre 2018)."],n:['crise']},
-{id:'revault',a:"Myriam Revault d'Allonnes",k:["Revault d'Allonnes",'Revault','Allonnes'],o:'La Crise sans fin',y:2012,d:'2012',t:"Le moment de décision s'est dilué en un état permanent : nous vivons désormais le temps comme une urgence qui ne se résout jamais.",i:["Crise économique, écologique, politique : on parle de crise partout et tout le temps."],n:['crise']},
-{id:'beck',a:'Ulrich Beck',k:['Beck'],o:'La Société du risque',y:1986,d:'1986',t:"Les dangers ne viennent plus de la nature mais du progrès lui-même, et ils reviennent frapper ceux qui les produisent.",i:["Lactalis (décembre 2017) : du lait infantile contaminé à la salmonelle.","Tchernobyl (avril 1986).","La pénurie mondiale de puces électroniques (2021).","Une IA déchiffre en six heures une lettre de 1809 envoyée sur ordre de Napoléon (septembre 2026)."],n:['crise']},
-{id:'rifkin',a:'Jeremy Rifkin',k:['Rifkin'],o:"L'Âge de l'accès",y:2000,d:'2000 (sujet 2011)',t:"Dans la nouvelle économie, on ne possède plus : on paie pour utiliser.",i:["S'abonner à la musique plutôt qu'acheter des disques."],n:[]},
-{id:'serres',a:'Michel Serres',k:['Serres'],o:'Petite Poucette',y:2012,d:'2012 (sujet 2013)',t:"Une génération qui a tout le savoir au bout des doigts oblige à réinventer l'école et la transmission.",i:["Une jeune fille qui envoie des messages avec ses pouces."],n:['vitesse']},
-{id:'zola',a:'Émile Zola',k:['Zola'],o:'Le journal',y:1894,d:'1894 (sujet 2022)',t:"La presse qui court après l'instantané et l'émotion sacrifie la réflexion.",i:["Un texte écrit quelques années avant un retentissant article sur l'affaire Dreyfus."],n:['verite','distance']},
-{id:'cage',a:'John Cage',k:['Cage'],o:"4'33''",alt:['433'],y:1952,d:'1952',t:"Le silence absolu n'existe pas : en ne jouant rien, l'œuvre fait entendre les bruits du monde.",i:["Créé le 29 août 1952 par le pianiste David Tudor, qui ne joue aucune note."],n:['silence']},
-{id:'marinetti',a:'Filippo Tommaso Marinetti',k:['Marinetti'],o:'Manifeste du futurisme',y:1909,d:'1909',t:"La vitesse et la machine sont la beauté nouvelle : il faut rompre avec le passé.",i:["Une automobile rugissante plus belle que la Victoire de Samothrace."],n:['vitesse']}
+// ===== BIBLIOGRAPHIES (CELSA communes + Marque, Cours Tocqueville) =====
+{id:"aimbilliet",a:"Olivier Aïm et Stéphane Billiet",k:["Aïm","Aim","Billiet"],o:"Communication",typ:"manuel",dates:[[2015,"éd. citée par Cours Tocqueville"],[2020,"éd. citée par le CELSA"]],bib:{c:"Paris, Dunod, 2020",t:"Paris, Dunod, 2015"},cat:"bib",pr:1,
+ t:"La communication n'est pas la transmission d'une information d'un point à un autre : c'est un processus social de production de sens, pris dans des médiations, des dispositifs et des rapports de pouvoir.",
+ cs:["médiation","dispositif","production de sens"],dom:"Définitions de base, introduction de toute copie",ex:[],n:["theories"],av:"Thèse résumée à partir de la présentation de l'ouvrage (manuel d'enseignants du CELSA) : à confirmer à la lecture."},
+{id:"barthes",a:"Roland Barthes",k:["Barthes"],o:"Mythologies",typ:"ouvrage (recueil d'essais)",dates:[[1957,"1re publication"],[1970,"éd. Seuil citée par le CELSA et par Cours Tocqueville"]],bib:{c:"Paris, Seuil, 1970",t:"Paris, Seuil, 1970"},cat:"bib",pr:1,
+ t:"Le mythe est une parole qui transforme l'histoire en nature : il fait passer pour évident et naturel ce qui est culturel, construit et idéologique.",
+ cs:["mythe","naturalisation","système sémiologique second","idéologie"],dom:"Publicité, marques, objets de consommation, médias",
+ ex:[{f:"Volkswagen vante aux États-Unis un « Clean Diesel » ; en septembre 2015, l'agence américaine de l'environnement révèle un logiciel qui truque les tests antipollution.",an:"Le slogan associe deux idées contradictoires et les fait paraître évidentes.",mob:"Le mythe naturalise une construction ; la crise éclate quand le réel dément le mythe.",lim:"Barthes analyse le sens ; il n'explique pas les mécanismes industriels et juridiques du scandale."},
+     {f:"Patagonia publie « Don't Buy This Jacket » en pleine page du New York Times, le 25 novembre 2011, jour du Black Friday.",an:"La marque se donne une image responsable par un discours qui semble refuser la vente.",mob:"Mythe de la marque vertueuse : la critique de la consommation devient elle-même un signe de marque.",lim:"Le mythe n'interdit pas que l'engagement soit aussi réel (programmes de réparation) : à discuter."}],
+ n:["suspicion","verite","crise","distance","marque"]},
+{id:"barthes3",a:"Roland Barthes",k:["Barthes"],o:"L'Aventure sémiologique",typ:"recueil de textes (posthume)",dates:[[1985,"1re publication"],[1991,"éd. Points citée par le CELSA"]],bib:{m:"Points, Essais, 1991 [1985]"},cat:"bib",pr:1,
+ t:"La sémiologie lit les objets, les images et les récits de la culture comme des systèmes de signes dont le sens est socialement codé, au-delà de leur fonction apparente.",
+ cs:["signe","code","système","connotation"],dom:"Méthode d'analyse des marques, des objets et des récits",ex:[],n:["image","marque","theories"],av:"Recueil : vérifier le sommaire avant de citer un texte précis de ce volume."},
+{id:"baud1",a:"Jean Baudrillard",k:["Baudrillard"],o:"Le Système des objets",typ:"ouvrage",dates:[[1968,"1re publication (Gallimard), date citée par Cours Tocqueville"],[1986,"éd. Folio citée par le CELSA"]],bib:{m:"Folio, Essais, 1986 [1968]",t:"Paris, Gallimard, 1968"},cat:"bib",pr:1,
+ t:"Les objets ne valent pas par leur usage mais par leur place dans un système de signes : consommer, c'est manipuler des différences codées.",
+ cs:["objet-signe","système","différence marginale","personnalisation"],dom:"Luxe, design, collections, éditions limitées",
+ ex:[{f:"Supreme × Louis Vuitton, collection automne-hiver 2017 : boutiques éphémères ouvertes le 30 juin 2017, files d'attente, quantités limitées, revente immédiate plus chère.",an:"Le produit vaut par la différence que le double logo affiche, plus que par sa fonction.",mob:"L'objet-signe : la valeur tient à la place dans un code de différences.",lim:"Ne dit rien des stratégies de rareté organisées par les marques : à compléter par Cochoy ou Cialdini."}],
+ n:["desir","marque"]},
+{id:"baudconso",a:"Jean Baudrillard",k:["Baudrillard"],o:"La Société de consommation",typ:"ouvrage",dates:[[1970,"1re publication (Denoël)"],[2001,"éd. Folio citée par le CELSA"]],bib:{m:"Folio, Essais, 2001 [1986]"},cat:"bib",pr:1,
+ t:"La consommation n'est pas la satisfaction de besoins préexistants mais une logique sociale de différenciation : les besoins sont produits par le système, et consommer revient à se classer.",
+ cs:["logique de la différenciation","besoins produits","consommation comme langage"],dom:"Consommation, publicité, statut social",
+ ex:[{f:"Patagonia, « Don't Buy This Jacket » (New York Times, 25 novembre 2011).",an:"Même le refus affiché de consommer devient un signe de distinction pour un public éthique.",mob:"La consommation comme système de signes absorbe sa propre critique.",lim:"Réduit l'engagement à un signe ; ne mesure pas les effets réels sur les pratiques."}],
+ n:["desir","marque"],av:"La bibliographie CELSA indique [1986] comme date d'origine alors que l'ouvrage paraît en 1970 : sans doute la date d'une édition de poche. Les deux dates sont gardées."},
+{id:"bougnoux",a:"Daniel Bougnoux",k:["Bougnoux"],o:"Introduction aux sciences de la communication",typ:"ouvrage (introduction)",dates:[[2001,"éd. citée par le CELSA"],[2002,"éd. citée par Cours Tocqueville"]],bib:{c:"Paris, La Découverte, 2001",t:"Paris, La Découverte, 2002"},cat:"bib",pr:1,
+ t:"Communiquer relève d'abord de la relation avant l'information : on échange pour faire lien, et le contenu passe par ce cadre relationnel.",
+ cs:["relation","information","pragmatique"],dom:"Introduction, distinction informer / communiquer",ex:[],n:["theories"],av:"Thèse résumée de mémoire : à confirmer à la lecture de l'ouvrage."},
+{id:"cervulle",a:"Maxime Cervulle et Nelly Quemener",k:["Cervulle","Quemener","Quéméner"],o:"Cultural Studies. Théories et méthodes",alt:["Cultural Studies"],typ:"manuel",dates:[[2018,"éd. citée par le CELSA"]],bib:{c:"Paris, Armand Colin, 2018"},cat:"bib",pr:1,
+ t:"La culture populaire et médiatique n'est pas un simple divertissement : c'est un terrain où se construisent et se contestent les rapports de pouvoir de classe, de genre et de race.",
+ cs:["cultural studies","rapports de pouvoir","culture populaire","représentations"],dom:"Représentations dans la publicité et les médias",
+ ex:[{f:"H&M, janvier 2018 : sur son site britannique, un enfant noir pose avec un sweat « Coolest Monkey in the Jungle » ; l'enseigne retire l'image et s'excuse.",an:"Une image commerciale banale réactive une représentation raciste ancienne.",mob:"La culture marchande est un lieu de rapports de pouvoir sur la représentation.",lim:"N'explique pas à elle seule le processus de décision interne de la marque."}],
+ n:["image","influence","marque"],av:"Thèse résumée à partir du champ couvert par le manuel : à confirmer à la lecture."},
+{id:"froissart",a:"Pascal Froissart",k:["Froissart"],o:"La Rumeur. Histoire et fantasmes",alt:["La Rumeur"],typ:"ouvrage",dates:[[2010,"éd. citée par le CELSA"]],bib:{c:"Paris, Éditions Belin, 2010"},cat:"bib",pr:1,
+ t:"La « rumeur » n'est pas une catégorie d'information objectivable : c'est une étiquette qui disqualifie une parole jugée illégitime, et qui dit la défiance envers les sources autorisées.",
+ cs:["rumeur","disqualification","défiance","sources autorisées"],dom:"Information, réseaux sociaux, communication de crise",
+ ex:[{f:"Le 10 mars 2024, une photo de Kate Middleton publiée pour la fête des Mères britannique est retirée par plusieurs agences, dont l'AFP, AP et Reuters, pour retouche.",an:"Le retrait déclenche une vague d'hypothèses sur son état de santé.",mob:"Ce qu'on appelle rumeur naît de la défiance envers la parole officielle.",lim:"Ne permet pas de trancher la vérité des faits."}],
+ n:["suspicion","verite"]},
+{id:"jeanollivier",a:"Yves Jeanneret et Bruno Ollivier (dir.)",k:["Jeanneret","Ollivier"],o:"Les Sciences de l'information et de la communication",typ:"numéro de revue (Hermès n°38), direction",dates:[[2004,"éd. citée par le CELSA"]],bib:{c:"Hermès, n°38, CNRS Éditions, 2004"},cat:"bib",pr:1,
+ t:"Les sciences de l'information et de la communication forment une interdiscipline qui étudie la communication comme un processus à la fois technique, sémiotique et social, et pas seulement les médias.",
+ cs:["interdiscipline","SIC","savoirs"],dom:"Présenter la discipline à l'oral",ex:[],n:["theories"],av:"Numéro collectif : thèse générale du numéro, à confirmer à la lecture."},
+{id:"habermas",a:"Jürgen Habermas",k:["Habermas"],o:"L'Espace public. Archéologie de la publicité",alt:["L'Espace public"],typ:"ouvrage",dates:[[1962,"1re publication (allemand)"],[1978,"1re traduction française (Payot)"],[1993,"éd. Payot citée par le CELSA"]],bib:{c:"Paris, Payot, 1993 [1962]"},cat:"bib",pr:1,
+ t:"La publicité, d'abord usage public de la raison par des personnes privées pour soumettre le pouvoir à la critique, se « reféodalise » : elle devient une mise en scène qui fabrique l'adhésion.",
+ cs:["espace public","publicité critique","publicité représentative","reféodalisation"],dom:"Communication politique, prise de parole des marques dans le débat public",
+ ex:[{f:"Élisabeth II n'a accordé aucune interview en soixante-dix ans de règne ; son allocution télévisée du 5 avril 2020, pendant le confinement, se conclut par « we will meet again ».",an:"La parole royale porte parce qu'elle est rare et montrée, non discutée.",mob:"La publicité représentative : le pouvoir se montre devant le peuple au lieu de débattre.",lim:"Pensée pour le XVIIIe siècle bourgeois ; voir Fraser pour la critique."},
+     {f:"Pepsi, campagne « Live for Now » : un film où Kendall Jenner tend une canette à un policier pendant une manifestation est mis en ligne le 4 avril 2017 et retiré le lendemain.",an:"La marque s'approprie l'image d'un mouvement de contestation.",mob:"Reféodalisation : la marque transforme un débat public en décor publicitaire.",lim:"Le retrait sous la pression du public montre qu'un espace critique existe encore."}],
+ n:["distance","suspicion","silence","theories"]},
+{id:"shall",a:"Stuart Hall",k:["Hall","Stuart Hall"],o:"Identités et cultures. Politiques des cultural studies",alt:["Identités et cultures"],typ:"recueil de textes traduits (1974-2002)",dates:[[2008,"recueil traduit, éd. citée par le CELSA"]],bib:{c:"Paris, Éditions Amsterdam, 2008"},cat:"bib",pr:1,
+ t:"Les identités ne sont pas des essences mais des positions construites dans la représentation, et la culture est un terrain de lutte pour l'hégémonie, c'est-à-dire pour faire accepter une vision du monde par consentement.",
+ cs:["hégémonie","représentation","identité","articulation"],dom:"Représentation des minorités, contestation des marques",
+ ex:[{f:"Dove, octobre 2017 : une publicité Facebook pour un gel douche, accusée de racisme, est retirée et la marque s'excuse.",an:"Une séquence publicitaire courte est lue comme reprenant une hiérarchie raciale.",mob:"La représentation construit les identités ; le public conteste la vision imposée.",lim:"Ne dit pas comment la marque aurait dû produire autrement."}],
+ n:["influence","image","marque","theories"]},
+{id:"julliard",a:"Virginie Julliard et Alexandra Saemmer",k:["Julliard","Saemmer"],o:"Étudier les communautés interprétatives et émotionnelles. Bricolages méthodologiques",alt:["Étudier les communautés interprétatives et émotionnelles"],typ:"article (Communication & Langages n°212)",dates:[[2022,"éd. citée par le CELSA"]],bib:{c:"Communication & Langages, n°212, 2022"},cat:"bib",pr:1,
+ t:"Les publics se constituent en communautés qui partagent une manière d'interpréter et de ressentir les messages ; les étudier demande de combiner des méthodes.",
+ cs:["communauté interprétative","émotions","méthodes"],dom:"Communautés de marque, fans, réseaux sociaux",
+ ex:[{f:"Glossier, lancée en octobre 2014 à partir du blog Into The Gloss (2010) ; le nettoyant Milky Jelly naît des commentaires des lectrices à un article sur leur nettoyant idéal.",an:"La marque se construit à partir d'une communauté qui partage des goûts et un langage.",mob:"La communauté interprétative produit du sens et même des produits.",lim:"Article méthodologique : il n'analyse pas Glossier."}],
+ n:["distance","influence","marque"],av:"Thèse résumée à partir du titre et de l'objet de l'article : à confirmer à la lecture."},
+{id:"patrin",a:"Valérie Patrin-Leclère, Caroline Marti de Montety et Karine Berthelot-Guiet",k:["Patrin","Patrin-Leclère","Marti de Montety","Berthelot-Guiet","Berthelot"],o:"Fin de la publicité ? Tours et contours de la dépublicitarisation",alt:["Fin de la publicité ?","Fin de la publicité"],typ:"ouvrage collectif",dates:[[2014,"éd. citée par le CELSA"]],bib:{c:"Paris, Le Bord de l'eau, 2014"},cat:"bib",pr:1,
+ t:"La « dépublicitarisation » : les marques effacent les signes reconnaissables de la publicité pour se fondre dans les contenus, les médias et les pratiques, ce qui étend le publicitaire au lieu de le réduire.",
+ cs:["dépublicitarisation","hyperpublicitarisation","contenus de marque"],dom:"Brand content, réseaux sociaux, marques médias",
+ ex:[{f:"Duolingo, février 2025 : la marque annonce sur les réseaux sociaux la « mort » de sa mascotte, la chouette Duo.",an:"Une opération qui n'a pas la forme d'une publicité suscite une conversation massive.",mob:"La marque efface la forme publicitaire pour circuler comme un contenu ordinaire.",lim:"Ne mesure pas l'effet sur l'usage de l'application."}],
+ n:["distance","attention","marque"]},
+{id:"wrona",a:"Adeline Wrona",k:["Wrona"],o:"Face au portrait. De Sainte-Beuve à Facebook",alt:["Face au portrait"],typ:"ouvrage",dates:[[2012,"éd. citée par le CELSA"]],bib:{c:"Paris, Hermann, 2012"},cat:"bib",pr:1,
+ t:"Le portrait médiatique, de la presse du XIXe siècle aux profils numériques, ne reflète pas une personne : c'est un genre qui fabrique des figures publiques et des formes d'individualité.",
+ cs:["portrait","figure publique","profil"],dom:"Influence, célébrité, présentation de soi en ligne",
+ ex:[{f:"Dove, « Real Beauty Sketches » (avril 2013) : un portraitiste dessine des femmes d'après leur propre description, puis d'après celle d'inconnus.",an:"La campagne met en scène l'écart entre l'image de soi et le regard des autres.",mob:"Le portrait est une construction, pas un reflet.",lim:"Wrona étudie surtout la presse et le numérique, pas la publicité."}],
+ n:["image","distance"]},
+{id:"fere",a:"Julien Féré (dir.)",k:["Féré","Fere"],o:"Les Dessous du marketing et de la communication. Cartographie des imaginaires",alt:["Les Dessous du marketing et de la communication","Les Dessous du marketing"],typ:"ouvrage collectif (direction)",dates:[[2019,"éd. citée par le CELSA"]],bib:{m:"Paris, Ellipses, 2019"},cat:"bib",pr:1,
+ t:"Le marketing et la communication puisent dans des imaginaires collectifs qu'on peut cartographier : les analyser permet de comprendre ce que les marques promettent au-delà de leurs produits.",
+ cs:["imaginaires","représentations collectives"],dom:"Analyse des discours de marque",ex:[],n:["desir","marque"],av:"Thèse résumée à partir du titre et du sous-titre : à confirmer à la lecture."},
+{id:"publictionnaire",a:"Publictionnaire (dictionnaire collectif en ligne)",k:["Publictionnaire"],o:"entrée « Influenceurs »",alt:["Influenceurs","Influenceur"],typ:"dictionnaire encyclopédique et critique en ligne",dates:[],bib:{m:"Dictionnaire encyclopédique et critique des publics, en ligne : publictionnaire.huma-num.fr (entrées Consommateur, Influenceurs, Marketing…)"},cat:"bib",pr:1,
+ t:"L'influenceur n'est pas un simple relais d'opinion : c'est une figure construite par les plateformes et les marques, qui monnaie une relation de proximité avec un public.",
+ cs:["influenceur","public","proximité"],dom:"Marketing d'influence",
+ ex:[{f:"Loi n° 2023-451 du 9 juin 2023 : elle encadre l'influence commerciale et impose la mention « publicité » ou « collaboration commerciale ».",an:"L'État reconnaît l'influence comme une activité commerciale à rendre visible.",mob:"La proximité vendue doit être signalée comme publicitaire.",lim:"Vérifier le contenu exact de l'entrée en ligne avant de la citer."}],
+ n:["influence","marque"],av:"Contenu de l'entrée à relire directement sur le site avant de citer."},
+{id:"citton",a:"Yves Citton",k:["Citton"],o:"Médiarchie",typ:"ouvrage",dates:[[2017,"éd. citée par Cours Tocqueville"]],bib:{t:"Paris, Seuil, 2017"},cat:"bib",pr:1,
+ t:"Nous vivons moins en démocratie qu'en « médiarchie » : les médias forment le milieu qui conditionne nos perceptions et nos attentions ; on ne peut pas en sortir, seulement apprendre à y agir.",
+ cs:["médiarchie","milieu médiatique","attention"],dom:"Pouvoir des médias et des plateformes",ex:[],n:["attention","theories"]},
+{id:"winkin",a:"Yves Winkin (textes réunis et présentés)",k:["Winkin"],o:"La Nouvelle Communication",typ:"anthologie de textes (Bateson, Birdwhistell, Goffman, Hall, Jackson, Watzlawick…)",dates:[[1981,"1re publication"],[2000,"éd. citée par Cours Tocqueville"]],bib:{t:"Paris, Le Seuil, 2000"},cat:"bib",pr:1,
+ t:"Contre le modèle « télégraphique » (émetteur, message, récepteur), le « collège invisible » de Palo Alto pense la communication sur un modèle « orchestral » : chacun participe à une partition sociale commune.",
+ cs:["modèle orchestral","modèle télégraphique","collège invisible"],dom:"Communication interpersonnelle, introduction théorique",ex:[],n:["theories"]},
+{id:"dalmeida",a:"Nicole d'Almeida",k:["d'Almeida","Almeida","DAlmeida"],o:"Les Promesses de la communication",typ:"ouvrage",dates:[[2006,"éd. citée par Cours Tocqueville"]],bib:{t:"Paris, PUF, 2006"},cat:"bib",pr:1,
+ t:"La communication des organisations ne se limite pas à informer : elle produit des récits et des promesses qui fondent leur légitimité et les engagent devant leurs publics.",
+ cs:["promesse","récit organisationnel","légitimité"],dom:"Communication corporate, engagement des marques",
+ ex:[{f:"Nike, campagne « Dream Crazy » pour les 30 ans de « Just Do It » (septembre 2018, agence Wieden + Kennedy), avec Colin Kaepernick : « Believe in something. Even if it means sacrificing everything. »",an:"La marque prend position et transforme son slogan en engagement.",mob:"La communication comme promesse : la marque s'engage et sera jugée sur la cohérence de ses actes.",lim:"Ne mesure pas la sincérité de l'engagement."}],
+ n:["verite","marque"],av:"Thèse résumée de mémoire : à confirmer à la lecture."},
+{id:"flichy",a:"Patrice Flichy",k:["Flichy"],o:"L'Imaginaire d'Internet",typ:"ouvrage",dates:[[2001,"éd. citée par Cours Tocqueville"]],bib:{t:"Paris, La Découverte, 2001"},cat:"bib",pr:1,
+ t:"Internet ne s'est pas imposé par la seule technique : des imaginaires, utopies communautaires et idéologies libertaires, ont orienté sa conception et ses usages.",
+ cs:["imaginaire technique","utopie","idéologie"],dom:"Discours sur les technologies, IA, plateformes",ex:[],n:["verite","theories"]},
+{id:"villette",a:"Michel Villette",k:["Villette"],o:"Sociologie du conseil en management",typ:"ouvrage",dates:[[2003,"éd. citée par Cours Tocqueville"]],bib:{t:"Paris, La Découverte, 2003"},cat:"bib",pr:1,
+ t:"Le conseil en management est une activité d'experts qui vendent aux organisations des méthodes et une légitimité extérieure pour accompagner et justifier le changement.",
+ cs:["expertise","conseil","légitimation"],dom:"Organisations, parcours Entreprises et institutions",ex:[],n:[],av:"Thèse résumée à partir de l'objet de l'ouvrage : à confirmer à la lecture."},
+{id:"jeanneret",a:"Yves Jeanneret",k:["Jeanneret"],o:"Y a-t-il (vraiment) des technologies de l'information ?",alt:["Y a-t-il vraiment des technologies de l'information","Y a-t-il des technologies de l'information"],typ:"ouvrage",dates:[[2007,"éd. citée par Cours Tocqueville"]],bib:{t:"Presses universitaires du Septentrion, 2007"},cat:"bib",pr:1,
+ t:"Les machines ne transportent pas de l'information : elles mettent en forme des écrits que des humains doivent interpréter, si bien que l'expression « technologies de l'information » masque le travail du sens.",
+ cs:["information","écrits d'écran","interprétation"],dom:"Numérique, IA, discours sur les technologies",ex:[],n:["verite","theories"]},
+// ===== AUTEURS ÉTUDIÉS EN COURS (fiches notions, prépa, annales, cours de théories) =====
+{id:"barthes2",a:"Roland Barthes",k:["Barthes"],o:"Rhétorique de l'image",typ:"article (Communications n°4)",dates:[[1964,"Communications n°4"]],cat:"cours",pr:2,
+ t:"L'image publicitaire superpose un message dénoté et un message connoté, culturel et intentionnel, que le texte vient « ancrer » pour fixer le sens.",
+ cs:["dénotation","connotation","ancrage","relais"],dom:"Lecture d'une affiche, d'un visuel de marque",
+ ex:[{f:"Publicité Panzani analysée par Barthes : pâtes, tomate, oignon dans un filet, sur fond rouge.",an:"L'image vend l'« italianité » plus qu'un produit.",mob:"Connotation culturelle portée par les couleurs et les objets.",lim:"Analyse d'une image fixe ; moins adaptée aux formats interactifs."},
+     {f:"American Eagle, « Sydney Sweeney Has Great Jeans » (2025) : beaucoup entendent « genes », et la campagne est accusée de connotations raciales.",an:"Le jeu de mots produit un second sens que la marque ne contrôle pas.",mob:"La connotation déborde l'ancrage voulu par le texte.",lim:"Ne permet pas de trancher l'intention de la marque."}],
+ n:["image","marque"]},
+{id:"barthes4",a:"Roland Barthes",k:["Barthes"],o:"L'effet de réel",typ:"article (Communications n°11)",dates:[[1968,"Communications n°11"]],cat:"cours",pr:3,
+ t:"Dans un récit, le détail « inutile » ne sert à rien d'autre qu'à signifier « nous sommes le réel » : il produit un effet de vérité.",
+ cs:["effet de réel","détail","vraisemblance"],dom:"Storytelling, authenticité dans la publicité",
+ ex:[{f:"Burger King, « Moldy Whopper » (février 2020) : le burger moisit jour après jour pendant 34 jours pour montrer l'absence de conservateurs artificiels.",an:"L'image laide sert de preuve d'authenticité.",mob:"Le détail cru produit un effet de réel.",lim:"L'effet de réel reste un effet : il ne prouve rien sur l'ensemble de la gamme."}],
+ n:["verite"]},
+{id:"baud2",a:"Jean Baudrillard",k:["Baudrillard"],o:"Requiem pour les media",alt:["Pour une critique de l'économie politique du signe"],typ:"chapitre de Pour une critique de l'économie politique du signe",dates:[[1972,"Pour une critique de l'économie politique du signe"]],cat:"cours",pr:2,
+ t:"Les médias se définissent par l'irréciprocité : ils parlent sans permettre de répondre, et cette « parole sans réponse » fonde leur pouvoir.",
+ cs:["irréciprocité","parole sans réponse","échange symbolique"],dom:"Médias de masse, réseaux sociaux, IA conversationnelle",
+ ex:[{f:"McDonald's lance en 2012 le hashtag #McDStories sur Twitter ; des internautes s'en servent pour raconter de mauvaises expériences.",an:"La marque ouvre un canal de réponse qu'elle ne maîtrise pas.",mob:"Interroge la thèse de l'irréciprocité : la réponse devient possible, mais reste captée par la plateforme.",lim:"Texte de 1972, antérieur aux médias interactifs : à discuter plutôt qu'à appliquer tel quel."}],
+ n:["attention","silence","theories"],av:"Le sujet d'entraînement cite ce texte sous le titre « La parole sans réponse » : c'est une expression du chapitre « Requiem pour les media »."},
+{id:"baud3",a:"Jean Baudrillard",k:["Baudrillard"],o:"Simulacres et simulation",typ:"ouvrage",dates:[[1981,"1re publication"]],cat:"cours",pr:2,
+ t:"Dans l'hyperréel, les signes ne renvoient plus à une réalité qu'ils copieraient : les simulacres précèdent et remplacent le réel.",
+ cs:["simulacre","hyperréel","précession des simulacres"],dom:"Images générées, influenceurs virtuels, deepfakes",
+ ex:[{f:"Mars 2023 : une image du pape François en doudoune blanche, générée avec Midjourney, circule comme une vraie photo.",an:"Le public ne sait plus distinguer la copie de l'original.",mob:"Le simulacre sans original.",lim:"Le démenti rapide montre que le réel garde une force de vérification."},
+     {f:"Jacquemus, printemps 2023 : des vidéos en images de synthèse montrent des sacs Le Bambino géants roulant dans Paris à la place des bus.",an:"Beaucoup les croient réelles ; la marque joue sur l'indistinction.",mob:"Une image de marque qui ne renvoie à aucun événement réel.",lim:"Ici le jeu est assumé par la marque : simulacre ludique plus que perte du réel."}],
+ n:["suspicion","image","nostalgie","verite"]},
+{id:"baud4",a:"Jean Baudrillard",k:["Baudrillard"],o:"Le Crime parfait",typ:"ouvrage",dates:[[1995,"1re publication"]],cat:"cours",pr:3,
+ t:"La réalité a été « assassinée » par sa duplication en signes : un crime parfait, car il ne laisse pas de cadavre, seulement des simulations.",
+ cs:["crime parfait","virtuel","disparition du réel"],dom:"Vérité, images, virtuel",ex:[],n:["verite"]},
+{id:"baud5",a:"Jean Baudrillard",k:["Baudrillard"],o:"À l'ombre des majorités silencieuses",typ:"ouvrage",dates:[[1978,"1re publication"]],cat:"cours",pr:3,
+ t:"Les masses absorbent les messages sans les renvoyer : leur silence n'est pas passivité mais une forme d'inertie qui défie le pouvoir et les sondages.",
+ cs:["masses","silence","implosion du social"],dom:"Opinion publique, sondages",ex:[],n:["silence"]},
+{id:"shall2",a:"Stuart Hall",k:["Hall","Stuart Hall"],o:"Encoding/Decoding",alt:["Codage/décodage","Encoding Decoding","Codage décodage"],typ:"article (Centre for Contemporary Cultural Studies, Birmingham)",dates:[[1973,"texte de travail du CCCS"]],cat:"cours",pr:2,
+ t:"Un message codé dans un cadre de production est décodé selon la position sociale du public : lecture dominante, négociée ou oppositionnelle.",
+ cs:["codage","décodage","lecture dominante","lecture négociée","lecture oppositionnelle"],dom:"Réception des campagnes, bad buzz",
+ ex:[{f:"Pepsi, « Live for Now » (4-5 avril 2017) : le film avec Kendall Jenner est retiré le lendemain de sa mise en ligne.",an:"Une partie du public lit la publicité comme une banalisation des manifestations pour la justice sociale.",mob:"Lecture oppositionnelle : le public refuse le sens dominant voulu par la marque.",lim:"Ne dit pas pourquoi cette lecture l'emporte si vite : voir les réseaux sociaux."},
+     {f:"Nike, « Dream Crazy » (septembre 2018) avec Colin Kaepernick : appels au boycott d'un côté, soutien de l'autre.",an:"Une même campagne produit des lectures opposées selon les positions politiques.",mob:"Décodage selon la position sociale et idéologique.",lim:"Hall ne mesure pas l'effet commercial."}],
+ n:["influence","marque","theories"]},
+{id:"goffman",a:"Erving Goffman",k:["Goffman"],o:"La Mise en scène de la vie quotidienne",typ:"ouvrage",dates:[[1956,"1re éd. (Édimbourg)"],[1959,"éd. américaine"],[1973,"trad. fr. (Minuit)"]],cat:"cours",pr:2,
+ t:"La vie sociale est une représentation : chacun joue un rôle devant un public, sur une scène, en gardant des coulisses où il prépare et relâche sa façade.",
+ cs:["représentation","façade","scène / coulisses","rôle"],dom:"Présentation de soi, réseaux sociaux, boutiques",
+ ex:[{f:"BeReal (lancée en 2020, virale en 2022) impose de poster une photo dans les deux minutes après une notification quotidienne.",an:"Elle promet de montrer les coulisses de la vie, sans mise en scène.",mob:"Les coulisses montrées deviennent une nouvelle scène.",lim:"Goffman décrit des interactions en face à face, pas des plateformes."}],
+ n:["image","transparence","marque"]},
+{id:"goffman2",a:"Erving Goffman",k:["Goffman"],o:"Les Rites d'interaction",typ:"ouvrage",dates:[[1967,"1re publication"],[1974,"trad. fr. (Minuit)"]],cat:"cours",pr:2,
+ t:"Chaque interaction est un rituel où l'on cherche à « garder la face » : protéger l'image positive de soi que les autres nous reconnaissent.",
+ cs:["face","figuration","rite"],dom:"Communication de crise, excuses publiques",
+ ex:[{f:"Balenciaga, novembre 2022 : sa campagne de Noël « Balenciaga Gift Shop » montre des enfants avec des peluches en tenue évoquant le bondage ; retrait, excuses, puis plainte contre la société de production, abandonnée ensuite.",an:"La marque tente successivement plusieurs façons de sauver la face.",mob:"Travail de figuration : réparer l'image après l'offense.",lim:"Goffman ne dit rien des dimensions juridiques et économiques de la crise."}],
+ n:["crise"]},
+{id:"cochoy",a:"Franck Cochoy",k:["Cochoy"],o:"De la curiosité. L'art de la séduction marchande",alt:["De la curiosité"],typ:"ouvrage",dates:[[2011,"Armand Colin"]],cat:"cours",pr:2,
+ t:"Le marché séduit moins en montrant qu'en cachant : emballages, vitrines et teasing excitent la curiosité, désir de voir et de savoir, qui détourne le consommateur de ses habitudes.",
+ cs:["curiosité","dispositif marchand","teasing","captation"],dom:"Packaging, lancements, marketing du mystère",
+ ex:[{f:"Affiches Myriam pour l'afficheur Avenir (1981) : une jeune femme promet d'enlever le haut, puis le bas, d'une affiche à l'autre.",an:"La campagne vend l'attente de la suite.",mob:"Le teasing comme dispositif de curiosité.",lim:"Cochoy analyse le dispositif, pas la question du corps féminin exposé : à compléter."}],
+ n:["desir","marque"]},
+{id:"wolton",a:"Dominique Wolton",k:["Wolton"],o:"Informer n'est pas communiquer",typ:"ouvrage",dates:[[2009,"CNRS Éditions"]],cat:"cours",pr:2,
+ t:"Informer, c'est transmettre ; communiquer, c'est négocier avec un autre qui ne pense pas comme nous : l'incommunication est la règle, et la communication une cohabitation à construire.",
+ cs:["incommunication","altérité","négociation","cohabitation"],dom:"Communication interculturelle, campagnes mondiales",
+ ex:[{f:"McDonald's Brésil sépare les deux arches de son logo sur les réseaux sociaux en mars 2020 ; le même mois, Coca-Cola espace les lettres de son nom à Times Square.",an:"Les marques jouent sur la distance physique pour signifier le lien.",mob:"La communication est une négociation de la distance avec l'autre.",lim:"Wolton pense surtout la société et la politique, moins le marketing."}],
+ n:["distance","theories"]},
+{id:"wolton2",a:"Dominique Wolton",k:["Wolton"],o:"Il faut sauver la communication",typ:"ouvrage",dates:[[2005,"Flammarion"]],cat:"cours",pr:2,
+ t:"Plus les techniques abolissent les distances physiques, plus elles révèlent les distances culturelles : la proximité technique ne crée pas la compréhension.",
+ cs:["distance culturelle","mondialisation","incommunication"],dom:"Réseaux, mondialisation, marques mondiales",ex:[],n:["distance"]},
+{id:"mcluhan",a:"Marshall McLuhan",k:["McLuhan","Mc Luhan"],o:"Pour comprendre les médias",typ:"ouvrage",dates:[[1964,"Understanding Media"],[1968,"trad. fr."]],cat:"cours",pr:2,
+ t:"« Le message, c'est le médium » : un média est un prolongement de nos sens, et c'est sa forme, non son contenu, qui transforme les échelles, les rythmes et les formes de l'expérience sociale.",
+ cs:["médium","prolongement des sens","médias chauds / froids"],dom:"Formats (TikTok, stories), transformations techniques",
+ ex:[{f:"L'ampoule électrique, prise par McLuhan comme exemple d'un média sans contenu qui transforme pourtant les activités humaines.",an:"Ce qui change le monde, c'est le support lui-même.",mob:"Le médium est le message.",lim:"Déterminisme technique souvent reproché : les usages comptent aussi (voir Certeau, Flichy)."}],
+ n:["distance","theories"]},
+{id:"mcluhan2",a:"Marshall McLuhan",k:["McLuhan","Mc Luhan"],o:"La Galaxie Gutenberg",typ:"ouvrage",dates:[[1962,"The Gutenberg Galaxy"],[1967,"trad. fr."]],cat:"cours",pr:3,
+ t:"L'imprimerie a façonné un homme visuel, linéaire et individualiste ; les médias électriques retribalisent le monde en « village global ».",
+ cs:["village global","culture typographique","retribalisation"],dom:"Mondialisation de l'information",ex:[],n:["distance"]},
+{id:"watz",a:"Paul Watzlawick",k:["Watzlawick"],o:"La Réalité de la réalité",typ:"ouvrage",dates:[[1976,"1re publication (allemand)"],[1978,"trad. fr. (Seuil)"]],cat:"cours",pr:2,
+ t:"Il n'existe pas une seule réalité : la réalité de second ordre, le sens que nous attribuons aux choses, est un effet de la communication.",
+ cs:["réalité de premier ordre","réalité de second ordre","constructivisme"],dom:"Désinformation, récits de marque",ex:[],n:["verite"]},
+{id:"watz2",a:"Paul Watzlawick, Janet Beavin et Don Jackson",k:["Watzlawick","Beavin","Jackson"],o:"Une logique de la communication",typ:"ouvrage",dates:[[1967,"Pragmatics of Human Communication"],[1972,"trad. fr. (Seuil)"]],cat:"cours",pr:2,
+ t:"On ne peut pas ne pas communiquer : tout comportement, même le silence, a valeur de message, et toute communication a un contenu et une relation.",
+ cs:["axiomes","contenu / relation","pragmatique","double contrainte"],dom:"Silence des marques, ton, relation",
+ ex:[{f:"Bottega Veneta supprime ses comptes Instagram, Twitter et Facebook en janvier 2021.",an:"Le retrait est très commenté et devient un message en soi.",mob:"On ne peut pas ne pas communiquer.",lim:"Ne dit pas si la stratégie est rentable."}],
+ n:["silence","suspicion","theories"]},
+{id:"debord",a:"Guy Debord",k:["Debord"],o:"La Société du spectacle",typ:"ouvrage",dates:[[1967,"Buchet-Chastel"]],cat:"cours",pr:2,
+ t:"Le spectacle n'est pas un ensemble d'images mais un rapport social entre des personnes, médiatisé par des images : ce qui était directement vécu s'éloigne dans une représentation.",
+ cs:["spectacle","séparation","marchandise","aliénation"],dom:"Événementiel, médiatisation de la vie, crises",
+ ex:[{f:"Intermarché, janvier 2018 : des pots de Nutella à -70 % provoquent des bousculades filmées et partagées.",an:"L'opération promotionnelle devient un spectacle médiatique qui échappe à l'enseigne.",mob:"Le rapport social passe par les images.",lim:"Critique globale de la société : peu d'outils pour analyser une stratégie précise."}],
+ n:["image","crise"]},
+{id:"bourdieu",a:"Pierre Bourdieu",k:["Bourdieu"],o:"La Distinction. Critique sociale du jugement",alt:["La Distinction"],typ:"ouvrage",dates:[[1979,"Minuit"]],cat:"cours",pr:2,
+ t:"Les goûts ne sont pas personnels : façonnés par l'habitus et le capital culturel, ils classent ceux qui les expriment et reproduisent les hiérarchies sociales.",
+ cs:["habitus","capital culturel","distinction","distance à la nécessité"],dom:"Luxe, goûts, pratiques culturelles",
+ ex:[{f:"La série Succession (HBO, saison 4, 2023) popularise le « quiet luxury » : casquettes Loro Piana sans logo, sac Burberry trop visible moqué.",an:"Le luxe discret distingue ceux qui savent reconnaître sans logo.",mob:"La distinction passe par un goût incorporé, invisible pour les non-initiés.",lim:"Analyse fondée sur la France des années 1960-1970 : à actualiser."}],
+ n:["distance","silence","marque"]},
+{id:"benjamin",a:"Walter Benjamin",k:["Benjamin"],o:"L'Œuvre d'art à l'époque de sa reproductibilité technique",alt:["L'Œuvre d'art"],typ:"essai",dates:[[1935,"rédaction de la 1re version"],[1936,"1re publication (en français)"]],cat:"cours",pr:2,
+ t:"La reproduction technique détruit l'« aura » de l'œuvre, « l'unique apparition d'un lointain, si proche soit-il », mais ouvre une réception de masse, distraite et politique.",
+ cs:["aura","reproductibilité","valeur cultuelle / valeur d'exposition"],dom:"Luxe, rareté, images de masse",
+ ex:[{f:"Le sac Birkin d'Hermès (créé en 1984) n'est pas vendu sur le site de la maison et s'obtient en boutique, après une relation avec un vendeur.",an:"La marque reconstruit de la distance et de l'unicité.",mob:"Le luxe recrée une aura dans un monde de reproduction.",lim:"Benjamin parle de l'œuvre d'art, pas des marques : transposition à justifier."}],
+ n:["distance","image","attention","marque"],av:"La bibliographie CELSA (parcours Culture, hors Marque) cite l'éd. Payot, Rivages, 2017."},
+{id:"foucault",a:"Michel Foucault",k:["Foucault"],o:"Surveiller et punir",typ:"ouvrage",dates:[[1975,"Gallimard"]],cat:"cours",pr:2,
+ t:"Le pouvoir moderne ne châtie plus les corps en public : il les surveille et les normalise, et le panoptique fait que chacun, se sentant vu, se discipline lui-même.",
+ cs:["panoptique","discipline","normalisation"],dom:"Surveillance, données, transparence",ex:[],n:["suspicion","transparence"]},
+{id:"foucault2",a:"Michel Foucault",k:["Foucault"],o:"L'Ordre du discours",typ:"leçon inaugurale au Collège de France",dates:[[1970,"leçon prononcée le 2 décembre 1970"],[1971,"publication (Gallimard)"]],cat:"cours",pr:2,
+ t:"Dans toute société, la production du discours est contrôlée et sélectionnée par des procédures d'exclusion : on n'a pas le droit de tout dire, partout, et n'importe qui ne peut pas parler de n'importe quoi.",
+ cs:["ordre du discours","procédures d'exclusion","pouvoir et savoir"],dom:"Prise de parole, légitimité, modération des plateformes",ex:[],n:["verite"],av:"Sujet d'annales 2014 selon tes notes : vérifier l'extrait exact."},
+{id:"han",a:"Byung-Chul Han",k:["Han","Byung-Chul Han"],o:"La Société de la transparence",typ:"ouvrage",dates:[[2012,"1re publication (allemand)"],[2017,"trad. fr. (PUF)"]],cat:"cours",pr:3,
+ t:"L'exigence de transparence généralisée n'apporte pas la confiance : elle installe un contrôle où chacun s'expose et nourrit le soupçon envers ce qui reste caché.",
+ cs:["transparence","exposition","contrôle"],dom:"Marques « transparentes », réseaux sociaux",ex:[],n:["suspicion","transparence"]},
+{id:"sarraute",a:"Nathalie Sarraute",k:["Sarraute"],o:"L'Ère du soupçon",typ:"recueil d'essais",dates:[[1956,"Gallimard"]],cat:"cours",pr:3,
+ t:"Le lecteur moderne ne croit plus aux personnages du roman traditionnel : l'écrivain doit soupçonner ses propres conventions.",
+ cs:["soupçon","personnage","convention"],dom:"Esthétique du soupçon",ex:[],n:["suspicion"]},
+{id:"debray",a:"Régis Debray",k:["Debray"],o:"Vie et mort de l'image",typ:"ouvrage",dates:[[1992,"Gallimard"]],cat:"cours",pr:3,
+ t:"Le regard porté sur les images dépend des techniques de transmission de chaque époque : logosphère (l'image idole), graphosphère (l'art), vidéosphère (le visuel).",
+ cs:["médiologie","logosphère","graphosphère","vidéosphère"],dom:"Histoire des images",ex:[],n:["image"]},
+{id:"sontag",a:"Susan Sontag",k:["Sontag"],o:"Devant la douleur des autres",typ:"essai",dates:[[2003,"Regarding the Pain of Others, et trad. fr."]],cat:"cours",pr:3,
+ t:"Les images de souffrance ne suffisent ni à faire comprendre ni à faire agir : elles interrogent la responsabilité de celui qui regarde.",
+ cs:["image de guerre","compassion","spectateur"],dom:"Images choc, campagnes humanitaires",
+ ex:[{f:"Décret n° 2017-738 du 4 mai 2017 : mention « photographie retouchée » obligatoire sur certaines publicités.",an:"L'État encadre ce qu'une image peut montrer.",mob:"Peut-on tout montrer, et comment ?",lim:"Sontag parle de la guerre, pas de la retouche : rapprochement à justifier."}],n:["image"]},
+{id:"arendt",a:"Hannah Arendt",k:["Arendt"],o:"La crise de l'éducation",typ:"essai, repris dans La Crise de la culture",alt:["La Crise de la culture"],dates:[[1958,"essai"],[1961,"recueil Between Past and Future"],[1972,"trad. fr. La Crise de la culture (Gallimard)"]],cat:"cours",pr:2,
+ t:"Une crise fait tomber les réponses toutes faites et oblige à juger par soi-même ; elle ne devient un désastre que si l'on y répond par des préjugés.",
+ cs:["crise","jugement","préjugé","autorité"],dom:"Crises, débats publics",
+ ex:[{f:"Mouvement lycéen de l'automne 2026, parti d'un lycée de Créteil mi-septembre (d'après ta fiche Crise).",an:"Une contestation qui oblige les institutions à juger au-delà de leurs réponses habituelles.",mob:"La crise oblige à juger.",lim:"Vérifier les faits récents avant de les citer."}],n:["crise"]},
+{id:"arendt2",a:"Hannah Arendt",k:["Arendt"],o:"Vérité et politique",typ:"essai, repris dans La Crise de la culture",alt:["La Crise de la culture"],dates:[[1967,"essai (The New Yorker)"],[1972,"trad. fr. dans La Crise de la culture (Gallimard)"]],cat:"cours",pr:2,
+ t:"Les vérités de fait sont plus fragiles que les vérités de raison : le mensonge politique organisé peut les effacer et détruire le monde commun.",
+ cs:["vérité de fait","mensonge organisé","opinion"],dom:"Désinformation, post-vérité",
+ ex:[{f:"Référendum sur le Brexit, 2016 : le bus de Vote Leave affiche « We send the EU £350 million a week, let's fund our NHS instead », chiffre contesté par l'autorité statistique britannique.",an:"Un chiffre faux pèse dans le débat malgré les démentis.",mob:"La fragilité des vérités de fait.",lim:"Arendt pense le mensonge d'État, pas la communication de campagne."}],n:["verite"]},
+{id:"girard",a:"René Girard",k:["Girard"],o:"Mensonge romantique et vérité romanesque",typ:"ouvrage",dates:[[1961,"Grasset"]],cat:"cours",pr:2,
+ t:"Le désir est mimétique : nous ne désirons pas un objet pour lui-même mais parce qu'un modèle, un médiateur, le désire.",
+ cs:["désir mimétique","médiateur","triangle du désir"],dom:"Égéries, influenceurs, effets de mode",
+ ex:[{f:"Chanel N°5 et Marilyn Monroe (1952) : interrogée sur ce qu'elle porte pour dormir, l'actrice répond quelques gouttes de N°5.",an:"Le parfum devient désirable par l'actrice.",mob:"Le médiateur rend l'objet désirable.",lim:"Girard étudie le roman : transposition au marketing à justifier."}],n:["desir","influence","marque"]},
+{id:"bernays",a:"Edward Bernays",k:["Bernays"],o:"Propaganda",typ:"ouvrage",dates:[[1928,"1re publication"]],cat:"cours",pr:3,
+ t:"Dans une démocratie de masse, des minorités organisées peuvent fabriquer le consentement en orientant les désirs et les émotions : c'est le rôle des relations publiques.",
+ cs:["propagande","relations publiques","manipulation de l'opinion"],dom:"Origine des RP",
+ ex:[{f:"« Torches of Freedom » (31 mars 1929) : pour l'American Tobacco Company, des femmes défilent cigarette à la main lors de la parade de Pâques à New York.",an:"La cigarette devient symbole d'émancipation.",mob:"Le désir de liberté est détourné vers un produit.",lim:"Bernays écrit en praticien, pas en critique."}],n:["desir","influence"]},
+{id:"lipo",a:"Gilles Lipovetsky",k:["Lipovetsky"],o:"Le Bonheur paradoxal. Essai sur la société d'hyperconsommation",alt:["Le Bonheur paradoxal"],typ:"ouvrage",dates:[[2006,"Gallimard"]],cat:"cours",pr:2,
+ t:"L'hyperconsommateur cherche dans l'achat des expériences et un bonheur privé, mais plus il consomme, plus son insatisfaction grandit.",
+ cs:["hyperconsommation","consommation émotionnelle","bonheur paradoxal"],dom:"Expérience client, marques émotionnelles",ex:[],n:["desir","marque"]},
+{id:"lipo2",a:"Gilles Lipovetsky",k:["Lipovetsky"],o:"L'Ère du vide",typ:"ouvrage",dates:[[1983,"Gallimard"]],cat:"cours",pr:3,
+ t:"Le « procès de personnalisation » : la société postmoderne gouverne par la séduction et le choix individuel plutôt que par la contrainte.",
+ cs:["procès de personnalisation","séduction","individualisme"],dom:"Personnalisation, individualisme",ex:[],n:["influence"]},
+{id:"horton",a:"Donald Horton et Richard Wohl",k:["Horton","Wohl"],o:"Mass Communication and Para-Social Interaction",alt:["Para-Social Interaction"],typ:"article scientifique (revue Psychiatry)",dates:[[1956,"revue Psychiatry"]],cat:"cours",pr:2,
+ t:"Les médias créent une « intimité à distance » : le spectateur noue avec une personnalité médiatique une relation qu'il vit comme réciproque alors qu'elle est à sens unique.",
+ cs:["relation parasociale","intimacy at a distance"],dom:"Influenceurs, célébrités, marques incarnées",
+ ex:[{f:"Diesel, « Be a Follower » (février 2019, Publicis Italie) : la marque se moque des influenceurs et célèbre leurs followers.",an:"La campagne joue sur la relation entre influenceurs et abonnés.",mob:"La relation parasociale, ici tournée en dérision.",lim:"Article de 1956 sur la télévision : à actualiser pour les réseaux."}],n:["distance","influence"]},
+{id:"ethall",a:"Edward T. Hall",k:["Hall","Edward Hall"],o:"La Dimension cachée",typ:"ouvrage",dates:[[1966,"The Hidden Dimension"],[1971,"trad. fr. (Seuil)"]],cat:"cours",pr:3,
+ t:"La proxémie : l'espace entre les corps est un langage silencieux, codé différemment selon les cultures (distances intime, personnelle, sociale, publique).",
+ cs:["proxémie","distances"],dom:"Communication interculturelle, espaces de vente",ex:[],n:["distance"]},
+{id:"virilio",a:"Paul Virilio",k:["Virilio"],o:"L'Inertie polaire",typ:"ouvrage",dates:[[1990,"Christian Bourgois"]],cat:"cours",pr:3,
+ t:"La vitesse des télécommunications abolit l'étendue : tout arrive sans que l'on parte, et le corps immobile devient le centre d'un monde rétréci.",
+ cs:["vitesse","télé-présence","inertie"],dom:"Numérique, télétravail",ex:[],n:["distance","vitesse"],av:"Thèse à citer en paraphrase tant que le texte n'est pas lu (comme noté dans ta fiche Distance)."},
+{id:"virilio2",a:"Paul Virilio",k:["Virilio"],o:"Vitesse et politique",typ:"ouvrage",dates:[[1977,"Galilée"]],cat:"cours",pr:3,
+ t:"La vitesse est une forme de pouvoir : l'histoire politique est celle de la maîtrise des vitesses (« dromologie »).",
+ cs:["dromologie","vitesse","pouvoir"],dom:"Vitesse, logistique, guerre",
+ ex:[{f:"Amazon annonce en 2019 le passage de la livraison Prime de deux jours à un jour aux États-Unis.",an:"La vitesse devient l'argument central.",mob:"La maîtrise de la vitesse comme pouvoir.",lim:"Virilio pense la guerre et l'État avant le commerce."}],n:["vitesse"]},
+{id:"durkheim",a:"Émile Durkheim",k:["Durkheim"],o:"Les Formes élémentaires de la vie religieuse",alt:["Les Formes élémentaires"],typ:"ouvrage",dates:[[1912,"Alcan"]],cat:"cours",pr:3,
+ t:"Le religieux repose sur la séparation du sacré et du profane, et ce que le groupe vénère à travers le sacré, c'est lui-même.",
+ cs:["sacré / profane","rite","effervescence collective"],dom:"Communautés, rituels de marque",ex:[],n:["distance","verite"]},
+{id:"boltanski",a:"Luc Boltanski",k:["Boltanski"],o:"La Souffrance à distance",typ:"ouvrage",dates:[[1993,"Métailié"]],cat:"cours",pr:3,
+ t:"Le spectateur de la souffrance lointaine est tenu moralement sans pouvoir agir directement : il doit transformer sa pitié en parole et en engagement.",
+ cs:["politique de la pitié","spectateur","topiques"],dom:"Humanitaire, images de souffrance",ex:[],n:["distance"]},
+{id:"morin",a:"Edgar Morin",k:["Morin"],o:"Pour une crisologie",typ:"article (Communications n°25)",dates:[[1976,"Communications n°25"]],cat:"cours",pr:2,
+ t:"La crise est révélatrice et effectrice : en déréglant un système, elle fait apparaître ce qui était caché et peut le pousser à se transformer.",
+ cs:["crise révélatrice","désorganisation","régénération"],dom:"Crises, communication de crise",
+ ex:[{f:"Tylenol, 1982 : après des empoisonnements au cyanure dans la région de Chicago, Johnson & Johnson retire 31 millions de flacons ; le produit revient avec un emballage scellé, devenu la norme.",an:"La crise produit une innovation durable.",mob:"La crise comme régénération.",lim:"Morin théorise la crise en général, pas sa gestion."}],n:["crise"]},
+{id:"morin2",a:"Edgar Morin",k:["Morin"],o:"L'Esprit du temps",typ:"ouvrage",dates:[[1962,"Grasset"]],cat:"cours",pr:3,
+ t:"La culture de masse invente de nouveaux modèles d'identification : les stars deviennent des « olympiens modernes », à la fois divins et proches.",
+ cs:["culture de masse","olympiens","identification"],dom:"Célébrités, égéries",ex:[],n:["desir"]},
+{id:"morin3",a:"Edgar Morin",k:["Morin"],o:"La Rumeur d'Orléans",typ:"enquête collective",dates:[[1969,"Seuil"]],cat:"cours",pr:3,
+ t:"Une rumeur fonctionne comme un mythe moderne : elle réactive des peurs anciennes et résiste aux démentis.",
+ cs:["rumeur","mythe","peur"],dom:"Rumeurs, désinformation",ex:[],n:["suspicion"]},
+{id:"aim",a:"Olivier Aïm",k:["Aïm","Aim"],o:"Les Théories de la surveillance. Du panoptique aux Surveillance Studies",alt:["Les Théories de la surveillance"],typ:"ouvrage",dates:[[2020,"Armand Colin"]],cat:"cours",pr:3,
+ t:"La surveillance n'est plus seulement un regard d'État : elle devient un ensemble de dispositifs diffus, techniques et souvent consentis.",
+ cs:["surveillance","panoptique","Surveillance Studies"],dom:"Données, plateformes",ex:[],n:["suspicion"],av:"Dans la bibliographie CELSA des parcours Culture et Médias (pas commune ni Marque)."},
+{id:"bronner",a:"Gérald Bronner",k:["Bronner"],o:"Apocalypse cognitive",typ:"ouvrage",dates:[[2021,"PUF"]],cat:"cours",pr:3,
+ t:"Le temps de cerveau libéré par la technique est capté par les écrans, qui exploitent nos penchants cognitifs.",
+ cs:["disponibilité mentale","biais cognitifs","dérégulation du marché cognitif"],dom:"Attention, réseaux sociaux",ex:[],n:["attention"]},
+{id:"simon",a:"Herbert Simon",k:["Simon"],o:"Designing Organizations for an Information-Rich World",alt:["Designing Organizations"],typ:"contribution à un ouvrage collectif",dates:[[1971,"1re publication"]],cat:"cours",pr:2,
+ t:"L'information consomme l'attention de ceux qui la reçoivent : une abondance d'information crée une pauvreté d'attention.",
+ cs:["rareté de l'attention","surcharge informationnelle"],dom:"Économie de l'attention",
+ ex:[{f:"Patrick Le Lay, PDG de TF1, dans Les Dirigeants face au changement (2004) : « ce que nous vendons à Coca-Cola, c'est du temps de cerveau humain disponible ».",an:"Le modèle économique des médias financés par la publicité devient explicite.",mob:"L'attention est la ressource rare.",lim:"Simon pense l'organisation de l'information, pas la publicité."}],n:["attention"]},
+{id:"citton2",a:"Yves Citton",k:["Citton"],o:"Pour une écologie de l'attention",typ:"ouvrage",dates:[[2014,"Seuil"]],cat:"cours",pr:2,
+ t:"L'attention n'est pas seulement une ressource individuelle à capter : c'est un milieu collectif à préserver, dont dépend ce que nous voyons ensemble.",
+ cs:["écologie de l'attention","attention collective"],dom:"Plateformes, design de l'attention",ex:[],n:["attention"]},
+{id:"wu",a:"Tim Wu",k:["Wu","Tim Wu"],o:"The Attention Merchants",typ:"ouvrage",dates:[[2016,"Knopf"]],cat:"cours",pr:3,
+ t:"Les médias gratuits ne vendent pas des contenus : ils revendent l'attention de leur public aux annonceurs.",
+ cs:["marchands d'attention","modèle publicitaire"],dom:"Histoire de la publicité, plateformes",
+ ex:[{f:"Apple, « 1984 », réalisé par Ridley Scott, diffusé une seule fois à la télévision nationale pendant le Super Bowl, le 22 janvier 1984.",an:"La marque achète le moment d'attention collective maximale.",mob:"L'attention comme marchandise revendue aux annonceurs.",lim:"Livre d'histoire économique, peu théorique."}],n:["attention"]},
+{id:"netflix",a:"Carlos Gomez-Uribe et Neil Hunt",k:["Gomez-Uribe","Gomez","Hunt"],o:"The Netflix Recommender System",typ:"article (ACM Transactions on Management Information Systems)",dates:[[2015,"article"]],cat:"cours",pr:3,
+ t:"Les algorithmes de recommandation orientent le choix : selon les ingénieurs de la plateforme, environ 80 % des heures vues proviennent des recommandations.",
+ cs:["recommandation","personnalisation"],dom:"Algorithmes, hyperchoix",ex:[],n:["desir"],av:"Chiffre fourni par la plateforme elle-même : le présenter comme tel."},
+{id:"rosa",a:"Hartmut Rosa",k:["Rosa"],o:"Accélération. Une critique sociale du temps",alt:["Accélération"],typ:"ouvrage",dates:[[2005,"1re publication (allemand)"],[2010,"trad. fr. (La Découverte)"]],cat:"cours",pr:2,
+ t:"La modernité se définit par une triple accélération, technique, du changement social et du rythme de vie, qui rend nos rapports au monde « fluides » et finit par nous en aliéner.",
+ cs:["accélération","aliénation","résonance (ouvrages ultérieurs)"],dom:"Vitesse, numérique, consommation",ex:[],n:["vitesse","attention"],av:"Sujet d'annales (2012 selon tes notes, sujet du 19/12 en prépa)."},
+{id:"dayan",a:"Daniel Dayan et Elihu Katz",k:["Dayan","Katz"],o:"La Télévision cérémonielle",typ:"ouvrage",dates:[[1992,"Media Events"],[1996,"trad. fr. (PUF)"]],cat:"cours",pr:3,
+ t:"Certains événements retransmis en direct, compétitions, conquêtes, couronnements, interrompent la vie ordinaire et rassemblent une société comme un rituel.",
+ cs:["événement médiatique","cérémonie","direct"],dom:"Événementiel, grands rendez-vous",
+ ex:[{f:"Couronnement d'Élisabeth II, 2 juin 1953, premier couronnement retransmis à la télévision.",an:"La monarchie devient un événement partagé devant l'écran.",mob:"La télévision cérémonielle.",lim:"Modèle de la télévision de masse, moins adapté à l'audience fragmentée."}],n:["attention","silence"]},
+{id:"lazarsfeld",a:"Elihu Katz et Paul Lazarsfeld",k:["Katz","Lazarsfeld"],o:"Personal Influence",typ:"ouvrage",dates:[[1955,"Free Press"]],cat:"cours",pr:2,
+ t:"Les médias n'agissent pas directement sur les individus : leur influence passe par des leaders d'opinion qui relaient et filtrent les messages dans leur entourage (« two-step flow »).",
+ cs:["leaders d'opinion","two-step flow","effets limités"],dom:"Marketing d'influence, bouche-à-oreille",
+ ex:[{f:"Kylie Jenner écrit sur Twitter, le 21 février 2018, qu'elle n'ouvre plus Snapchat ; le lendemain, l'action Snap chute fortement.",an:"Une personne pèse plus qu'une campagne.",mob:"Le leader d'opinion relaie et oriente.",lim:"Le modèle de 1955 ignore les algorithmes qui hiérarchisent les relais."}],n:["influence","theories"]},
+{id:"pchoice",a:"Paul Lazarsfeld, Bernard Berelson et Hazel Gaudet",k:["Lazarsfeld","Berelson","Gaudet"],o:"The People's Choice",typ:"enquête",dates:[[1944,"Columbia University Press"]],cat:"cours",pr:3,
+ t:"Pendant la campagne présidentielle de 1940, les médias renforcent surtout des opinions déjà formées : les choix se décident dans les groupes d'appartenance.",
+ cs:["effets limités","renforcement","groupes primaires"],dom:"Communication politique",ex:[],n:["influence","theories"]},
+{id:"kbg",a:"Elihu Katz, Jay Blumler et Michael Gurevitch",k:["Blumler","Gurevitch","Katz"],o:"Uses and Gratifications Research",typ:"article (Public Opinion Quarterly)",dates:[[1973,"article"]],cat:"cours",pr:3,
+ t:"Ce ne sont pas les médias qui agissent sur le public, c'est le public qui se sert des médias pour satisfaire ses propres besoins.",
+ cs:["usages et gratifications","public actif"],dom:"Usages des plateformes",ex:[],n:["influence","theories"]},
+{id:"cialdini",a:"Robert Cialdini",k:["Cialdini"],o:"Influence et manipulation",alt:["Influence"],typ:"ouvrage",dates:[[1984,"Influence: The Psychology of Persuasion"]],cat:"cours",pr:3,
+ t:"Quelques principes psychologiques, dont la réciprocité, la preuve sociale, l'autorité et la rareté, suffisent souvent à obtenir un « oui ».",
+ cs:["preuve sociale","rareté","réciprocité","autorité"],dom:"Persuasion, techniques de vente",
+ ex:[{f:"Fyre Festival : le 12 décembre 2016, des centaines d'influenceuses, dont Kendall Jenner, publient au même moment un carré orange ; le festival d'avril 2017 tourne au fiasco.",an:"La synchronisation crée une impression d'évidence et de rareté.",mob:"Preuve sociale et rareté.",lim:"Approche psychologique : ignore les rapports sociaux."}],n:["influence"],av:"Date de la traduction française à vérifier."},
+{id:"asch",a:"Solomon Asch",k:["Asch"],o:"Opinions and Social Pressure",typ:"article (Scientific American)",dates:[[1955,"article"]],cat:"cours",pr:3,
+ t:"Face à un groupe unanime, beaucoup d'individus donnent une réponse qu'ils savent fausse : la pression sociale produit la conformité.",
+ cs:["conformité","pression du groupe"],dom:"Influence, réseaux sociaux",ex:[],n:["influence"]},
+{id:"weber",a:"Max Weber",k:["Weber"],o:"Économie et société",typ:"ouvrage (posthume)",dates:[[1922,"publication posthume"],[1971,"trad. fr. (tome 1)"]],cat:"cours",pr:3,
+ t:"L'autorité charismatique repose sur des qualités extraordinaires prêtées à une personne, à côté de l'autorité traditionnelle et de l'autorité légale-rationnelle.",
+ cs:["charisme","types de domination"],dom:"Leaders, influenceurs, fondateurs de marque",ex:[],n:["influence"]},
+{id:"bloom",a:"Harold Bloom",k:["Bloom"],o:"L'Angoisse de l'influence",typ:"essai",dates:[[1973,"The Anxiety of Influence"]],cat:"cours",pr:3,
+ t:"Tout poète se construit dans une lutte contre les prédécesseurs qui l'ont influencé.",
+ cs:["influence","prédécesseur"],dom:"Esthétique de l'influence",ex:[],n:["influence"]},
+{id:"noelle",a:"Elisabeth Noelle-Neumann",k:["Noelle-Neumann","Noelle","Neumann"],o:"The Spiral of Silence",alt:["Spiral of Silence","La spirale du silence"],typ:"article (Journal of Communication)",dates:[[1974,"article"]],cat:"cours",pr:3,
+ t:"Par peur de l'isolement, les individus taisent les opinions qu'ils croient minoritaires, ce qui les rend encore plus minoritaires : une spirale du silence.",
+ cs:["spirale du silence","peur de l'isolement"],dom:"Opinion publique, autocensure",
+ ex:[{f:"#MeToo : le 15 octobre 2017, l'actrice Alyssa Milano invite les victimes de harcèlement à répondre « me too ».",an:"La parole collective brise une spirale du silence.",mob:"Le silence par peur de l'isolement, puis sa rupture.",lim:"Le modèle ne prévoit pas bien les retournements rapides en ligne."}],n:["silence","influence"]},
+{id:"lebreton",a:"David Le Breton",k:["Le Breton","Breton","LeBreton"],o:"Du silence",typ:"essai",dates:[[1997,"Métailié"]],cat:"cours",pr:3,
+ t:"Le silence n'est pas un vide mais une manière d'être au monde et à l'autre, devenue rare et presque suspecte dans des sociétés saturées de bruit.",
+ cs:["silence","bruit"],dom:"Luxe discret, retrait",ex:[],n:["silence"],av:"Thèse à citer en paraphrase (comme noté dans ta fiche Silence)."},
+{id:"shannon",a:"Claude Shannon et Warren Weaver",k:["Shannon","Weaver"],o:"A Mathematical Theory of Communication",alt:["Mathematical Theory of Communication","Théorie mathématique de la communication"],typ:"article (1948) puis livre",dates:[[1948,"article de Shannon"],[1949,"livre avec Weaver"]],cat:"cours",pr:2,
+ t:"Communiquer, c'est transmettre un signal d'une source à un destinataire à travers un canal, en luttant contre le bruit, indépendamment du sens du message.",
+ cs:["émetteur / récepteur","canal","bruit","information"],dom:"Modèle télégraphique, point de départ à critiquer",ex:[],n:["silence","theories"]},
+{id:"lasswell",a:"Harold Lasswell",k:["Lasswell"],o:"The Structure and Function of Communication in Society",alt:["Structure and Function of Communication in Society"],typ:"article",dates:[[1948,"article"]],cat:"cours",pr:2,
+ t:"Toute communication peut se décrire par la suite : qui dit quoi, par quel canal, à qui, avec quel effet.",
+ cs:["formule de Lasswell","effets"],dom:"Analyse d'une campagne",ex:[],n:["theories"]},
+{id:"wiener",a:"Norbert Wiener",k:["Wiener"],o:"Cybernétique et société",alt:["The Human Use of Human Beings"],typ:"ouvrage",dates:[[1950,"The Human Use of Human Beings"],[1952,"trad. fr."]],cat:"cours",pr:3,
+ t:"Machines et êtres vivants se régulent par la rétroaction : l'information qui revient de leurs actions leur permet de s'ajuster.",
+ cs:["cybernétique","rétroaction (feedback)"],dom:"Systèmes, algorithmes",ex:[],n:["theories"],av:"Jugé hors sujet par ton correcteur dans la copie sur l'attention."},
+{id:"mead",a:"George Herbert Mead",k:["Mead"],o:"L'Esprit, le soi et la société",alt:["Mind, Self and Society"],typ:"ouvrage posthume (cours)",dates:[[1934,"Mind, Self and Society"]],cat:"cours",pr:3,
+ t:"Le soi se forme dans l'interaction : on devient soi en prenant le point de vue des autres sur soi-même.",
+ cs:["soi","autrui généralisé","interaction"],dom:"Identité, présentation de soi",ex:[],n:["theories"]},
+{id:"meadblumer",a:"Herbert Blumer",k:["Blumer"],o:"Symbolic Interactionism",typ:"ouvrage",dates:[[1969,"Prentice Hall"]],cat:"cours",pr:3,
+ t:"Nous agissons envers les choses selon le sens qu'elles ont pour nous, et ce sens naît des interactions et se transforme par l'interprétation.",
+ cs:["interactionnisme symbolique","interprétation"],dom:"Sens des objets, communautés",ex:[],n:["theories"]},
+{id:"hoggart",a:"Richard Hoggart",k:["Hoggart"],o:"La Culture du pauvre",alt:["The Uses of Literacy"],typ:"ouvrage",dates:[[1957,"The Uses of Literacy"],[1970,"trad. fr. (Minuit)"]],cat:"cours",pr:3,
+ t:"Les classes populaires ne subissent pas passivement la culture de masse : elles la reçoivent avec une « attention oblique », distante et ironique.",
+ cs:["attention oblique","culture populaire"],dom:"Réception, publics populaires",ex:[],n:["attention","theories"]},
+{id:"certeau",a:"Michel de Certeau",k:["Certeau","de Certeau"],o:"L'Invention du quotidien",typ:"ouvrage",dates:[[1980,"1re publication"]],cat:"cours",pr:2,
+ t:"Le consommateur n'est pas passif : par des « tactiques », il braconne, détourne et s'approprie ce que les « stratégies » des institutions lui imposent.",
+ cs:["tactiques / stratégies","braconnage","arts de faire"],dom:"Détournements, mèmes, usages",
+ ex:[{f:"McDonald's, #McDStories (2012) : les internautes détournent le hashtag de la marque.",an:"Le public retourne l'outil de la marque.",mob:"Tactique de braconnage contre stratégie institutionnelle.",lim:"Ne mesure pas l'ampleur réelle du détournement."}],n:["influence","theories"]},
+{id:"liebes",a:"Tamar Liebes et Elihu Katz",k:["Liebes","Katz"],o:"The Export of Meaning",typ:"ouvrage",dates:[[1990,"Oxford University Press"]],cat:"cours",pr:3,
+ t:"Une même série n'a pas le même sens partout : chaque groupe culturel la relit à travers ses propres valeurs.",
+ cs:["réception interculturelle","négociation du sens"],dom:"Campagnes mondiales",ex:[{f:"La série américaine Dallas, étudiée auprès de groupes de téléspectateurs de cultures différentes.",an:"Chaque groupe relit la série selon ses valeurs.",mob:"Le sens se négocie à la réception.",lim:"Enquête sur une seule série."}],n:["distance","theories"]},
+{id:"jauss",a:"Hans Robert Jauss",k:["Jauss"],o:"Pour une esthétique de la réception",typ:"recueil traduit",dates:[[1978,"trad. fr. (Gallimard)"]],cat:"cours",pr:3,
+ t:"Une œuvre est reçue selon l'« horizon d'attente » de son public, et sa valeur tient à l'écart qu'elle crée avec cet horizon.",
+ cs:["horizon d'attente","écart esthétique"],dom:"Réception, nouveauté",ex:[],n:["theories"]},
+{id:"eco",a:"Umberto Eco",k:["Eco"],o:"Lector in fabula",typ:"ouvrage",dates:[[1979,"1re publication (italien)"],[1985,"trad. fr. (Grasset)"]],cat:"cours",pr:2,
+ t:"Un texte est une machine paresseuse : il prévoit un « lecteur modèle » capable de coopérer pour combler ses non-dits.",
+ cs:["lecteur modèle","coopération interprétative"],dom:"Publicités à double lecture, clins d'œil",ex:[],n:["theories"]},
+{id:"veron",a:"Eliseo Verón",k:["Verón","Veron"],o:"L'analyse du contrat de lecture",alt:["Le contrat de lecture"],typ:"article",dates:[[1985,"article"]],cat:"cours",pr:3,
+ t:"Un média fidélise moins par ce qu'il dit que par la relation qu'il installe avec son lecteur : le contrat de lecture.",
+ cs:["contrat de lecture","énonciation"],dom:"Ton de marque, presse",ex:[],n:["theories"],av:"Publication exacte (ouvrage collectif de 1985) à vérifier."},
+{id:"davallon",a:"Jean Davallon",k:["Davallon"],o:"L'Exposition à l'œuvre",typ:"ouvrage",dates:[[1999,"L'Harmattan"]],cat:"cours",pr:3,
+ t:"L'exposition est un dispositif de médiation qui construit la rencontre entre un public et des objets, et produit ainsi du sens.",
+ cs:["médiation","dispositif","exposition"],dom:"Expositions de marques, fondations",
+ ex:[{f:"Exposition « Christian Dior, couturier du rêve » (2017).",an:"La marque devient objet de musée.",mob:"La médiation muséale construit le sens et la légitimité.",lim:"Davallon étudie le musée, pas la stratégie de marque."}],n:["theories","marque"],av:"Article associé : « La médiation : la communication en procès ? », MEI n°19, 2003."},
+{id:"barbero",a:"Jesús Martín-Barbero",k:["Martín-Barbero","Martin-Barbero","Barbero"],o:"Des médias aux médiations",typ:"ouvrage",dates:[[1987,"1re publication (espagnol)"]],cat:"cours",pr:3,
+ t:"Pour comprendre les médias, il faut partir des médiations : les cultures populaires par lesquelles le public s'approprie les messages.",
+ cs:["médiations","cultures populaires"],dom:"Réception, cultures populaires",ex:[],n:["theories"],av:"Date de la traduction française à vérifier."},
+{id:"hermes25",a:"Revue Hermès n°25 (collectif)",k:["Hermès","Hermes"],o:"Le dispositif. Entre usage et concept",alt:["Le dispositif"],typ:"numéro de revue",dates:[[1999,"Hermès n°25"]],cat:"cours",pr:3,
+ t:"Un dispositif agence des techniques, des acteurs et des usages : il cadre les pratiques sans les déterminer entièrement.",
+ cs:["dispositif"],dom:"Notion de dispositif",ex:[],n:["theories"],av:"Titre exact du numéro à vérifier."},
+{id:"galloway",a:"Alexander Galloway",k:["Galloway"],o:"The Interface Effect",typ:"ouvrage",dates:[[2012,"Polity"]],cat:"cours",pr:3,
+ t:"L'interface n'est pas une fenêtre transparente : c'est un effet, un processus qui organise ce que l'on peut voir et faire.",
+ cs:["interface","effet d'interface"],dom:"Applications, design des plateformes",
+ ex:[{f:"Apple, campagne « Privacy. That's iPhone. » (2019).",an:"L'interface et le discours de marque mettent en scène la protection des données.",mob:"L'interface organise et met en scène l'expérience.",lim:"Galloway est théorique : l'application à une campagne est un prolongement."}],n:["attention"]},
+{id:"deleuze",a:"Gilles Deleuze",k:["Deleuze"],o:"Post-scriptum sur les sociétés de contrôle",typ:"article",dates:[[1990,"L'Autre journal"]],cat:"cours",pr:3,
+ t:"Après les sociétés disciplinaires, fondées sur l'enfermement, viennent des sociétés de contrôle continu, à l'air libre, par des codes et des données.",
+ cs:["société de contrôle","dividuel"],dom:"Données, plateformes",
+ ex:[{f:"Cambridge Analytica, révélé le 17 mars 2018 par The Guardian, The Observer et The New York Times : des données de dizaines de millions d'utilisateurs Facebook ont servi à cibler des messages politiques.",an:"Le contrôle passe par le profilage et le ciblage.",mob:"Le contrôle continu par les données.",lim:"Texte bref et prospectif."}],n:["suspicion","influence"]},
+{id:"althusser",a:"Louis Althusser",k:["Althusser"],o:"Idéologie et appareils idéologiques d'État",typ:"article (La Pensée)",dates:[[1970,"La Pensée"]],cat:"cours",pr:3,
+ t:"L'idéologie représente le rapport imaginaire des individus à leurs conditions réelles d'existence, et elle les « interpelle » en sujets.",
+ cs:["idéologie","interpellation","appareils idéologiques d'État"],dom:"Publicité qui s'adresse à « vous »",ex:[],n:["theories"]},
+{id:"mauss",a:"Marcel Mauss",k:["Mauss"],o:"Essai sur le don",typ:"article (L'Année sociologique)",dates:[[1925,"publication"]],cat:"cours",pr:3,
+ t:"Le don n'est jamais gratuit : il crée l'obligation de recevoir et de rendre, et lie les personnes.",
+ cs:["don / contre-don","obligation"],dom:"Échantillons, cadeaux, fidélisation",ex:[],n:["theories"]},
+{id:"enzensberger",a:"Hans Magnus Enzensberger",k:["Enzensberger"],o:"Constituents of a Theory of the Media",alt:["Baukasten zu einer Theorie der Medien"],typ:"article (Kursbuch)",dates:[[1970,"article"]],cat:"cours",pr:3,
+ t:"Les médias électroniques pourraient devenir émancipateurs si chaque récepteur devenait aussi émetteur.",
+ cs:["usage émancipateur","réciprocité"],dom:"Débat avec Baudrillard",ex:[],n:["theories"]},
+{id:"fraser",a:"Nancy Fraser",k:["Fraser"],o:"Rethinking the Public Sphere",typ:"article (Social Text)",dates:[[1990,"article"]],cat:"cours",pr:2,
+ t:"L'espace public bourgeois décrit par Habermas reposait sur des exclusions : les groupes dominés forment des « contre-publics subalternes » pour se faire entendre.",
+ cs:["contre-publics subalternes","espace public pluriel"],dom:"Militantisme en ligne, communautés",ex:[],n:["theories"]},
+{id:"gramsci",a:"Antonio Gramsci",k:["Gramsci"],o:"Cahiers de prison",typ:"notes écrites en prison (1929-1935)",dates:[[1930,"cahier 3"]],cat:"cours",pr:3,
+ t:"La crise est un interrègne : l'ancien meurt et le nouveau ne peut pas naître, et dans cet entre-deux surgissent des phénomènes morbides.",
+ cs:["interrègne","hégémonie"],dom:"Crises politiques",ex:[{f:"Les gilets jaunes, à partir de novembre 2018 (d'après ta fiche Crise).",an:"Une crise politique durable sans issue claire.",mob:"L'interrègne.",lim:"Concept forgé pour l'Italie des années 1930."}],n:["crise"]},
+{id:"revault",a:"Myriam Revault d'Allonnes",k:["Revault d'Allonnes","Revault","Allonnes"],o:"La Crise sans fin. Essai sur l'expérience moderne du temps",alt:["La Crise sans fin"],typ:"essai",dates:[[2012,"Seuil"]],cat:"cours",pr:3,
+ t:"La crise n'est plus un moment de décision : elle est devenue un état permanent, signe que nous ne savons plus vers quel avenir nous allons.",
+ cs:["crise permanente","expérience du temps"],dom:"Crises, discours de crise",ex:[],n:["crise"]},
+{id:"beck",a:"Ulrich Beck",k:["Beck"],o:"La Société du risque. Sur la voie d'une autre modernité",alt:["La Société du risque"],typ:"ouvrage",dates:[[1986,"1re publication (allemand)"],[2001,"trad. fr. (Aubier)"]],cat:"cours",pr:2,
+ t:"Dans la modernité avancée, les dangers ne viennent plus de la nature mais du progrès lui-même : risques invisibles, connus par les experts, qui reviennent frapper leurs producteurs (« effet boomerang »).",
+ cs:["société du risque","effet boomerang","risques invisibles"],dom:"Crises industrielles, sanitaires, technologiques",
+ ex:[{f:"Lactalis, décembre 2017 : lait infantile contaminé à la salmonelle dans l'usine de Craon.",an:"Le danger naît de la production elle-même.",mob:"Le risque produit par le système.",lim:"Beck pense les risques globaux, moins la communication de la marque."}],n:["crise"]},
+{id:"libaert",a:"Thierry Libaert",k:["Libaert"],o:"La Communication de crise",typ:"manuel",dates:[[2001,"1re éd. (Dunod)"]],cat:"cours",pr:2,
+ t:"Une crise se gère avant (prévention, signaux faibles), pendant (rapidité, transparence, une seule voix) et après (retour d'expérience, confiance) : bien conduite, elle peut renforcer une organisation.",
+ cs:["anticipation","gestion de crise","retour d'expérience"],dom:"Communication de crise des marques",
+ ex:[{f:"Tylenol, 1982 : Johnson & Johnson retire 31 millions de flacons alors que seuls quelques-uns étaient touchés.",an:"La marque fait passer la sécurité avant les ventes.",mob:"Cas d'école de la gestion de crise réussie.",lim:"Approche opérationnelle : peu critique."}],n:["crise","marque"],av:"Libaert est cité par le CELSA pour un autre ouvrage (parcours RH, avec d'Almeida), pas pour celui-ci."},
+{id:"rifkin",a:"Jeremy Rifkin",k:["Rifkin"],o:"L'Âge de l'accès",typ:"ouvrage",dates:[[2000,"The Age of Access, et trad. fr."]],cat:"cours",pr:2,
+ t:"Le capitalisme passe de la propriété à l'accès : on paie pour utiliser des services et des expériences plutôt que pour posséder des biens.",
+ cs:["accès","économie de l'expérience"],dom:"Abonnements, plateformes",ex:[],n:["marque"],av:"Sujet d'annales (2011 selon tes notes) : vérifier l'extrait."},
+{id:"serres",a:"Michel Serres",k:["Serres"],o:"Petite Poucette",typ:"essai",dates:[[2012,"Le Pommier"]],cat:"cours",pr:2,
+ t:"Une génération qui a tout le savoir dans sa poche transforme le rapport au savoir, à l'espace et à l'autorité, et oblige à réinventer la transmission.",
+ cs:["Petite Poucette","savoir accessible"],dom:"Numérique, éducation",ex:[],n:["vitesse"],av:"Sujet d'annales (2013 selon tes notes)."},
+{id:"zola",a:"Émile Zola",k:["Zola"],o:"Le Journal",typ:"article (Le Figaro)",dates:[[1894,"article"]],cat:"cours",pr:2,
+ t:"La presse d'information, emportée par la course à l'instantané et à l'émotion, sacrifie la réflexion et la vérification.",
+ cs:["information","sensation","instantané"],dom:"Journalisme, vitesse de l'information",ex:[],n:["verite","distance"],av:"Sujet d'annales 2022. Date exacte de parution à vérifier."},
+{id:"jeansouchier",a:"Yves Jeanneret et Emmanuël Souchier",k:["Jeanneret","Souchier"],o:"discours d'escorte",typ:"notion (texte de 2001)",dates:[[2001,"texte du sujet d'annales 2021"]],cat:"cours",pr:2,
+ t:"Les techniques de communication arrivent entourées de « discours d'escorte » qui leur prêtent des pouvoirs et fabriquent leur valeur avant tout usage.",
+ cs:["discours d'escorte","architexte"],dom:"IA, nouvelles technologies, lancements",ex:[],n:["verite","theories"],av:"Référence exacte du texte (revue, numéro, titre) à vérifier."},
+{id:"cage",a:"John Cage",k:["Cage"],o:"4'33''",alt:["433","4 33"],typ:"œuvre musicale",dates:[[1952,"création le 29 août 1952 par David Tudor"]],cat:"cours",pr:3,
+ t:"Le silence absolu n'existe pas : en ne jouant rien, l'œuvre fait entendre les bruits du monde.",
+ cs:["silence","bruit"],dom:"Silence, esthétique",ex:[],n:["silence"]},
+{id:"marinetti",a:"Filippo Tommaso Marinetti",k:["Marinetti"],o:"Manifeste du futurisme",typ:"manifeste (Le Figaro)",dates:[[1909,"Le Figaro, 20 février 1909"]],cat:"cours",pr:3,
+ t:"La vitesse et la machine sont la beauté nouvelle : l'art doit rompre avec le passé.",
+ cs:["futurisme","vitesse"],dom:"Esthétique de la vitesse",ex:[],n:["vitesse"]},
+// ===== RÉFÉRENCES COMPLÉMENTAIRES FACULTATIVES (ajoutées) =====
+{id:"veblen",a:"Thorstein Veblen",k:["Veblen"],o:"Théorie de la classe de loisir",typ:"ouvrage",dates:[[1899,"The Theory of the Leisure Class"],[1970,"trad. fr. (Gallimard)"]],cat:"opt",pr:3,
+ t:"La consommation ostentatoire : les classes aisées dépensent pour montrer leur rang, et la valeur d'un bien tient en partie à ce qu'il coûte et signale.",
+ cs:["consommation ostentatoire","loisir ostentatoire","émulation"],dom:"Luxe, logos, signes de statut",ex:[],n:["desir","marque"]},
+{id:"floch",a:"Jean-Marie Floch",k:["Floch"],o:"Sémiotique, marketing et communication. Sous les signes, les stratégies",alt:["Sémiotique, marketing et communication"],typ:"ouvrage",dates:[[1990,"PUF"]],cat:"opt",pr:2,
+ t:"La sémiotique permet d'analyser les stratégies de marque : derrière les signes (logos, espaces, publicités), il y a des systèmes de valeurs organisés.",
+ cs:["sémiotique structurale","valorisations de consommation","identité visuelle"],dom:"Identité de marque, logos, publicités",ex:[],n:["image","marque"]},
+{id:"klein",a:"Naomi Klein",k:["Klein"],o:"No Logo",typ:"ouvrage",dates:[[1999,"1re publication"],[2001,"trad. fr."]],cat:"opt",pr:3,
+ t:"Les grandes marques ont cessé de vendre des produits pour vendre des images et des modes de vie, en externalisant la production et en colonisant l'espace public et culturel.",
+ cs:["marque-image","externalisation","contestation anti-marques"],dom:"Critique des marques, mondialisation",ex:[],n:["marque"]}
+];
+// Niveau 4 : cas réels analysables par plusieurs auteurs
+const CASES=[
+{id:"pepsi",f:"Pepsi, campagne « Live for Now » : le film où Kendall Jenner rejoint une manifestation et tend une canette à un policier est mis en ligne le 4 avril 2017, puis retiré le lendemain après une vague de critiques.",ok:[["shall2","Lecture oppositionnelle : une partie du public décode le film comme une banalisation des luttes pour la justice sociale."],["habermas","Reféodalisation : une marque transforme la contestation publique en décor publicitaire."],["debord","Le spectacle absorbe la contestation et la rend consommable."]],lim:"Aucune de ces théories n'explique seule la vitesse du retrait : il faut penser aussi les réseaux sociaux."},
+{id:"hm",f:"H&M, janvier 2018 : sur son site britannique, un enfant noir pose avec un sweat « Coolest Monkey in the Jungle ». L'enseigne retire l'image et s'excuse.",ok:[["shall","La représentation construit les identités ; l'image réactive une hiérarchie raciale."],["cervulle","La culture marchande est un terrain de rapports de pouvoir de race."],["barthes2","La connotation de l'image dépasse l'intention affichée."]],lim:"Ces auteurs ne disent pas comment la décision a été prise en interne."},
+{id:"nike",f:"Nike, « Dream Crazy » (septembre 2018, Wieden + Kennedy), pour les 30 ans de « Just Do It », avec Colin Kaepernick : appels au boycott et soutiens.",ok:[["shall2","Une même campagne produit des lectures opposées selon les positions politiques."],["dalmeida","La marque transforme son slogan en promesse et en engagement."],["habermas","La marque entre dans un débat public politique."]],lim:"Les effets commerciaux ne se déduisent pas de ces théories."},
+{id:"glossier",f:"Glossier, lancée en octobre 2014 à partir du blog Into The Gloss (2010) ; le nettoyant Milky Jelly naît des commentaires des lectrices à un article sur leur nettoyant idéal.",ok:[["julliard","Une communauté qui partage des façons d'interpréter et de ressentir."],["lazarsfeld","Le bouche-à-oreille et les clientes relais jouent le rôle de leaders d'opinion."],["patrin","La marque circule comme un contenu éditorial plutôt que comme une publicité."]],lim:"Ces théories n'expliquent pas les difficultés ultérieures de la marque."},
+{id:"dove",f:"Dove, « Real Beauty Sketches » (avril 2013) : un portraitiste dessine des femmes d'après leur propre description, puis d'après celle d'inconnus.",ok:[["wrona","Le portrait fabrique une figure, il ne reflète pas une personne."],["barthes","Le mythe d'une beauté « vraie » naturalise une construction de marque."],["goffman","L'écart entre la façade présentée et le regard des autres."]],lim:"Ne permet pas de juger la sincérité de la marque, qui appartient à un grand groupe."},
+{id:"patagonia",f:"Patagonia, « Don't Buy This Jacket » : pleine page dans le New York Times le 25 novembre 2011, jour du Black Friday.",ok:[["baudconso","Même le refus de consommer devient un signe de distinction."],["barthes","Le mythe de la marque vertueuse."],["dalmeida","Une promesse qui engage la marque devant ses publics."]],lim:"La théorie des signes ne mesure pas les effets réels sur la consommation."},
+{id:"jacquemus",f:"Jacquemus, printemps 2023 : vidéos en images de synthèse de sacs Le Bambino géants roulant dans Paris, que beaucoup croient réelles.",ok:[["baud3","Une image sans événement réel derrière : le simulacre."],["benjamin","L'image perd son statut de preuve à l'ère de la reproduction."],["patrin","Un contenu viral qui n'a pas l'air d'une publicité."]],lim:"Le jeu est assumé : on est loin de la perte du réel décrite par Baudrillard."},
+{id:"balenciaga",f:"Balenciaga, novembre 2022 : campagne « Balenciaga Gift Shop » avec des enfants et des peluches en tenue évoquant le bondage ; retrait, excuses, plainte contre la société de production puis abandon.",ok:[["goffman2","Le travail pour garder la face après l'offense."],["arendt","Une réponse toute faite aggrave la crise."],["libaert","Une gestion de crise qui change de stratégie en cours de route."]],lim:"Aucun de ces auteurs ne traite la dimension juridique."},
+{id:"supreme",f:"Supreme × Louis Vuitton, automne-hiver 2017 : boutiques éphémères ouvertes le 30 juin 2017, files d'attente, quantités limitées, revente immédiate plus chère.",ok:[["baud1","L'objet vaut par la différence qu'il signale."],["bourdieu","Un marqueur de distinction pour ceux qui maîtrisent les codes."],["girard","Le désir passe par ce que les autres désirent."],["veblen","Une consommation ostentatoire."]],lim:"Ces théories ne décrivent pas l'économie de la revente."},
+{id:"diesel",f:"Diesel, « Be a Follower » (février 2019, Publicis Italie) : la marque se moque des influenceurs et célèbre leurs followers.",ok:[["lazarsfeld","Interroge le rôle des leaders d'opinion face à ceux qui les suivent."],["horton","Joue avec la relation parasociale entre influenceurs et abonnés."],["publictionnaire","La figure de l'influenceur comme construction marchande."]],lim:"La campagne utilise elle-même des influenceurs : l'ironie a ses limites."},
+{id:"sweeney",f:"Sydney Sweeney apparaît nue dans une publicité pour l'application de paris sportifs Novig (9 septembre 2026) ; des sportives dénoncent l'hypersexualisation des femmes dans le sport.",ok:[["shall2","Une « idée amusante » pour l'actrice, une lecture oppositionnelle pour les sportives."],["barthes2","Le message connoté déborde le message affiché."]],lim:"Événement récent : vérifier les faits avant de le citer."},
+{id:"vw",f:"Volkswagen : la marque vante un « Clean Diesel » ; en septembre 2015, un logiciel truquant les tests antipollution est révélé.",ok:[["barthes","Le mythe du diesel propre démenti par le réel."],["beck","Un risque invisible produit par l'industrie elle-même."],["libaert","Une crise née d'un mensonge, difficile à gérer."]],lim:"Les aspects juridiques et financiers échappent à ces lectures."},
+{id:"kate",f:"10 mars 2024 : une photo de Kate Middleton est retirée par plusieurs agences, dont l'AFP, AP et Reuters, pour retouche, et déclenche une vague d'hypothèses.",ok:[["froissart","La rumeur dit la défiance envers la parole officielle."],["baud3","Une image dont on ne sait plus ce qu'elle montre."],["han","L'exigence de transparence nourrit le soupçon."]],lim:"Ne tranche pas la question des faits."},
+{id:"bottega",f:"Bottega Veneta supprime ses comptes Instagram, Twitter et Facebook en janvier 2021, puis lance en décembre 2021 son journal numérique Issue.",ok:[["watz2","On ne peut pas ne pas communiquer : le retrait est un message."],["bourdieu","Le retrait discret comme signe de distinction."],["patrin","La marque se fait média avec son propre journal."]],lim:"Ne dit pas si la stratégie est rentable."},
+{id:"lelay",f:"Patrick Le Lay, PDG de TF1, dans Les Dirigeants face au changement (2004) : « ce que nous vendons à Coca-Cola, c'est du temps de cerveau humain disponible ».",ok:[["simon","L'attention est la ressource rare."],["wu","Les médias revendent l'attention aux annonceurs."],["citton2","L'attention traitée comme ressource à capter plutôt que comme milieu."]],lim:"La formule simplifie le travail éditorial des chaînes."},
+{id:"tylenol",f:"Tylenol, 1982 : après des empoisonnements au cyanure, Johnson & Johnson retire 31 millions de flacons ; le produit revient avec un emballage scellé devenu la norme.",ok:[["libaert","Le cas d'école de la gestion de crise."],["morin","La crise comme régénération."]],lim:"Les récits de ce cas sont souvent embellis : rester factuel."},
+{id:"cambridge",f:"Cambridge Analytica, révélé le 17 mars 2018 : des données de dizaines de millions d'utilisateurs Facebook ont servi à cibler des messages politiques.",ok:[["deleuze","Le contrôle continu par les données."],["foucault","Une surveillance qui normalise."],["lazarsfeld","Le ciblage individuel remplace-t-il le relais des leaders d'opinion ?"]],lim:"L'efficacité réelle du ciblage reste discutée."},
+{id:"coronation",f:"Couronnement d'Élisabeth II, 2 juin 1953, premier couronnement retransmis à la télévision.",ok:[["dayan","Un événement médiatique cérémoniel qui rassemble un pays."],["habermas","La publicité représentative du pouvoir."]],lim:"Ne dit rien de la réception individuelle."}
+];
+// Niveau 5 : confrontations d'auteurs proches
+const PAIRS=[
+{a:"barthes",b:"baud1",com:"Tous deux lisent les objets et les images de consommation comme des signes.",diff:"Barthes démonte le sens idéologique d'objets ou d'images particuliers (le mythe naturalise) ; Baudrillard décrit un système global où consommer des signes produit la différenciation sociale.",sa:["Le mythe transforme l'histoire en nature.","Le mythologue démonte ce qui semble aller de soi dans une image ou un objet."],sb:["Un objet vaut par sa place dans un système de différences.","Consommer, c'est manipuler des signes qui classent."]},
+{a:"shall2",b:"eco",com:"Tous deux font du récepteur un acteur du sens.",diff:"Hall rattache le décodage aux positions sociales et aux rapports de pouvoir ; Eco décrit la coopération textuelle d'un lecteur que le texte prévoit.",sa:["Le décodage dépend de la position sociale du public.","Une lecture peut être dominante, négociée ou oppositionnelle."],sb:["Le texte prévoit un lecteur modèle.","Le texte laisse des blancs que le lecteur doit combler."]},
+{a:"mcluhan",b:"shannon",com:"Tous deux pensent les supports de transmission plutôt que le contenu.",diff:"Shannon modélise techniquement la transmission d'un signal, sans se soucier du sens ; McLuhan affirme que le médium transforme la société et nos sens.",sa:["Le médium est le message.","Chaque média prolonge nos sens et change nos façons de vivre."],sb:["Le problème est de transmettre un signal malgré le bruit.","Le sens du message est indifférent au problème technique."]},
+{a:"bourdieu",b:"baudconso",com:"Tous deux pensent la consommation comme un moyen de se distinguer.",diff:"Bourdieu rattache les goûts à l'habitus et au capital culturel de classe ; Baudrillard décrit une logique de signes qui fonctionne comme un système autonome.",sa:["Les goûts sont incorporés par l'habitus.","Le capital culturel explique les préférences."],sb:["Les besoins sont produits par le système.","La consommation est un langage de différences."]},
+{a:"goffman",b:"watz2",com:"Tous deux étudient l'interaction plutôt que le message isolé.",diff:"Goffman analyse les rôles, la façade et la scène (dramaturgie) ; Watzlawick formule des axiomes pragmatiques : tout comportement communique, contenu et relation.",sa:["Chacun joue un rôle devant un public.","Il y a une scène et des coulisses."],sb:["On ne peut pas ne pas communiquer.","Toute communication a un aspect de contenu et un aspect de relation."]},
+{a:"habermas",b:"fraser",com:"Tous deux pensent l'espace public comme lieu de débat.",diff:"Habermas décrit l'idéal de l'espace public bourgeois et sa dégradation ; Fraser montre ses exclusions et défend des contre-publics multiples.",sa:["La publicité critique s'est reféodalisée.","Des personnes privées font un usage public de leur raison."],sb:["L'espace public bourgeois excluait certains groupes.","Les groupes dominés forment des contre-publics."]},
+{a:"cochoy",b:"baud1",com:"Tous deux s'intéressent à ce qui rend les objets désirables.",diff:"Cochoy étudie des dispositifs marchands concrets (emballages, vitrines) qui captent la curiosité ; Baudrillard étudie la signification sociale des objets dans un système.",sa:["Le marché séduit en cachant.","Emballages et vitrines captent la curiosité."],sb:["L'objet est un signe dans un code de différences.","On consomme des différences plutôt que des usages."]},
+{a:"lazarsfeld",b:"shall2",com:"Tous deux rompent avec l'idée d'un effet direct des médias.",diff:"Katz et Lazarsfeld mesurent des effets limités qui passent par des relais interpersonnels ; Hall analyse la lutte idéologique autour du sens.",sa:["L'influence passe par des leaders d'opinion.","Les médias touchent d'abord des relais."],sb:["Le sens est codé puis décodé selon des positions sociales.","Le public peut résister au sens dominant."]},
+{a:"debord",b:"baud3",com:"Tous deux critiquent une société saturée d'images.",diff:"Pour Debord, le spectacle sépare les gens d'un vécu réel qui existe encore ; pour Baudrillard, les simulacres ne renvoient plus à aucun réel.",sa:["Le spectacle est un rapport social médiatisé par des images.","Ce qui était vécu s'est éloigné dans une représentation."],sb:["Les signes ne renvoient plus à aucune réalité.","La copie précède et remplace le réel."]},
+{a:"veblen",b:"bourdieu",com:"Tous deux relient consommation et rang social.",diff:"Veblen décrit une dépense ostentatoire, visible et voulue ; Bourdieu montre une distinction incorporée, souvent discrète, liée à l'habitus.",sa:["Les classes aisées dépensent pour montrer leur rang.","La valeur d'un bien tient à ce qu'il coûte et signale."],sb:["Le goût est incorporé et classe ceux qui l'expriment.","Les dominants montrent leur distance à la nécessité."]}
 ];
 
-// profils : chaque joueuse a sa propre progression
+// ---------- stockage et profils ----------
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let P={list:[],cur:''};try{P=JSON.parse(LS.get('jeuAuteurs:profils')||'null')||P}catch(e){}
 if(!P.list.length&&LS.get('jeuAuteurs')){P={list:['Elise'],cur:'Elise'};LS.set('jeuAuteurs:p:Elise',LS.get('jeuAuteurs'));LS.set('jeuAuteurs:profils',JSON.stringify(P))}
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S;
-function loadS(){S={miss:{},ok:{},added:[],rec:{}};try{const r=JSON.parse(LS.get('jeuAuteurs:p:'+P.cur)||'null');if(r)S={miss:r.miss||{},ok:r.ok||{},added:r.added||[],rec:r.rec||{}}}catch(e){}
-  S.added.forEach(x=>{if(!Array.isArray(x.k))x.k=[String(x.k||x.a)];if(!x.n)x.n=[];if(!Array.isArray(x.i))x.i=[String(x.i||'')];x.p='u'});
+const SK=[['r','Reconnaissance'],['ti','Titre'],['da','Date'],['th','Thèse'],['ap','Application'],['di','Distinction']];
+function normAdded(x){if(!Array.isArray(x.k))x.k=[String(x.k||x.a)];if(!x.n)x.n=[];x.cat='perso';x.pr=x.pr||2;
+  if(!x.dates){const y=parseInt(x.y||x.d);x.dates=isNaN(y)?[]:[[y,'ajout personnel']]}
+  if(!x.ex){const i=Array.isArray(x.i)?x.i:[x.i];x.ex=i.filter(Boolean).map(f=>({f}))}x.cs=x.cs||[];return x}
+function loadS(){S={miss:{},ok:{},added:[],rec:{},sk:{}};try{const r=JSON.parse(LS.get('jeuAuteurs:p:'+P.cur)||'null');if(r)S={miss:r.miss||{},ok:r.ok||{},added:r.added||[],rec:r.rec||{},sk:r.sk||{}}}catch(e){}
+  S.added.forEach(normAdded);
   const w=document.getElementById('who');if(w)w.innerHTML=P.cur?`Profil : ${esc(P.cur)} · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">changer</button>`:'Prépa CELSA · parcours Marque';const c=document.getElementById('chg');if(c)c.onclick=profiles}
 const save=()=>{if(P.cur)LS.set('jeuAuteurs:p:'+P.cur,JSON.stringify(S))};
 const ALL=()=>B.concat(S.added);
-const $=s=>document.querySelector(s),app=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>ALL().find(x=>x.id===id);
+// ---------- utilitaires ----------
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L=n=>String.fromCharCode(65+n);
 const fam=x=>x.k[0].toLowerCase();
@@ -226,39 +611,57 @@ const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%997;return h};
 const col=x=>COLS[hsh(fam(x))%COLS.length];
 const ini=x=>{const w=x.a.replace(/\(.*?\)/g,'').split(/ et |, /)[0].trim().split(' ').filter(Boolean);return(w.length>1?w[0][0]+w[w.length-1][0]:w[0].slice(0,2)).toUpperCase()};
 const av=(x,c='')=>`<span class="av ${c}" style="background:${col(x)}" aria-hidden="true">${esc(ini(x))}</span>`;
-const BIB={g:['b-g','CELSA · commune'],k:['b-k','CELSA · Marque'],t:['b-t','Tocqueville'],u:['b-u','Ton ajout']};
-const badge=x=>(x.p||'').split('').map(c=>BIB[c]?`<span class="tag ${BIB[c][0]}">${BIB[c][1]}</span>`:'').join(' ');
+const years=x=>(x.dates||[]).map(d=>String(d[0]));
+const d1=x=>x.dates&&x.dates.length?String(x.dates[0][0]):'sans date';
+const dfull=x=>x.dates&&x.dates.length?x.dates.map(d=>`${d[0]} (${d[1]})`).join(' · '):'sans date';
+const inC=x=>!!(x.bib&&(x.bib.c||x.bib.m)),inT=x=>!!(x.bib&&x.bib.t),both=x=>inC(x)&&inT(x);
+const badge=x=>{const b=[];if(x.bib){if(x.bib.c)b.push('<span class="tag b-g">CELSA · commune</span>');if(x.bib.m)b.push('<span class="tag b-k">CELSA · Marque</span>');if(x.bib.t)b.push('<span class="tag b-t">Tocqueville</span>');if(both(x))b.push('<span class="tag b-both">Les deux bibliographies</span>')}
+  if(x.cat==='opt')b.push('<span class="tag b-u">Complémentaire</span>');if(x.cat==='perso')b.push('<span class="tag b-u">Ton ajout</span>');
+  b.push(`<span class="tag b-p">Priorité ${x.pr}</span>`);if(x.av)b.push('<span class="tag t-mid">À vérifier</span>');return b.join(' ')};
 const fmt=n=>String(Math.round(n*100)/100).replace('.',',');
-const bib=x=>x.p&&/[gkt]/.test(x.p);
-const known=x=>(S.ok[x.id]||0)>=2&&!(S.miss[x.id]);
-// thème
+// ---------- compétences ----------
+const inCase=new Set(CASES.flatMap(c=>c.ok.map(o=>o[0]))),inPair=new Set(PAIRS.flatMap(p=>[p.a,p.b]));
+const sk=(x,k)=>((S.sk[x.id]||{})[k]||0);
+function skill(x,k,ok,step=1){const o=S.sk[x.id]=S.sk[x.id]||{};o[k]=Math.max(-1,Math.min(3,(o[k]||0)+(ok?step:-1)));
+  if(ok){S.ok[x.id]=(S.ok[x.id]||0)+1;S.miss[x.id]=Math.max(0,(S.miss[x.id]||0)-1)}else S.miss[x.id]=(S.miss[x.id]||0)+1}
+function mastered(x){if(sk(x,'r')<1||sk(x,'ti')<2||sk(x,'th')<2)return false;if(x.dates&&x.dates.length&&sk(x,'da')<1)return false;
+  if(inCase.has(x.id)&&sk(x,'ap')<1)return false;if(inPair.has(x.id)&&sk(x,'di')<1)return false;return true}
+const dots=x=>`<span class="dots">${SK.map(([k,l])=>{if(k==='ap'&&!inCase.has(x.id))return'';if(k==='di'&&!inPair.has(x.id))return'';if(k==='da'&&!(x.dates&&x.dates.length))return'';const v=sk(x,k);return `<i class="${v>=2?'d2':v>=1?'d1':v<0?'dk':''}" title="${l}"></i>`}).join('')}</span>`;
+// ---------- filtres ----------
 let theme='',level=1;
-const THEMES=()=>[['','Tous les auteurs'],['g','Biblio CELSA commune'],['k','Biblio CELSA Marque'],['t','Biblio Tocqueville'],['rev','À revoir']].concat(Object.entries(N));
-const themeName=()=>THEMES().find(t=>t[0]===theme)[1];
-const inTheme=x=>!theme||(theme==='rev'?S.miss[x.id]:theme.length===1?(x.p||'').includes(theme):(x.n||[]).includes(theme));
+const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Auteurs étudiés en cours'],['opt','Complémentaires facultatives'],['rev','À revoir']]],
+ ['Priorité',[['p1','Priorité 1'],['p2','Priorité 2'],['p3','Priorité 3']]],['Notions',Object.entries(N)]];
+const THEMES=()=>TG.flatMap(g=>g[1]);
+const themeName=()=>(THEMES().find(t=>t[0]===theme)||['','Toutes'])[1];
+function inTheme(x){if(!theme)return true;if(theme==='c')return inC(x);if(theme==='t')return inT(x);if(theme==='both')return both(x);if(theme==='cours')return x.cat==='cours'||x.cat==='perso';if(theme==='opt')return x.cat==='opt';
+  if(theme==='rev')return(S.miss[x.id]||0)>0;if(/^p[123]$/.test(theme))return x.pr===+theme[1];return(x.n||[]).includes(theme)}
 const POOL=()=>ALL().filter(inTheme);
 const nfam=p=>new Set(p.map(fam)).size;
-function pick(n,pool){pool=pool||POOL();const out=[],seen=new Set();const w=x=>1+(S.miss[x.id]||0)*2+(bib(x)?2:0)+(known(x)?0:1);
-  for(let g=0;out.length<n&&g<500;g++){const c=pool.filter(x=>!out.includes(x)&&!seen.has(fam(x)));if(!c.length)break;let r=Math.random()*c.reduce((s,x)=>s+w(x),0);for(const x of c){r-=w(x);if(r<=0){out.push(x);seen.add(fam(x));break}}}return out}
-function mark(x,ok){if(ok){S.ok[x.id]=(S.ok[x.id]||0)+1;S.miss[x.id]=Math.max(0,(S.miss[x.id]||0)-1)}else{S.miss[x.id]=(S.miss[x.id]||0)+1}}
-// orthographe
+function pick(n,pool){pool=pool||POOL();const out=[],seen=new Set();const w=x=>1+(S.miss[x.id]||0)*2+(4-x.pr)+(mastered(x)?0:1);
+  for(let g=0;out.length<n&&g<600;g++){const c=pool.filter(x=>!out.includes(x)&&!seen.has(fam(x)));if(!c.length)break;let r=Math.random()*c.reduce((s,x)=>s+w(x),0);for(const x of c){r-=w(x);if(r<=0){out.push(x);seen.add(fam(x));break}}}return out}
+// ---------- orthographe ----------
 const clean=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[«»"“”.,:;!?()\[\]]/g,' ').replace(/\s+/g,' ').trim();
 const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
-const art=s=>s.replace(/^(l'|le |la |les |un |une |the |a )/,'');
+const art=s=>s.replace(/^(l'|l |le |la |les |un |une |the |a )/,'');
 const squash=s=>s.replace(/['\s-]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function cmp(input,targets,isTitle){let u=clean(input);if(!u)return{r:'none'};if(isTitle)u=art(u);let best={r:'ko'};
   for(const t0 of targets){let t=clean(t0);if(isTitle)t=art(t);if(squash(u)===squash(t))return{r:'ok',t:t0};const a=squash(deacc(u)),b=squash(deacc(t));
     if(a===b){best={r:'orth',t:t0};continue}const tol=b.length<=5?1:b.length<=12?2:Math.ceil(b.length*.15);if(lev(a,b)<=tol&&best.r!=='orth')best={r:'orth',t:t0}}return best}
+// le titre principal avant le premier point est aussi accepté (« La Distinction » pour « La Distinction. Critique sociale du jugement »)
+const bookT=x=>{const t=[x.o].concat(x.alt||[]);const s=x.o.split('. ')[0];if(s!==x.o&&s.length>3)t.push(s);return t};
+const authT=x=>x.k.concat([x.a.replace(/\(.*?\)/g,'').trim(),x.a]);
+// auteur : accepte le nom complet, un seul des coauteurs, ou « Prénom Nom » d'un coauteur
+function cmpA(input,x){const T=authT(x),parts=[input].concat(String(input).split(/\s+et\s+|,|&|\//i));const cand=[];parts.forEach(p=>{p=p.replace(/\(.*?\)/g,'').trim();if(!p)return;cand.push(p);const w=p.split(/\s+/);if(w.length>1)cand.push(w.slice(1).join(' '),w[w.length-1])});
+  let best={r:clean(input)?'ko':'none'};for(const c of cand){const r=cmp(c,T,false);if(r.r==='ok')return r;if(r.r==='orth')best=r}return best}
 const tag=r=>r==='ok'?'<span class="tag t-ok">Juste</span>':r==='orth'?'<span class="tag t-mid">Orthographe</span>':'<span class="tag t-ko">'+(r==='none'?'Vide':'Faux')+'</span>';
-const authT=x=>x.k.concat([x.a]),bookT=x=>[x.o].concat(x.alt||[]);
-// effets
+// ---------- effets ----------
 let combo=0;
 function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1200)}
 function hit(ok,label){combo=ok?combo+1:0;const c=$('.combo');if(c){c.textContent='série '+combo;c.classList.remove('pop');void c.offsetWidth;if(ok)c.classList.add('pop')}toast(label||(ok?(combo>2?`Juste ! série de ${combo}`:'Juste !'):'Raté'))}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=COLS[i%6];e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
-// navigation : retour = page précédente
+// ---------- navigation ----------
 let G=null;const H=[];
 function nav(fn){const t=$('.toast');if(t)t.classList.remove('on');H.push({fn,g:G?structuredClone(G):null,c:combo});fn();window.scrollTo(0,0)}
 function back(){H.pop();const p=H[H.length-1];if(!p){goHome();return}G=p.g?structuredClone(p.g):null;combo=p.c;p.fn();window.scrollTo(0,0)}
@@ -266,49 +669,51 @@ function goHome(){H.length=0;G=null;nav(home)}
 function top(p,label){return `<div class="top"><button class="ib" id="back" aria-label="Page précédente">&#8592;</button>${p!=null?`<div class="prog"><i style="width:${p*100}%"></i></div><span class="cnt">${esc(label||'')}</span><span class="combo">série ${combo}</span>`:`<span style="flex:1;font-weight:800">${esc(label||'')}</span>`}</div>`}
 function bindBack(){const b=$('#back');if(b)b.onclick=back}
 const recKey=()=>`L${level}|${theme||'tous'}`;
-// accueil
-const LV=[
- {n:1,t:'Découverte',d:"Relie chaque auteur à sa thèse, puis choisis l'auteur parmi 4. Rien à écrire.",bg:'var(--lime)',ic:'<svg viewBox="0 0 90 90"><circle cx="25" cy="30" r="14" fill="#1f2d66"/><circle cx="65" cy="62" r="14" fill="#1f2d66"/><path d="M33 40 57 54" stroke="#1f2d66" stroke-width="6" stroke-linecap="round"/></svg>'},
- {n:2,t:'Intermédiaire',d:"Thèse + auteur ou ouvrage : tape l'élément qui manque.",bg:'var(--pink)',ic:'<svg viewBox="0 0 90 90"><rect x="12" y="30" width="66" height="34" rx="10" fill="#1f2d66"/><rect x="22" y="42" width="26" height="10" rx="4" fill="#FFCBF8"/></svg>'},
- {n:3,t:'Expert',d:"La thèse seule : tape l'auteur et l'ouvrage. Date en bonus.",bg:'var(--vio)',ic:'<svg viewBox="0 0 90 90"><path d="M45 10 55 35 82 36 61 53 68 80 45 65 22 80 29 53 8 36 35 35Z" fill="#1f2d66"/></svg>'},
-];
-function home(){
-  const pool=POOL(),rev=ALL().filter(x=>S.miss[x.id]).length,kn=ALL().filter(known).length,ok=nfam(pool)>=3;
-  app.innerHTML=`<section class="hello"><div><h1>Bonjour ${esc(P.cur)}</h1><p>Choisis un thème, puis un niveau. Commence par Découverte et monte quand tu dépasses 16/20.</p></div>
-  <svg class="books" viewBox="0 0 150 130" aria-hidden="true"><rect x="18" y="92" width="118" height="22" rx="6" fill="#1f2d66"/><rect x="28" y="68" width="100" height="22" rx="6" fill="#E6F7A8"/><rect x="22" y="44" width="108" height="22" rx="6" fill="#FFCBF8"/><rect x="40" y="20" width="80" height="22" rx="6" fill="#D3E6FF"/><rect x="34" y="96" width="70" height="4" rx="2" fill="#B4C3FF"/><rect x="40" y="76" width="54" height="4" rx="2" fill="#1f2d66"/><rect x="36" y="52" width="60" height="4" rx="2" fill="#1f2d66"/></svg></section>
-  <div class="stats"><div class="st" style="background:var(--sky)"><b>${pool.length}</b><span>fiches · ${esc(themeName())}</span></div><div class="st" style="background:var(--pink)"><b>${rev}</b><span>auteurs à revoir</span></div><div class="st" style="background:var(--lime)"><b>${kn}</b><span>auteurs sus (réussis 2 fois)</span></div></div>
-  <div class="lab">Thème</div>
-  <div class="chips">${THEMES().map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div>
-  ${ok?'':'<p style="color:var(--ko);font-weight:600;font-size:14px">Pas assez de fiches dans ce thème pour jouer : choisis-en un autre.</p>'}
-  <div class="lab">Niveau</div>
-  <div class="lv">${LV.map(x=>{level=x.n;const r=S.rec[recKey()];return `<button class="lc" data-l="${x.n}" style="background:${x.bg}"${ok?'':' disabled'}><span class="num">Niveau ${x.n}</span><h3>${x.t}</h3><p>${x.d}</p><span class="rec">${r!=null?`Record « ${esc(themeName())} » : ${fmt(r)}/20`:'Jamais joué sur ce thème'}</span>${x.ic}</button>`}).join('')}
-  <button class="lc" id="bk" style="background:var(--sky)"><span class="num">Révision</span><h3>Ma banque</h3><p>Toutes les fiches du thème en cartes à retourner. Ajoute un auteur.</p>${'<svg viewBox="0 0 90 90"><rect x="14" y="18" width="46" height="58" rx="8" fill="#1f2d66"/><rect x="30" y="12" width="46" height="58" rx="8" fill="#B4C3FF"/></svg>'}</button></div>`;
-  level=1;
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;home()});
-  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;combo=0;[startL1,startL2,startL3][level-1]()});
-  $('#bk').onclick=()=>nav(bank);
-  const sc=app.querySelector('.chip.sel');if(sc&&theme)sc.scrollIntoView({block:'nearest',inline:'center'});
-}
 const panel=h=>`<div class="panel">${h}</div>`;
-function end(score,max,list,again){
-  score=Math.min(score,max);const sc=Math.round(score/max*200)/10,k=recKey();const rec=S.rec[k]==null||sc>S.rec[k];if(rec)S.rec[k]=sc;save();
-  app.innerHTML=panel(top(1,'Terminé')+`<div class="q"><h2>${sc>=16?'Excellent':sc>=12?'Bien joué':sc>=8?'Ça vient':'On s\'accroche'}</h2><p>Niveau ${level} · ${esc(themeName())}${rec?' · nouveau record':''}</p></div><div class="big">${fmt(score)}<span> / ${max}</span></div>
-  <p style="text-align:center;color:var(--soft);font-weight:600">soit ${fmt(sc)} / 20${sc>=16&&level<3?` · tu peux passer au niveau ${level+1}`:''}</p>
-  ${list.length?`<div class="lab">À revoir (ils reviendront plus souvent)</div><div class="opts">${list.map(x=>`<div class="opt" style="cursor:default">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span> (${esc(x.d)})</small><small style="color:var(--ink)">${esc(x.t)}</small></span></div>`).join('')}</div>`:'<p style="text-align:center">Aucun auteur à revoir.</p>'}
-  <div class="foot"><button class="pill" id="again">Rejouer</button>${sc>=16&&level<3?`<button class="pill ghost" id="up">Passer au niveau ${level+1}</button>`:''}<button class="pill ghost" id="h">Accueil</button></div>`);
-  bindBack();$('#again').onclick=()=>{combo=0;again()};$('#h').onclick=goHome;const u=$('#up');if(u)u.onclick=()=>{level++;combo=0;[startL1,startL2,startL3][level-1]()};if(sc>=14)confetti();
+const chipsHTML=()=>TG.map(([g,l])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>`).join('');
+// ---------- accueil ----------
+const LV=[
+ {n:1,t:'Reconnaissance',d:"Relie chaque auteur à sa thèse, puis choisis l'auteur d'une thèse parmi 4.",bg:'var(--lime)',ic:'<svg viewBox="0 0 90 90"><circle cx="25" cy="30" r="14" fill="#1f2d66"/><circle cx="65" cy="62" r="14" fill="#1f2d66"/><path d="M33 40 57 54" stroke="#1f2d66" stroke-width="6" stroke-linecap="round"/></svg>'},
+ {n:2,t:'Restitution',d:"Thèse + auteur ou ouvrage : tape l'élément qui manque.",bg:'var(--pink)',ic:'<svg viewBox="0 0 90 90"><rect x="12" y="30" width="66" height="34" rx="10" fill="#1f2d66"/><rect x="22" y="42" width="26" height="10" rx="4" fill="#FFCBF8"/></svg>'},
+ {n:3,t:'Maîtrise',d:"La thèse seule : tape l'auteur, l'ouvrage et la date.",bg:'var(--vio)',ic:'<svg viewBox="0 0 90 90"><path d="M45 10 55 35 82 36 61 53 68 80 45 65 22 80 29 53 8 36 35 35Z" fill="#1f2d66"/></svg>'},
+ {n:4,t:'Application',d:"Une campagne réelle : quels auteurs pour l'analyser, et pourquoi ?",bg:'var(--sky)',ic:'<svg viewBox="0 0 90 90"><rect x="10" y="18" width="70" height="46" rx="8" fill="#1f2d66"/><path d="M40 64 35 78h20l-5-14" fill="#1f2d66"/><circle cx="45" cy="41" r="10" fill="#D3E6FF"/></svg>'},
+ {n:5,t:'Confrontation',d:"Deux auteurs proches : qui dirait quoi, et ce qui les sépare.",bg:'var(--peach)',ic:'<svg viewBox="0 0 90 90"><circle cx="32" cy="45" r="20" fill="#1f2d66"/><circle cx="58" cy="45" r="20" fill="#1f2d66" opacity=".6"/></svg>'}
+];
+const STARTS=()=>[startL1,startL2,startL3,startL4,startL5];
+function home(){
+  const pool=POOL(),all=ALL(),rev=all.filter(x=>(S.miss[x.id]||0)>0).length,kn=all.filter(mastered).length,ok=nfam(pool)>=3;
+  app.innerHTML=`<section class="hello"><div><h1>Bonjour ${esc(P.cur)}</h1><p>Choisis un filtre, puis un niveau. Monte au niveau suivant quand tu dépasses 16/20.</p></div>
+  <svg class="books" viewBox="0 0 150 130" aria-hidden="true"><rect x="18" y="92" width="118" height="22" rx="6" fill="#1f2d66"/><rect x="28" y="68" width="100" height="22" rx="6" fill="#E6F7A8"/><rect x="22" y="44" width="108" height="22" rx="6" fill="#FFCBF8"/><rect x="40" y="20" width="80" height="22" rx="6" fill="#D3E6FF"/></svg></section>
+  <div class="stats"><div class="st" style="background:var(--sky)"><b>${pool.length}</b><span>fiches · ${esc(themeName())}</span></div><div class="st" style="background:var(--pink)"><b>${rev}</b><span>à revoir</span></div><div class="st" style="background:var(--lime)"><b>${kn}</b><span>maîtrisées (toutes compétences)</span></div></div>
+  <div class="lab">Filtrer</div>${chipsHTML()}
+  ${ok?'':'<p style="color:var(--ko);font-weight:600;font-size:14px">Pas assez de fiches dans ce filtre pour jouer aux niveaux 1 à 3.</p>'}
+  <div class="lab">Niveau</div>
+  <div class="lv">${LV.map(x=>{const k=`L${x.n}|${theme||'tous'}`,r=S.rec[k];const dis=x.n<=3&&!ok;return `<button class="lc" data-l="${x.n}" style="background:${x.bg}"${dis?' disabled':''}><span class="num">Niveau ${x.n}</span><h3>${x.t}</h3><p>${x.d}</p><span class="rec">${r!=null?`Record « ${esc(themeName())} » : ${fmt(r)}/20`:'Jamais joué avec ce filtre'}</span>${x.ic}</button>`}).join('')}
+  <button class="lc" id="bk" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Révision</span><h3>Banque de fiches</h3><p>Thèse, concepts, exemples analysés, références exactes et ton suivi par compétence.</p></button></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;home()});
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;combo=0;STARTS()[level-1]()});
+  $('#bk').onclick=()=>nav(bank);
 }
-const backFace=x=>`<div class="face back">${av(x,'l')}<h3>${esc(x.a)}</h3><p><span class="u">${esc(x.o)}</span> (${esc(x.d)})</p><p>${esc(x.t)}</p></div>`;
-// NIVEAU 1
+function end(score,max,list,again){
+  score=Math.min(score,max);const sc=max?Math.round(score/max*200)/10:0,k=recKey();const rec=S.rec[k]==null||sc>S.rec[k];if(rec)S.rec[k]=sc;save();
+  app.innerHTML=panel(top(1,'Terminé')+`<div class="q"><h2>${sc>=16?'Excellent':sc>=12?'Bien joué':sc>=8?'Ça vient':'On s\'accroche'}</h2><p>Niveau ${level} · ${esc(themeName())}${rec?' · nouveau record':''}</p></div><div class="big">${fmt(score)}<span> / ${max}</span></div>
+  <p style="text-align:center;color:var(--soft);font-weight:600">soit ${fmt(sc)} / 20${sc>=16&&level<5?` · tu peux passer au niveau ${level+1}`:''}</p>
+  ${list.length?`<div class="lab">À revoir</div><div class="opts">${list.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span> (${esc(d1(x))})</small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}</div>`:'<p style="text-align:center">Rien à revoir sur cette partie.</p>'}
+  <div class="foot"><button class="pill" id="again">Rejouer</button>${sc>=16&&level<5?`<button class="pill ghost" id="up">Passer au niveau ${level+1}</button>`:''}<button class="pill ghost" id="h">Accueil</button></div>`);
+  bindBack();$('#again').onclick=()=>{combo=0;again()};$('#h').onclick=goHome;const u=$('#up');if(u)u.onclick=()=>{level++;combo=0;STARTS()[level-1]()};
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)));if(sc>=14)confetti();
+}
+const backFace=x=>`<div class="face back">${av(x,'l')}<h3>${esc(x.a)}</h3><p><span class="u">${esc(x.o)}</span></p><p style="font-size:13px">${esc(dfull(x))}</p><p>${esc(x.t)}</p></div>`;
+// ---------- NIVEAU 1 ----------
 const PAL=['#C9D4FF','#EEFBBF','#FFD6FA','#DDEBFF','#DDD6FF'];
-function startL1(){const set=pick(5);G={set,links:{},sel:null,s1:0,s2:0,i:0,wrong:new Set()};G.right=shuf(set);nav(()=>relie(false))}
+function startL1(){const set=pick(5);G={set,links:{},sel:null,s1:0,s2:0,i:0,wrong:[]};G.right=shuf(set);nav(()=>relie(false))}
 function relie(done){
   const n=Object.keys(G.links).length,T=G.set.length,cc=id=>PAL[G.set.findIndex(x=>x.id===id)];
   const left=G.set.map(x=>{const lk=G.links[x.id];let c='opt pc',st='';
     if(done)c+=lk===x.id?' ok':' ko';else if(G.sel===x.id)c+=' sel';
     if(!done&&(lk||G.sel===x.id))st=`border-color:var(--navy);background:${cc(x.id)};color:#1f2d66`;
-    const fix=done&&lk!==x.id?`<small style="color:var(--ko);font-weight:700">Bonne thèse : ${L(G.right.indexOf(x))}</small>`:'';
-    return `<button class="${c}" style="${st}" data-a="${x.id}"${done?' disabled':''}>${av(x)}<span><b>${esc(x.a)}</b><small${st?' style="color:#1f2d66"':''}><span class="u">${esc(x.o)}</span> (${esc(x.d)})${lk&&!done?` · thèse ${L(G.right.findIndex(r=>r.id===lk))}`:''}</small>${fix}</span></button>`}).join('');
+    const fix=done&&lk!==x.id?`<small style="color:var(--ko);font-weight:700">Bonne thèse : ${L(G.right.findIndex(r=>r.id===x.id))}</small>`:'';
+    return `<button class="${c}" style="${st}" data-a="${x.id}"${done?' disabled':''}>${av(x)}<span><b>${esc(x.a)}</b><small${st?' style="color:#1f2d66"':''}><span class="u">${esc(x.o)}</span>${lk&&!done?` · thèse ${L(G.right.findIndex(r=>r.id===lk))}`:''}</small>${fix}</span></button>`}).join('');
   const right=G.right.map((x,j)=>{const owner=Object.keys(G.links).find(k=>G.links[k]===x.id);const st=owner&&!done?`border-color:var(--navy);background:${cc(owner)};color:#1f2d66`:'';
     return `<button class="opt pc" style="${st}" data-r="${x.id}"${done?' disabled':''}><span class="bx">${L(j)}</span><span style="font-size:15px">${esc(x.t)}</span></button>`}).join('');
   app.innerHTML=panel(top(done?.5:n/T/2,'Niveau 1 · Relie')+`<div class="q"><h2>Relie chaque auteur à sa thèse</h2><p>${done?`${G.s1} / ${T} bonnes associations`:'Touche un auteur, puis sa thèse : ils prennent la même couleur.'}</p></div>
@@ -318,7 +723,7 @@ function relie(done){
   if(done){$('#nx').onclick=()=>{G.order=shuf(G.set);G.i=0;nav(()=>qcm(false))};return}
   app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{G.sel=G.sel===b.dataset.a?null:b.dataset.a;relie(false);if(G.sel)$('#th').scrollIntoView({behavior:'smooth',block:'start'})});
   app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!G.sel){toast('Choisis d\'abord un auteur');return}for(const k in G.links)if(G.links[k]===b.dataset.r)delete G.links[k];G.links[G.sel]=b.dataset.r;G.sel=null;relie(false)});
-  const v=$('#val');if(v)v.onclick=()=>{G.set.forEach(x=>{if(G.links[x.id]===x.id)G.s1++;else G.wrong.add(x.id)});nav(()=>relie(true));toast(`${G.s1} / ${T}`);if(G.s1===T)confetti()};
+  const v=$('#val');if(v)v.onclick=()=>{G.set.forEach(x=>{const ok=G.links[x.id]===x.id;if(ok)G.s1++;else if(!G.wrong.includes(x.id))G.wrong.push(x.id);skill(byId(x.id),'r',ok)});save();nav(()=>relie(true));toast(`${G.s1} / ${T}`);if(G.s1===T)confetti()};
 }
 function qcm(done){
   const x=G.order[G.i],T=G.set.length;
@@ -328,76 +733,137 @@ function qcm(done){
    return `<button class="${c}" data-c="${j}"${done?' disabled':''}>${av(y)}<span><b>${esc(y.a)}</b><small><span class="u">${esc(y.o)}</span></small></span></button>`}).join('')}</div>
   ${done?`<div class="foot"><button class="pill" id="nx">${G.i<T-1?'Suivant':'Voir mon score'}</button></div>`:''}`);
   bindBack();
-  if(done){$('#nx').onclick=()=>{G.i++;if(G.i<T)nav(()=>qcm(false));else{G.set.forEach(y=>mark(y,!G.wrong.has(y.id)));const s=G.s1+G.s2,w=G.set.filter(y=>G.wrong.has(y.id));nav(()=>end(s,T*2,w,startL1))}};return}
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{G.pick=G.ch[+b.dataset.c];const ok=G.pick.id===x.id;if(ok)G.s2++;else G.wrong.add(x.id);qcm(true);hit(ok)});
+  if(done){$('#nx').onclick=()=>{G.i++;if(G.i<T)nav(()=>qcm(false));else{const s=G.s1+G.s2,w=G.wrong.map(byId);nav(()=>end(s,T*2,w,startL1))}};return}
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{G.pick=G.ch[+b.dataset.c];const ok=G.pick.id===x.id;if(ok)G.s2++;else if(!G.wrong.includes(x.id))G.wrong.push(x.id);skill(byId(x.id),'r',ok);save();qcm(true);hit(ok)});
 }
-// NIVEAUX 2 et 3
-function startL2(){const set=pick(8);G={set,i:0,s:0,wrong:new Set(),ask:set.map(()=>Math.random()<.5?'a':'o')};nav(type2)}
-function startL3(){const set=pick(8);G={set,i:0,s:0,wrong:new Set()};nav(type3)}
+// ---------- NIVEAUX 2 et 3 ----------
+function startL2(){const set=pick(8);G={set,i:0,s:0,wrong:[],ask:set.map(()=>Math.random()<.5?'a':'o')};nav(type2)}
+function startL3(){const set=pick(8);G={set,i:0,s:0,wrong:[]};nav(type3)}
 function shell(x,front,fields,lab){
   return panel(top(G.i/G.set.length,lab)+`<div class="flip" id="card"><div class="in"><div class="face front"><span class="tag">Thèse</span><div class="cl">${esc(x.t)}</div>${front}</div>${backFace(x)}</div></div>
   <form id="f">${fields}<div class="hint"><button type="button" class="hb" id="h1">Voir les initiales (−0,25)</button></div>
   <div class="foot" style="margin-top:12px"><button class="pill" type="submit">Retourner la carte</button><button class="pill ghost" type="button" id="sk">Je ne sais pas</button></div></form><div id="out"></div>`);
 }
 function after(x,full,p,rows,again){
-  $('#card').classList.add('on');$('#f').remove();G.s+=p;if(!full)G.wrong.add(x.id);mark(x,full);save();
+  $('#card').classList.add('on');$('#f').remove();G.s+=p;if(!full&&!G.wrong.includes(x.id))G.wrong.push(x.id);save();
   $('#out').innerHTML=`<div class="res">${rows}</div><div class="foot"><button class="pill" id="nx">${G.i<G.set.length-1?'Thèse suivante':'Voir mon score'}</button></div>`;
   hit(full,`+ ${fmt(p)} point${p>1?'s':''}`);if(full&&combo>=4)confetti();
-  $('#nx').focus();$('#nx').onclick=()=>{G.i++;if(G.i<G.set.length)nav(again);else{const s=G.s,w=G.set.filter(y=>G.wrong.has(y.id)),m=G.set.length;nav(()=>end(s,m,w,level===2?startL2:startL3))}};
+  $('#nx').focus();$('#nx').onclick=()=>{G.i++;if(G.i<G.set.length)nav(again);else{const s=G.s,w=G.wrong.map(byId),m=G.set.length;nav(()=>end(s,m,w,level===2?startL2:startL3))}};
 }
 const orthRow=(lab,typed,good)=>`<div class="orth">${lab} : tu as écrit « ${esc(typed)} », on écrit « ${esc(good)} »</div>`;
 function type2(){
-  const x=G.set[G.i],q=G.ask[G.i];let hint=0;
+  const x=byId(G.set[G.i].id),q=G.ask[G.i];let hint=0;
   const front=q==='a'?`<div style="font-size:15px;font-weight:600">Ouvrage : <span class="u">${esc(x.o)}</span></div>`:`<div style="font-size:15px;font-weight:600">Auteur : ${esc(x.a)}</div>`;
-  app.innerHTML=shell(x,front,`<label class="fld">${q==='a'?'Qui l\'a écrit ?':'Quel ouvrage ?'}<input id="i1" autocomplete="off" spellcheck="false"></label>`,`Niveau 2 · ${G.i+1}/${G.set.length}`);
+  app.innerHTML=shell(x,front,`<label class="fld">${q==='a'?'Qui l\'a écrit ?':'Quel ouvrage ou texte ?'}<input id="i1" autocomplete="off" spellcheck="false"></label>`,`Niveau 2 · ${G.i+1}/${G.set.length}`);
   bindBack();$('#i1').focus();
   $('#h1').onclick=e=>{hint=.25;e.target.disabled=true;$('#i1').placeholder=(q==='a'?x.k[0]:art(x.o)).slice(0,2)+'…';toast('Initiales affichées')};
-  const go=v=>{const r=cmp(v,q==='a'?authT(x):bookT(x),q==='o');const raw=r.r==='ok'?1:r.r==='orth'?.5:0,p=Math.max(0,raw-hint);
+  const go=v=>{const r=q==='a'?cmpA(v,x):cmp(v,bookT(x),true);const raw=r.r==='ok'?1:r.r==='orth'?.5:0,p=Math.max(0,raw-hint);
+    skill(x,q==='a'?'th':'ti',raw===1,hint?0:1);
     after(x,raw===1,p,`<div>${tag(r.r)}<span>${q==='a'?'Auteur':'Ouvrage'}${v?` : ${esc(v)}`:''}</span></div>${r.r==='orth'?orthRow(q==='a'?'Auteur':'Ouvrage',v,q==='a'?x.a:(r.t||x.o)):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type2)};
   $('#f').onsubmit=e=>{e.preventDefault();go($('#i1').value)};$('#sk').onclick=()=>go('');
 }
 function type3(){
-  const x=G.set[G.i];let hint=0;
-  app.innerHTML=shell(x,'',`<label class="fld">Auteur<input id="ia" autocomplete="off" autocapitalize="words" spellcheck="false"></label><div class="two"><label class="fld">Ouvrage<input id="io" autocomplete="off" spellcheck="false"></label><label class="fld">Date (bonus)<input id="id" inputmode="numeric" autocomplete="off" placeholder="facultatif"></label></div>`,`Niveau 3 · ${G.i+1}/${G.set.length}`);
+  const x=byId(G.set[G.i].id);let hint=0;const hasD=years(x).length>0;
+  app.innerHTML=shell(x,'',`<label class="fld">Auteur<input id="ia" autocomplete="off" autocapitalize="words" spellcheck="false"></label><div class="two"><label class="fld">Ouvrage ou texte<input id="io" autocomplete="off" spellcheck="false"></label><label class="fld">Date${hasD?'':' (pas de date pour cette fiche)'}<input id="id" inputmode="numeric" autocomplete="off"${hasD?'':' disabled'}></label></div>`,`Niveau 3 · ${G.i+1}/${G.set.length}`);
   bindBack();$('#ia').focus();
   $('#h1').onclick=e=>{hint=.25;e.target.disabled=true;$('#ia').placeholder=x.k[0].slice(0,2)+'…';$('#io').placeholder=art(x.o).slice(0,2)+'…';toast('Initiales affichées')};
-  const go=(va,vo,vd)=>{const ra=cmp(va,authT(x),false),ro=cmp(vo,bookT(x),true);const P={ok:.5,orth:.25,ko:0,none:0};
-    const raw=P[ra.r]+P[ro.r];const years=(String(x.d).match(/\d{4}/g)||[]).concat(x.y?[String(x.y)]:[]);const dOk=!!vd.trim()&&years.includes(vd.trim());
-    const p=Math.min(1,Math.max(0,raw-hint)+(dOk?.25:0));
-    after(x,raw===1,p,`<div>${tag(ra.r)}<span>Auteur${va?` : ${esc(va)}`:''}</span></div><div>${tag(ro.r)}<span>Ouvrage${vo?` : ${esc(vo)}`:''}</span></div>${ra.r==='orth'?orthRow('Auteur',va,x.a):''}${ro.r==='orth'?orthRow('Ouvrage',vo,ro.t||x.o):''}${vd.trim()?`<div>${dOk?'<span class="tag t-ok">Bonus</span>':'<span class="tag t-ko">Date</span>'}<span>${esc(vd)}${dOk?' : +0,25':` (c'était ${esc(x.d)})`}</span></div>`:''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type3)};
+  const go=(va,vo,vd)=>{const ra=cmpA(va,x),ro=cmp(vo,bookT(x),true);
+    const wA=hasD?.4:.5,wT=hasD?.4:.5,P2=r=>r==='ok'?1:r==='orth'?.5:0;const dOk=hasD&&!!vd.trim()&&years(x).includes(vd.trim());
+    const raw=P2(ra.r)*wA+P2(ro.r)*wT+(dOk?.2:0),full=raw>=.999,p=Math.max(0,raw-hint);
+    skill(x,'th',ra.r==='ok',hint?0:1);skill(x,'ti',ro.r==='ok',hint?0:1);if(hasD)skill(x,'da',dOk);
+    after(x,full,p,`<div>${tag(ra.r)}<span>Auteur${va?` : ${esc(va)}`:''}</span></div><div>${tag(ro.r)}<span>Ouvrage${vo?` : ${esc(vo)}`:''}</span></div>${hasD?`<div>${dOk?tag('ok'):tag(vd.trim()?'ko':'none')}<span>Date${vd?` : ${esc(vd)}`:''} · dates acceptées : ${esc(years(x).join(', '))}</span></div>`:''}${ra.r==='orth'?orthRow('Auteur',va,x.a):''}${ro.r==='orth'?orthRow('Ouvrage',vo,ro.t||x.o):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type3)};
   $('#f').onsubmit=e=>{e.preventDefault();go($('#ia').value,$('#io').value,$('#id').value)};$('#sk').onclick=()=>go('','','');
 }
-// banque
+// ---------- NIVEAU 4 : application ----------
+function casePool(){const c=CASES.filter(k=>k.ok.some(o=>{const x=byId(o[0]);return x&&inTheme(x)}));return c.length>=3?c:CASES}
+function startL4(){const cs=shuf(casePool()).slice(0,5);G={cs:cs.map(c=>c.id),i:0,s:0,wrong:[]};nav(()=>app4(false))}
+function app4(done){
+  const c=CASES.find(k=>k.id===G.cs[G.i]),T=G.cs.length,good=c.ok.map(o=>o[0]);
+  if(!done&&G.oi!==G.i){G.oi=G.i;const d=[];for(const y of shuf(ALL().filter(y=>!good.includes(y.id)&&!good.some(g=>fam(byId(g))===fam(y))))){if(!d.some(z=>fam(byId(z))===fam(y)))d.push(y.id);if(d.length===6-good.length)break}G.opts=shuf(good.concat(d));G.sel=[];G.txt=''}
+  app.innerHTML=panel(top(G.i/T,`Niveau 4 · ${G.i+1}/${T}`)+`<div class="case"><span class="tag">Cas réel</span><p>${esc(c.f)}</p></div>
+  <div class="q" style="text-align:left;margin-bottom:10px"><p style="margin:0">Touche tous les auteurs qui permettent d'analyser ce cas (il y en a ${good.length}), puis explique le lien.</p></div>
+  <div class="opts">${G.opts.map((id,j)=>{const y=byId(id),s=G.sel.includes(id),g=good.includes(id);let cl='opt';if(done)cl+=s&&g?' ok':s?' ko':g?' miss':' dim';else if(s)cl+=' sel';
+    const why=done&&g?`<small style="color:var(--ink);margin-top:4px">${esc(c.ok.find(o=>o[0]===id)[1])}</small>`:'';
+    return `<button class="${cl}" data-o="${j}"${done?' disabled':''}>${av(y)}<span><b>${esc(y.a)}</b><small><span class="u">${esc(y.o)}</span></small>${why}${done&&g&&!s?'<small style="color:var(--ok);font-weight:700">Oublié</small>':''}</span></button>`}).join('')}</div>
+  ${done?`<div class="res" style="margin-top:12px">${G.txt?`<div style="display:block"><b>Ton explication :</b> ${esc(G.txt)}</div>`:''}<div style="display:block"><b>Limite :</b> ${esc(c.lim)}</div></div>
+   <div class="lab">Ton explication tenait-elle ?</div><div class="two" id="self"><button class="pill ghost" data-s="1">Oui, l'idée y était</button><button class="pill ghost" data-s="0">Pas vraiment</button></div>`
+  :`<label class="fld" style="margin-top:14px">Explique le lien en une ou deux phrases<textarea id="tx" rows="3" class="ta" placeholder="Ex. : la campagne transforme… ce que l'auteur appelle…">${esc(G.txt)}</textarea></label><div class="foot"><button class="pill" id="val"${G.sel.length?'':' disabled'}>Valider</button></div>`}`);
+  bindBack();
+  if(done){app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const ok=b.dataset.s==='1';G.sel.filter(id=>good.includes(id)).forEach(id=>skill(byId(id),'ap',ok));save();
+      G.i++;if(G.i<T)nav(()=>app4(false));else{const s=G.s,w=G.wrong.map(byId),m=T;nav(()=>end(s,m,w,startL4))}});return}
+  const tx=$('#tx');tx.oninput=()=>{G.txt=tx.value};
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const id=G.opts[+b.dataset.o];G.sel=G.sel.includes(id)?G.sel.filter(i=>i!==id):G.sel.concat(id);app4(false)});
+  $('#val').onclick=()=>{let h=0,bad=0;G.sel.forEach(id=>good.includes(id)?h++:bad++);const p=Math.round(Math.max(0,(h-bad)/good.length)*100)/100;G.s+=p;
+    good.forEach(id=>{const ok=G.sel.includes(id);if(!ok){skill(byId(id),'ap',false);if(!G.wrong.includes(id))G.wrong.push(id)}});save();app4(true);hit(p===1,p===1?'Tous trouvés !':`+ ${fmt(p)}`)};
+}
+// ---------- NIVEAU 5 : confrontation ----------
+function pairPool(){const p=PAIRS.filter(k=>inTheme(byId(k.a))||inTheme(byId(k.b)));return p.length>=2?p:PAIRS}
+function startL5(){const ps=shuf(pairPool()).slice(0,3);G={ps:ps.map(p=>p.a+'|'+p.b),i:0,s:0,wrong:[]};nav(()=>conf(false))}
+function conf(done){
+  const [ia,ib]=G.ps[G.i].split('|'),p=PAIRS.find(k=>k.a===ia&&k.b===ib),A=byId(ia),Bx=byId(ib),T=G.ps.length;
+  if(!done&&G.si!==G.i){G.si=G.i;G.st=shuf([...p.sa.map(s=>[s,'a']),...p.sb.map(s=>[s,'b'])]);G.ans={}}
+  const nA=G.st.length,ans=Object.keys(G.ans).length;
+  app.innerHTML=panel(top(G.i/T,`Niveau 5 · ${G.i+1}/${T}`)+`<div class="duo"><div class="du" style="background:var(--lime)">${av(A)}<b>${esc(A.a)}</b><small>${esc(A.o)}</small></div><span class="vs">ou</span><div class="du" style="background:var(--pink)">${av(Bx)}<b>${esc(Bx.a)}</b><small>${esc(Bx.o)}</small></div></div>
+  <div class="q" style="margin:12px 0"><p style="margin:0">Pour chaque affirmation, qui la soutiendrait ?</p></div>
+  <div class="opts">${G.st.map(([s,w],j)=>{const a=G.ans[j];const res=done?(a===w?' ok':' ko'):'';
+    return `<div class="opt st5${res}"><span style="flex:1">${esc(s)}${done&&a!==w?`<small style="color:var(--ko);font-weight:700">C'est ${esc((w==='a'?A:Bx).k[0])}</small>`:''}</span><span class="ab"><button class="abt${a==='a'?' on':''}" data-j="${j}" data-w="a"${done?' disabled':''}>${esc(A.k[0])}</button><button class="abt${a==='b'?' on':''}" data-j="${j}" data-w="b"${done?' disabled':''}>${esc(Bx.k[0])}</button></span></div>`}).join('')}</div>
+  ${done?`<div class="res" style="margin-top:12px"><div style="display:block"><b>Ce qui les rapproche :</b> ${esc(p.com)}</div><div style="display:block"><b>Ce qui les distingue :</b> ${esc(p.diff)}</div></div><div class="foot"><button class="pill" id="nx">${G.i<T-1?'Paire suivante':'Voir mon score'}</button></div>`
+  :`<div class="foot"><button class="pill" id="val"${ans<nA?' disabled':''}>Valider (${ans}/${nA})</button></div>`}`);
+  bindBack();
+  if(done){$('#nx').onclick=()=>{G.i++;if(G.i<T)nav(()=>conf(false));else{const s=G.s,w=G.wrong.map(byId),m=T*4;nav(()=>end(s,m,w,startL5))}};return}
+  app.querySelectorAll('.abt').forEach(b=>b.onclick=()=>{G.ans[b.dataset.j]=b.dataset.w;conf(false)});
+  $('#val').onclick=()=>{let c=0;G.st.forEach(([s,w],j)=>{if(G.ans[j]===w)c++});G.s+=c;const ok=c===nA;[A,Bx].forEach(x=>{skill(x,'di',ok);if(!ok&&!G.wrong.includes(x.id))G.wrong.push(x.id)});save();conf(true);hit(ok,ok?'Parfait !':`${c} / ${nA}`)};
+}
+// ---------- banque et fiche ----------
 let fq='';
 function bank(){
   const pool=POOL();
-  app.innerHTML=`<div class="panel" style="max-width:1000px">${top(null,'Ma banque')}
-  <input class="search" id="q" placeholder="Chercher un auteur, un ouvrage…" value="${esc(fq)}">
-  <div class="chips">${THEMES().map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div>
-  <p style="color:var(--soft);font-size:14px;margin:10px 0 0">${pool.length} fiches · touche une carte pour voir la thèse</p>
+  app.innerHTML=`<div class="panel" style="max-width:1000px">${top(null,'Banque de fiches')}
+  <input class="search" id="q" placeholder="Chercher un auteur, un ouvrage, un concept, une campagne…" value="${esc(fq)}">${chipsHTML()}
+  <p style="color:var(--soft);font-size:14px;margin:10px 0 0">${pool.length} fiches · pastilles : reconnaissance, titre, date, thèse, application, distinction</p>
   <div class="cards" id="list"></div>
   <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Ajouter un auteur vu en cours</summary>
   <form id="add"><div class="two"><label class="fld">Auteur<input id="fa" required></label><label class="fld">Nom à deviner<input id="fk" required placeholder="ex. Goffman"></label></div>
-  <div class="two"><label class="fld">Ouvrage<input id="fo" required></label><label class="fld">Année<input id="fy" required inputmode="numeric" placeholder="1959"></label></div>
+  <div class="two"><label class="fld">Ouvrage<input id="fo" required></label><label class="fld">Année<input id="fy" inputmode="numeric" placeholder="1959"></label></div>
   <label class="fld">Thèse en une phrase<input id="ft" required></label><label class="fld">Exemple réel (facultatif)<input id="fi"></label>
-  <label class="fld">Thème (facultatif)<input id="fn" placeholder="ex. distance"></label><button class="pill" type="submit">Ajouter</button></form></details></div>`;
+  <button class="pill" type="submit">Ajouter</button></form></details></div>`;
   bindBack();
-  const draw=()=>{const q=deacc(fq.toLowerCase());const l=POOL().filter(x=>!q||deacc((x.a+' '+x.o+' '+x.t+' '+x.i.join(' ')+' '+(x.alt||[]).join(' ')).toLowerCase()).includes(q)).sort((a,b)=>(bib(b)?1:0)-(bib(a)?1:0)||a.a.localeCompare(b.a));
-    $('#list').innerHTML=l.length?l.map(x=>`<button class="fc" aria-label="Retourner la fiche ${esc(x.a)}"><div class="in"><div class="face front">${av(x)}<h3>${esc(x.a)}</h3><p><span class="u">${esc(x.o)}</span></p><p class="meta">${esc(x.d)}</p><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:auto">${badge(x)}${S.miss[x.id]?'<span class="tag t-ko">à revoir</span>':known(x)?'<span class="tag t-ok">su</span>':''}</div></div>
-    <div class="face back"><p><b>Thèse.</b> ${esc(x.t)}</p>${x.i.filter(Boolean).length?`<p class="meta">Exemples possibles : ${x.i.filter(Boolean).map(esc).join(' · ')}</p>`:''}${x.alt?`<p class="meta">Aussi : ${x.alt.filter(a=>a.length>4).map(esc).join(' ; ')}</p>`:''}<p class="meta">${(x.n||[]).map(k=>esc(N[k]||k)).join(' · ')}</p></div></div></button>`).join(''):'<p style="color:var(--soft)">Aucune fiche.</p>';
-    app.querySelectorAll('.fc').forEach(b=>b.onclick=()=>b.classList.toggle('on'))};
+  const draw=()=>{const q=deacc(fq.toLowerCase());const l=POOL().filter(x=>!q||deacc([x.a,x.o,x.t,(x.cs||[]).join(' '),(x.ex||[]).map(e=>e.f).join(' ')].join(' ').toLowerCase()).includes(q)).sort((a,b)=>a.pr-b.pr||a.a.localeCompare(b.a));
+    $('#list').innerHTML=l.length?l.map(x=>`<button class="card2" data-f="${x.id}">${av(x)}<b>${esc(x.a)}</b><span class="u">${esc(x.o)}</span><small>${esc(d1(x))} · ${esc(x.typ||'')}</small><span class="bd">${badge(x)}</span>${dots(x)}</button>`).join(''):'<p style="color:var(--soft)">Aucune fiche.</p>';
+    app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)))};
   draw();
   $('#q').oninput=e=>{fq=e.target.value;draw()};
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;bank()});
-  $('#add').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();const nk=deacc(v('#fn').toLowerCase());const y=parseInt(v('#fy'));
-    S.added.push({id:'m'+Date.now(),a:v('#fa'),k:[v('#fk')],o:v('#fo'),y:isNaN(y)?undefined:y,d:v('#fy'),t:v('#ft'),i:[v('#fi')],p:'u',n:nk?[Object.keys(N).find(k=>deacc(N[k].toLowerCase())===nk)||nk]:[]});save();toast('Fiche ajoutée');bank()};
+  $('#add').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();
+    S.added.push(normAdded({id:'m'+Date.now(),a:v('#fa'),k:[v('#fk')],o:v('#fo'),y:v('#fy'),t:v('#ft'),i:[v('#fi')]}));save();toast('Fiche ajoutée');bank()};
 }
+const SRC={c:'Bibliographie CELSA, ouvrages communs',m:'Bibliographie CELSA, parcours Marque',t:'Cours Tocqueville, lectures incontournables'};
+function fiche(id){
+  const x=byId(id);if(!x){back();return}
+  const pairs=PAIRS.filter(p=>p.a===id||p.b===id),cases=CASES.filter(c=>c.ok.some(o=>o[0]===id));
+  app.innerHTML=`<div class="panel">${top(null,'Fiche')}
+  <div class="fh">${av(x,'l')}<div><h2>${esc(x.a)}</h2><p class="u" style="margin:4px 0 0;font-weight:700">${esc(x.o)}</p><p style="margin:2px 0 0;color:var(--soft);font-size:14px">${esc(x.typ||'')}</p></div></div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">${badge(x)}</div>
+  <div class="box" style="background:var(--lime)"><b>Thèse</b><p>${esc(x.t)}</p></div>
+  ${x.cs&&x.cs.length?`<div class="lab">Concepts clés</div><div class="chips" style="flex-wrap:wrap">${x.cs.map(c=>`<span class="chip" style="cursor:default">${esc(c)}</span>`).join('')}</div>`:''}
+  ${x.dom?`<div class="lab">Domaine d'application</div><p style="margin:0">${esc(x.dom)}</p>`:''}
+  <div class="lab">Dates</div><ul class="ul">${(x.dates||[]).map(d=>`<li><b>${d[0]}</b> : ${esc(d[1])}</li>`).join('')||'<li>Pas de date</li>'}</ul>
+  ${x.bib?`<div class="lab">Références dans les bibliographies</div><ul class="ul">${Object.entries(x.bib).map(([k,v])=>`<li><b>${SRC[k]}</b> : ${esc(v)}</li>`).join('')}</ul>`:''}
+  <div class="lab">Exemples</div>${x.ex&&x.ex.length?x.ex.map(e=>`<div class="box" style="background:var(--sky)"><p><b>Fait.</b> ${esc(e.f)}</p>${e.an?`<p><b>Analyse.</b> ${esc(e.an)}</p>`:''}${e.mob?`<p><b>Mobilisation.</b> ${esc(e.mob)}</p>`:''}${e.lim?`<p><b>Limite.</b> ${esc(e.lim)}</p>`:''}</div>`).join(''):'<p style="margin:0;color:var(--soft)">Pas encore d\'exemple vérifié pour cette fiche : à construire avec tes cours.</p>'}
+  ${cases.length?`<div class="lab">Cas du niveau 4 où l'auteur sert</div><ul class="ul">${cases.map(c=>`<li>${esc(c.f.split(':')[0])}</li>`).join('')}</ul>`:''}
+  ${pairs.length?`<div class="lab">À distinguer de</div>${pairs.map(p=>{const o=byId(p.a===id?p.b:p.a);return `<div class="box" style="background:var(--pink)"><b>${esc(o.a)}, ${esc(o.o)}</b><p>${esc(p.diff)}</p></div>`}).join('')}`:''}
+  ${x.av?`<div class="box" style="background:var(--midbg)"><b>À vérifier</b><p>${esc(x.av)}</p></div>`:''}
+  <div class="lab">Ton suivi</div><ul class="ul">${SK.map(([k,l])=>`<li>${l} : ${sk(x,k)>=2?'acquis':sk(x,k)>=1?'en cours':sk(x,k)<0?'à retravailler':'pas encore testé'}</li>`).join('')}</ul>
+  <p style="font-weight:700">${mastered(x)?'Fiche maîtrisée.':'Fiche pas encore maîtrisée : il faut réussir la reconnaissance, le titre et la thèse plusieurs fois, la date, et l\'application ou la distinction quand elles existent.'}</p></div>`;
+  bindBack();
+}
+// ---------- profils ----------
 function profiles(){H.length=0;G=null;
   app.innerHTML=`<div class="panel"><div class="q"><h2>Qui joue ?</h2><p>Chaque profil garde sa propre progression, ses records et ses ajouts, sur cet appareil.</p></div>
   ${P.list.length?`<div class="opts">${P.list.map((n,i)=>`<button class="opt" data-p="${i}"><span class="av" style="background:${COLS[i%6]}">${esc(n.slice(0,2).toUpperCase())}</span><span><b>${esc(n)}</b><small>${n===P.cur?'Profil actuel':'Continuer avec ce profil'}</small></span></button>`).join('')}</div><div class="lab">Nouveau profil</div>`:''}
   <form id="np"><label class="fld">Prénom<input id="pn" required maxlength="24" autocomplete="off"></label><button class="pill" type="submit">Créer et jouer</button></form>
   <div class="lab">Changer d'appareil ou de navigateur</div>
-  <p style="color:var(--soft);font-size:14px;margin:0 0 10px">Ton profil est gardé automatiquement sur cet appareil. Pour le retrouver ailleurs (téléphone, autre ordi), copie ton code ici puis colle-le là-bas.</p>
+  <p style="color:var(--soft);font-size:14px;margin:0 0 10px">Ton profil est gardé automatiquement sur cet appareil. Pour le retrouver ailleurs, copie ton code ici puis colle-le là-bas.</p>
   ${P.cur?`<button class="pill ghost" id="cp">Copier le code du profil ${esc(P.cur)}</button>`:''}
   <form id="im" style="margin-top:10px"><label class="fld">Coller un code<input id="ic" autocomplete="off" placeholder="Colle ici le code copié sur ton autre appareil"></label><button class="pill ghost" type="submit">Récupérer ma progression</button></form></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{P.cur=P.list[+b.dataset.p];LS.set('jeuAuteurs:profils',JSON.stringify(P));loadS();goHome()});
@@ -406,8 +872,10 @@ function profiles(){H.length=0;G=null;
   $('#im').onsubmit=e=>{e.preventDefault();try{const o=JSON.parse(decodeURIComponent(escape(atob($('#ic').value.trim()))));if(!o.n||!o.s)throw 0;if(!P.list.includes(o.n))P.list.push(o.n);P.cur=o.n;LS.set('jeuAuteurs:profils',JSON.stringify(P));LS.set('jeuAuteurs:p:'+o.n,JSON.stringify(o.s));loadS();toast('Progression récupérée');goHome()}catch(err){toast('Code non reconnu')}};
   const pn=$('#pn');if(pn&&!P.list.length)pn.focus();
 }
-if(P.cur){loadS();goHome()}else{S={miss:{},ok:{},added:[],rec:{}};profiles()}
+try{window.__T={cmpA,cmp,bookT,byId}}catch(e){}
+if(P.cur){loadS();goHome()}else{S={miss:{},ok:{},added:[],rec:{},sk:{}};profiles()}
 }
+
 </script>
 </body>
 </html>
