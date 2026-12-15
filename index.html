@@ -395,9 +395,15 @@ function bank(){
 function profiles(){H.length=0;G=null;
   app.innerHTML=`<div class="panel"><div class="q"><h2>Qui joue ?</h2><p>Chaque profil garde sa propre progression, ses records et ses ajouts, sur cet appareil.</p></div>
   ${P.list.length?`<div class="opts">${P.list.map((n,i)=>`<button class="opt" data-p="${i}"><span class="av" style="background:${COLS[i%6]}">${esc(n.slice(0,2).toUpperCase())}</span><span><b>${esc(n)}</b><small>${n===P.cur?'Profil actuel':'Continuer avec ce profil'}</small></span></button>`).join('')}</div><div class="lab">Nouveau profil</div>`:''}
-  <form id="np"><label class="fld">Prénom<input id="pn" required maxlength="24" autocomplete="off"></label><button class="pill" type="submit">Créer et jouer</button></form></div>`;
+  <form id="np"><label class="fld">Prénom<input id="pn" required maxlength="24" autocomplete="off"></label><button class="pill" type="submit">Créer et jouer</button></form>
+  <div class="lab">Changer d'appareil ou de navigateur</div>
+  <p style="color:var(--soft);font-size:14px;margin:0 0 10px">Ton profil est gardé automatiquement sur cet appareil. Pour le retrouver ailleurs (téléphone, autre ordi), copie ton code ici puis colle-le là-bas.</p>
+  ${P.cur?`<button class="pill ghost" id="cp">Copier le code du profil ${esc(P.cur)}</button>`:''}
+  <form id="im" style="margin-top:10px"><label class="fld">Coller un code<input id="ic" autocomplete="off" placeholder="Colle ici le code copié sur ton autre appareil"></label><button class="pill ghost" type="submit">Récupérer ma progression</button></form></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{P.cur=P.list[+b.dataset.p];LS.set('jeuAuteurs:profils',JSON.stringify(P));loadS();goHome()});
   $('#np').onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n)return;if(!P.list.includes(n))P.list.push(n);P.cur=n;LS.set('jeuAuteurs:profils',JSON.stringify(P));loadS();goHome()};
+  const cp=$('#cp');if(cp)cp.onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({n:P.cur,s:S}))));try{await navigator.clipboard.writeText(code);toast('Code copié')}catch(e){$('#ic').value=code;$('#ic').select();toast('Sélectionne et copie le code')}};
+  $('#im').onsubmit=e=>{e.preventDefault();try{const o=JSON.parse(decodeURIComponent(escape(atob($('#ic').value.trim()))));if(!o.n||!o.s)throw 0;if(!P.list.includes(o.n))P.list.push(o.n);P.cur=o.n;LS.set('jeuAuteurs:profils',JSON.stringify(P));LS.set('jeuAuteurs:p:'+o.n,JSON.stringify(o.s));loadS();toast('Progression récupérée');goHome()}catch(err){toast('Code non reconnu')}};
   const pn=$('#pn');if(pn&&!P.list.length)pn.focus();
 }
 if(P.cur){loadS();goHome()}else{S={miss:{},ok:{},added:[],rec:{}};profiles()}
