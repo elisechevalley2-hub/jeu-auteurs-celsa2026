@@ -65,7 +65,7 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 .lab{font-size:14px;font-weight:800;margin:24px 0 10px}
 </style>
 <div class="wrap"><div class="bar"><span class="logo">A</span><span class="t"><b>Le jeu des auteurs</b><small id="who">Prépa CELSA · parcours Marque</small></span></div><div id="app"><p>Chargement…</p></div>
-<p style="text-align:center;color:var(--soft);font-size:13px;margin-top:18px">Ta progression et tes ajouts restent dans ce navigateur.</p></div>
+<p id="foot" style="text-align:center;color:var(--soft);font-size:13px;margin-top:18px"></p></div>
 <style>
 .hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--vio);color:var(--navy);border-radius:28px;padding:26px clamp(20px,4vw,36px);min-height:170px;overflow:hidden}
 .hello h1{font-size:clamp(30px,5vw,44px)}.hello p{margin:8px 0 0;font-weight:500;max-width:36ch}
@@ -350,7 +350,7 @@ let dirty=false;function syncMsg(ok){const s=document.getElementById('sync');if(
 function flush(keep){if(!A||!dirty)return;dirty=false;push(keep).catch(()=>{dirty=true;syncMsg(false)})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
 const who=()=>A?A.u:P.cur;
-function header(){const w=document.getElementById('who');if(!w)return;
+function header(){const ft=document.getElementById('foot');if(ft)ft.textContent=A?'Ta progression est sauvegardée dans ton compte, sur tous tes appareils.':'Sans compte, ta progression et tes ajouts restent dans ce navigateur.';const w=document.getElementById('who');if(!w)return;
   w.innerHTML=A?`Compte : ${esc(A.u)} · <span id="sync"></span> · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">déconnexion</button>`
    :P.cur?`Profil : ${esc(P.cur)} (sans compte) · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">changer</button>`:'Prépa CELSA · parcours Marque';
   const c=document.getElementById('chg');if(c)c.onclick=A?logout:profiles}
@@ -406,14 +406,23 @@ const squash=s=>s.replace(/['\s-]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
 function cmp(input,targets,isTitle){let u=clean(input);if(!u)return{r:'none'};if(isTitle)u=art(u);let best={r:'ko'};
   for(const t0 of targets){let t=clean(t0);if(isTitle)t=art(t);if(squash(u)===squash(t))return{r:'ok',t:t0};const a=squash(deacc(u)),b=squash(deacc(t));
-    if(a===b){best={r:'orth',t:t0};continue}const tol=b.length<=5?1:b.length<=12?2:Math.ceil(b.length*.15);if(lev(a,b)<=tol&&best.r!=='orth')best={r:'orth',t:t0}}return best}
+    if(a===b){best={r:'orth',t:t0};continue}const tol=b.length<=5?1:b.length<=12?2:Math.ceil(b.length*.15);if(lev(a,b)<=tol&&best.r!=='orth')best={r:'orth',t:t0}}
+  if(isTitle&&best.r==='ko'){const p=partT(input,targets);if(p)return p}return best}
+// titre partiel : un ou plusieurs mots importants du titre sont reconnus
+const TSTOP=new Set('dans,pour,avec,entre,sans,sous,leur,leurs,cette,comme,plus,tout,tous,toute,essai,essais,introduction,theorie,theories,critique,societe,societes,communication,sciences,science,histoire,nouvelle,nouvelles,quelques,notes,vers,face,crise,image,images,media,medias,information,culture,cultures,politique,public,publics,monde,sens,temps,homme'.split(','));
+const kw=s=>[...new Set(deacc(clean(s)).replace(/'/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>=4&&!TSTOP.has(w)))];
+const wEq=(a,b)=>a===b||(a.length>=5&&b.length>=5&&(a.startsWith(b.slice(0,Math.max(5,b.length-2)))||b.startsWith(a.slice(0,Math.max(5,a.length-2)))))||(a.length>=6&&b.length>=6&&lev(a,b)<=1);
+function partT(input,targets){const u=kw(input);if(!u.length)return null;let best=null;
+  for(const t0 of targets){const T=kw(t0);if(!T.length)continue;const hit=T.filter(w=>u.some(v=>wEq(v,w)));if(!hit.length)continue;const f=hit.length/T.length;if(!best||f>best.f)best={r:'part',t:t0,f,w:hit}}
+  return best}
+const ptsT=r=>r.r==='ok'?1:r.r==='orth'?.5:r.r==='part'?Math.max(.25,Math.round(r.f*.5*4)/4):0;
 // le titre principal avant le premier point est aussi accepté (« La Distinction » pour « La Distinction. Critique sociale du jugement »)
 const bookT=x=>{const t=[x.o].concat(x.alt||[]);const s=x.o.split('. ')[0];if(s!==x.o&&s.length>3)t.push(s);return t};
 const authT=x=>x.k.concat([x.a.replace(/\(.*?\)/g,'').trim(),x.a]);
 // auteur : accepte le nom complet, un seul des coauteurs, ou « Prénom Nom » d'un coauteur
 function cmpA(input,x){const T=authT(x),parts=[input].concat(String(input).split(/\s+et\s+|,|&|\//i));const cand=[];parts.forEach(p=>{p=p.replace(/\(.*?\)/g,'').trim();if(!p)return;cand.push(p);const w=p.split(/\s+/);if(w.length>1)cand.push(w.slice(1).join(' '),w[w.length-1])});
   let best={r:clean(input)?'ko':'none'};for(const c of cand){const r=cmp(c,T,false);if(r.r==='ok')return r;if(r.r==='orth')best=r}return best}
-const tag=r=>r==='ok'?'<span class="tag t-ok">Juste</span>':r==='orth'?'<span class="tag t-mid">Orthographe</span>':'<span class="tag t-ko">'+(r==='none'?'Vide':'Faux')+'</span>';
+const tag=r=>r==='ok'?'<span class="tag t-ok">Juste</span>':r==='part'?'<span class="tag t-mid">Partiel</span>':r==='orth'?'<span class="tag t-mid">Orthographe</span>':'<span class="tag t-ko">'+(r==='none'?'Vide':'Faux')+'</span>';
 // ---------- effets ----------
 let combo=0;
 function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1200)}
@@ -513,6 +522,7 @@ function after(x,full,p,rows,again){
   hit(full,`+ ${fmt(p)} point${p>1?'s':''}`);if(full&&combo>=4)confetti();
   $('#nx').focus();$('#nx').onclick=()=>{G.i++;if(G.i<G.set.length)nav(again);else{const s=G.s,w=G.wrong.map(byId),m=G.set.length;nav(()=>end(s,m,w,level===2?startL2:startL3))}};
 }
+const partRow=(r,x)=>`<div class="orth">Ouvrage reconnu en partie (${r.w.map(esc).join(', ')}) : le titre exact est « ${esc(x.o)} »</div>`;
 const orthRow=(lab,typed,good)=>`<div class="orth">${lab} : tu as écrit « ${esc(typed)} », on écrit « ${esc(good)} »</div>`;
 function type2(){
   const x=byId(G.set[G.i].id),q=G.ask[G.i];let hint=0;
@@ -520,9 +530,9 @@ function type2(){
   app.innerHTML=shell(x,front,`<label class="fld">${q==='a'?'Qui l\'a écrit ?':'Quel ouvrage ou texte ?'}<input id="i1" autocomplete="off" spellcheck="false"></label>`,`Niveau 2 · ${G.i+1}/${G.set.length}`);
   bindBack();$('#i1').focus();
   $('#h1').onclick=e=>{hint=.25;e.target.disabled=true;$('#i1').placeholder=(q==='a'?x.k[0]:art(x.o)).slice(0,2)+'…';toast('Initiales affichées')};
-  const go=v=>{const r=q==='a'?cmpA(v,x):cmp(v,bookT(x),true);const raw=r.r==='ok'?1:r.r==='orth'?.5:0,p=Math.max(0,raw-hint);
+  const go=v=>{const r=q==='a'?cmpA(v,x):cmp(v,bookT(x),true);const raw=ptsT(r),p=Math.max(0,raw-hint);
     skill(x,q==='a'?'th':'ti',raw===1,hint?0:1);
-    after(x,raw===1,p,`<div>${tag(r.r)}<span>${q==='a'?'Auteur':'Ouvrage'}${v?` : ${esc(v)}`:''}</span></div>${r.r==='orth'?orthRow(q==='a'?'Auteur':'Ouvrage',v,q==='a'?x.a:(r.t||x.o)):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type2)};
+    after(x,raw===1,p,`<div>${tag(r.r)}<span>${q==='a'?'Auteur':'Ouvrage'}${v?` : ${esc(v)}`:''}</span></div>${r.r==='orth'?orthRow(q==='a'?'Auteur':'Ouvrage',v,q==='a'?x.a:(r.t||x.o)):''}${r.r==='part'?partRow(r,x):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type2)};
   $('#f').onsubmit=e=>{e.preventDefault();go($('#i1').value)};$('#sk').onclick=()=>go('');
 }
 function type3(){
@@ -532,9 +542,9 @@ function type3(){
   $('#h1').onclick=e=>{hint=.25;e.target.disabled=true;$('#ia').placeholder=x.k[0].slice(0,2)+'…';$('#io').placeholder=art(x.o).slice(0,2)+'…';toast('Initiales affichées')};
   const go=(va,vo,vd)=>{const ra=cmpA(va,x),ro=cmp(vo,bookT(x),true);
     const wA=hasD?.4:.5,wT=hasD?.4:.5,P2=r=>r==='ok'?1:r==='orth'?.5:0;const dOk=hasD&&!!vd.trim()&&years(x).includes(vd.trim());
-    const raw=P2(ra.r)*wA+P2(ro.r)*wT+(dOk?.2:0),full=raw>=.999,p=Math.max(0,raw-hint);
+    const raw=P2(ra.r)*wA+ptsT(ro)*wT+(dOk?.2:0),full=raw>=.999,p=Math.max(0,raw-hint);
     skill(x,'th',ra.r==='ok',hint?0:1);skill(x,'ti',ro.r==='ok',hint?0:1);if(hasD)skill(x,'da',dOk);
-    after(x,full,p,`<div>${tag(ra.r)}<span>Auteur${va?` : ${esc(va)}`:''}</span></div><div>${tag(ro.r)}<span>Ouvrage${vo?` : ${esc(vo)}`:''}</span></div>${hasD?`<div>${dOk?tag('ok'):tag(vd.trim()?'ko':'none')}<span>Date${vd?` : ${esc(vd)}`:''} · dates acceptées : ${esc(years(x).join(', '))}</span></div>`:''}${ra.r==='orth'?orthRow('Auteur',va,x.a):''}${ro.r==='orth'?orthRow('Ouvrage',vo,ro.t||x.o):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type3)};
+    after(x,full,p,`<div>${tag(ra.r)}<span>Auteur${va?` : ${esc(va)}`:''}</span></div><div>${tag(ro.r)}<span>Ouvrage${vo?` : ${esc(vo)}`:''}</span></div>${hasD?`<div>${dOk?tag('ok'):tag(vd.trim()?'ko':'none')}<span>Date${vd?` : ${esc(vd)}`:''} · dates acceptées : ${esc(years(x).join(', '))}</span></div>`:''}${ra.r==='orth'?orthRow('Auteur',va,x.a):''}${ro.r==='orth'?orthRow('Ouvrage',vo,ro.t||x.o):''}${ro.r==='part'?partRow(ro,x):''}${hint?'<div style="color:var(--soft)">Initiales : −0,25</div>':''}`,type3)};
   $('#f').onsubmit=e=>{e.preventDefault();go($('#ia').value,$('#io').value,$('#id').value)};$('#sk').onclick=()=>go('','','');
 }
 // ---------- NIVEAU 4 : application ----------
@@ -778,7 +788,7 @@ function profiles(){H.length=0;G=null;
   $('#toacc').onclick=()=>account('in');
   const pn=$('#pn');if(pn&&!P.list.length)pn.focus();
 }
-try{window.__T={cmpA,cmp,bookT,byId}}catch(e){}
+try{window.__T={cmpA,cmp,bookT,byId,ptsT}}catch(e){}
 S=normS(null);
 if(A){loadS();goHome();pull().then(d=>{if(d&&(d._t||0)>(S._t||0)){S=normS(d);LS.set('jeuAuteurs:acc:'+A.u,JSON.stringify(S));if(!H.length||H.length===1)goHome()}else if(!d||(S._t||0)>(d._t||0)){dirty=true;flush(false)}else syncMsg(true)}).catch(()=>syncMsg(false))}
 else if(P.cur&&LS.get('jeuAuteurs:local')){loadS();goHome()}else account('in');
