@@ -71,7 +71,7 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 .hello h1{font-size:clamp(30px,5vw,44px)}.hello p{margin:8px 0 0;font-weight:500;max-width:36ch}
 .books{width:150px;height:130px}@media(max-width:520px){.books{display:none}.hello{grid-template-columns:minmax(0,1fr)}}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-.st{border-radius:20px;padding:14px 16px;color:var(--navy)}.st b{display:block;font-size:30px;font-weight:800;line-height:1.1}.st span{font-size:13px;font-weight:600}
+.st{border-radius:20px;padding:14px 16px;color:var(--navy);border:0;text-align:left;font:inherit;cursor:pointer;width:100%;transition:transform .15s}.st:hover{transform:translateY(-2px)}.st:focus-visible{outline:3px solid var(--navy)}.st b{display:block;font-size:30px;font-weight:800;line-height:1.1}.st span{font-size:13px;font-weight:600}
 @media(max-width:520px){.st{padding:12px}.st b{font-size:24px}.st span{font-size:12px}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
 .chip{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--hair);background:var(--card);font-size:14px;font-weight:600;scroll-snap-align:start}
@@ -651,14 +651,16 @@ function mastered(x){if(sk(x,'r')<1||sk(x,'ti')<2||sk(x,'th')<2)return false;if(
   if(inCase.has(x.id)&&sk(x,'ap')<1)return false;if(inPair.has(x.id)&&sk(x,'di')<1)return false;return true}
 const dots=x=>`<span class="dots">${SK.map(([k,l])=>{if(k==='ap'&&!inCase.has(x.id))return'';if(k==='di'&&!inPair.has(x.id))return'';if(k==='da'&&!(x.dates&&x.dates.length))return'';const v=sk(x,k);return `<i class="${v>=2?'d2':v>=1?'d1':v<0?'dk':''}" title="${l}"></i>`}).join('')}</span>`;
 // ---------- filtres ----------
-let theme='',level=1;
-const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Auteurs étudiés en cours'],['opt','Complémentaires facultatives'],['rev','À revoir']]],
+let theme='',level=1,mode='';
+const MODES=[['','Toutes'],['rev','À revoir'],['nm','Sans les maîtrisées'],['ms','Maîtrisées']];
+const inMode=x=>mode==='rev'?(S.miss[x.id]||0)>0:mode==='nm'?!mastered(x):mode==='ms'?mastered(x):true;
+const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Auteurs étudiés en cours'],['opt','Complémentaires facultatives']]],
  ['Priorité',[['p1','Priorité 1'],['p2','Priorité 2'],['p3','Priorité 3']]],['Notions',Object.entries(N).filter(([k])=>k!=='theories')]];
 const THEMES=()=>TG.flatMap(g=>g[1]);
-const themeName=()=>(THEMES().find(t=>t[0]===theme)||['','Toutes'])[1];
+const themeName=()=>{const t=(THEMES().find(t=>t[0]===theme)||['','Toutes'])[1];return mode?t+' · '+MODES.find(m=>m[0]===mode)[1].toLowerCase():t};
 function inTheme(x){if(!theme)return true;if(theme==='c')return inC(x);if(theme==='t')return inT(x);if(theme==='both')return both(x);if(theme==='cours')return x.cat==='cours'||x.cat==='perso';if(theme==='opt')return x.cat==='opt';
   if(theme==='rev')return(S.miss[x.id]||0)>0;if(/^p[123]$/.test(theme))return x.pr===+theme[1];return(x.n||[]).includes(theme)}
-const POOL=()=>ALL().filter(inTheme);
+const POOL=()=>ALL().filter(x=>inTheme(x)&&inMode(x));
 const nfam=p=>new Set(p.map(fam)).size;
 function pick(n,pool){pool=pool||POOL();const out=[],seen=new Set();const w=x=>1+(S.miss[x.id]||0)*2+(4-x.pr)+(mastered(x)?0:1);
   for(let g=0;out.length<n&&g<600;g++){const c=pool.filter(x=>!out.includes(x)&&!seen.has(fam(x)));if(!c.length)break;let r=Math.random()*c.reduce((s,x)=>s+w(x),0);for(const x of c){r-=w(x);if(r<=0){out.push(x);seen.add(fam(x));break}}}return out}
@@ -686,14 +688,14 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   for(let i=0;i<44;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'%';e.style.background=COLS[i%6];e.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}}
 // ---------- navigation ----------
 let G=null;const H=[];
-function nav(fn){const t=$('.toast');if(t)t.classList.remove('on');H.push({fn,g:G?structuredClone(G):null,c:combo});fn();window.scrollTo(0,0)}
-function back(){H.pop();const p=H[H.length-1];if(!p){goHome();return}G=p.g?structuredClone(p.g):null;combo=p.c;p.fn();window.scrollTo(0,0)}
+function nav(fn){const t=$('.toast');if(t)t.classList.remove('on');H.push({fn,g:G?structuredClone(G):null,c:combo,t:theme,m:mode});fn();window.scrollTo(0,0)}
+function back(){H.pop();const p=H[H.length-1];if(!p){goHome();return}G=p.g?structuredClone(p.g):null;combo=p.c;if(p.t!=null){theme=p.t;mode=p.m}p.fn();window.scrollTo(0,0)}
 function goHome(){H.length=0;G=null;nav(home)}
 function top(p,label){return `<div class="top"><button class="ib" id="back" aria-label="Page précédente">&#8592;</button>${p!=null?`<div class="prog"><i style="width:${p*100}%"></i></div><span class="cnt">${esc(label||'')}</span><span class="combo">série ${combo}</span>`:`<span style="flex:1;font-weight:800">${esc(label||'')}</span>`}</div>`}
 function bindBack(){const b=$('#back');if(b)b.onclick=back}
-const recKey=()=>`L${level}|${theme||'tous'}`;
+const recKey=()=>`L${level}|${theme||'tous'}${mode?'|'+mode:''}`;
 const panel=h=>`<div class="panel">${h}</div>`;
-const chipsHTML=()=>TG.map(([g,l])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>`).join('');
+const chipsHTML=()=>`<div class="cg"><span class="cgl">Fiches à jouer</span><div class="chips">${MODES.map(([k,v])=>`<button class="chip${mode===k?' sel':''}" data-m="${k}">${esc(v)}</button>`).join('')}</div></div>`+TG.map(([g,l])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>`).join('');
 // ---------- accueil ----------
 const LV=[
  {n:1,t:'Reconnaissance',d:"Relie chaque auteur à sa thèse, puis choisis l'auteur d'une thèse parmi 4.",bg:'var(--lime)',ic:'<svg viewBox="0 0 90 90"><circle cx="25" cy="30" r="14" fill="#1f2d66"/><circle cx="65" cy="62" r="14" fill="#1f2d66"/><path d="M33 40 57 54" stroke="#1f2d66" stroke-width="6" stroke-linecap="round"/></svg>'},
@@ -707,14 +709,16 @@ function home(){
   const pool=POOL(),all=ALL(),rev=all.filter(x=>(S.miss[x.id]||0)>0).length,kn=all.filter(mastered).length,ok=nfam(pool)>=3;
   app.innerHTML=`<section class="hello"><div><h1>Bonjour ${esc(P.cur)}</h1><p>Choisis un filtre, puis un niveau. Monte au niveau suivant quand tu dépasses 16/20.</p></div>
   <svg class="books" viewBox="0 0 150 130" aria-hidden="true"><rect x="18" y="92" width="118" height="22" rx="6" fill="#1f2d66"/><rect x="28" y="68" width="100" height="22" rx="6" fill="#E6F7A8"/><rect x="22" y="44" width="108" height="22" rx="6" fill="#FFCBF8"/><rect x="40" y="20" width="80" height="22" rx="6" fill="#D3E6FF"/></svg></section>
-  <div class="stats"><div class="st" style="background:var(--sky)"><b>${pool.length}</b><span>fiches · ${esc(themeName())}</span></div><div class="st" style="background:var(--pink)"><b>${rev}</b><span>à revoir</span></div><div class="st" style="background:var(--lime)"><b>${kn}</b><span>maîtrisées (toutes compétences)</span></div></div>
+  <div class="stats"><button class="st" id="s1" style="background:var(--sky)"><b>${pool.length}</b><span>fiches · ${esc(themeName())}</span></button><button class="st" id="s2" style="background:var(--pink)"><b>${rev}</b><span>à revoir</span></button><button class="st" id="s3" style="background:var(--lime)"><b>${kn}</b><span>maîtrisées (toutes compétences)</span></button></div>
   <div class="lab">Filtrer</div>${chipsHTML()}
-  ${ok?'':'<p style="color:var(--ko);font-weight:600;font-size:14px">Pas assez de fiches dans ce filtre pour jouer aux niveaux 1 à 3.</p>'}
+  ${ok?'':`<p style="color:var(--ko);font-weight:600;font-size:14px">${mode==='rev'&&!pool.length?'Aucune fiche à revoir pour l\'instant : joue d\'abord une partie.':'Pas assez de fiches dans ce filtre pour jouer aux niveaux 1 à 3.'}</p>`}
   <div class="lab">Niveau</div>
-  <div class="lv">${LV.map(x=>{const k=`L${x.n}|${theme||'tous'}`,r=S.rec[k];const dis=x.n<=3&&!ok;return `<button class="lc" data-l="${x.n}" style="background:${x.bg}"${dis?' disabled':''}><span class="num">Niveau ${x.n}</span><h3>${x.t}</h3><p>${x.d}</p><span class="rec">${r!=null?`Record « ${esc(themeName())} » : ${fmt(r)}/20`:'Jamais joué avec ce filtre'}</span>${x.ic}</button>`}).join('')}
+  <div class="lv">${LV.map(x=>{const k=`L${x.n}|${theme||'tous'}${mode?'|'+mode:''}`,r=S.rec[k];const dis=x.n<=3&&!ok;return `<button class="lc" data-l="${x.n}" style="background:${x.bg}"${dis?' disabled':''}><span class="num">Niveau ${x.n}</span><h3>${x.t}</h3><p>${x.d}</p><span class="rec">${r!=null?`Record « ${esc(themeName())} » : ${fmt(r)}/20`:'Jamais joué avec ce filtre'}</span>${x.ic}</button>`}).join('')}
   <button class="lc" id="bk" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Révision</span><h3>Banque de fiches</h3><p>Thèse, concepts, exemples analysés, références exactes et ton suivi par compétence.</p></button>
   <button class="lc" id="exm" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Entraînement libre</span><h3>Exemples</h3><p>Entre tes propres exemples, même absents de la banque, et teste-les sur des sujets.</p></button></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;home()});
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
+  $('#s1').onclick=()=>nav(bank);$('#s2').onclick=()=>{theme='';mode='rev';nav(bank)};$('#s3').onclick=()=>{theme='';mode='ms';nav(bank)};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;combo=0;STARTS()[level-1]()});
   $('#bk').onclick=()=>nav(bank);$('#exm').onclick=()=>nav(exHome);
 }
@@ -799,7 +803,7 @@ function type3(){
   $('#f').onsubmit=e=>{e.preventDefault();go($('#ia').value,$('#io').value,$('#id').value)};$('#sk').onclick=()=>go('','','');
 }
 // ---------- NIVEAU 4 : application ----------
-function casePool(){const c=CASES.filter(k=>k.ok.some(o=>{const x=byId(o[0]);return x&&inTheme(x)}));return c.length>=3?c:CASES}
+function casePool(){const c=CASES.filter(k=>k.ok.some(o=>{const x=byId(o[0]);return x&&inTheme(x)&&inMode(x)}));return c.length>=3?c:CASES}
 function startL4(){const cs=shuf(casePool()).slice(0,5);G={cs:cs.map(c=>c.id),i:0,s:0,wrong:[]};nav(()=>app4(false))}
 function app4(done){
   const c=CASES.find(k=>k.id===G.cs[G.i]),T=G.cs.length,good=c.ok.map(o=>o[0]);
@@ -821,7 +825,7 @@ function app4(done){
     good.forEach(id=>{const ok=G.sel.includes(id);if(!ok){skill(byId(id),'ap',false);if(!G.wrong.includes(id))G.wrong.push(id)}});save();app4(true);hit(p===1,p===1?'Tous trouvés !':`+ ${fmt(p)}`)};
 }
 // ---------- NIVEAU 5 : confrontation ----------
-function pairPool(){const p=PAIRS.filter(k=>inTheme(byId(k.a))||inTheme(byId(k.b)));return p.length>=2?p:PAIRS}
+function pairPool(){const p=PAIRS.filter(k=>[k.a,k.b].some(i=>{const x=byId(i);return inTheme(x)&&inMode(x)}));return p.length>=2?p:PAIRS}
 function startL5(){const ps=shuf(pairPool()).slice(0,3);G={ps:ps.map(p=>p.a+'|'+p.b),i:0,s:0,wrong:[]};nav(()=>conf(false))}
 function conf(done){
   const [ia,ib]=G.ps[G.i].split('|'),p=PAIRS.find(k=>k.a===ia&&k.b===ib),A=byId(ia),Bx=byId(ib),T=G.ps.length;
@@ -858,6 +862,7 @@ function bank(){
   draw();
   $('#q').oninput=e=>{fq=e.target.value;draw()};
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;bank()});
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;bank()});
   $('#add').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();
     S.added.push(normAdded({id:'m'+Date.now(),a:v('#fa'),k:[v('#fk')],o:v('#fo'),y:v('#fy'),t:v('#ft'),i:[v('#fi')]}));save();toast('Fiche ajoutée');bank()};
 }
