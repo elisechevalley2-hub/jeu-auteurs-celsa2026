@@ -243,7 +243,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Thèse : Les machines ne transportent pas de l'information : elles mettent en forme des écrits que des humains doivent interpréter, si bien que l'expression « technologies de l'information » masque le travail du sens.
 - Concepts : information, écrits d'écran, interprétation
 
-## Auteurs étudiés en cours (90)
+## Ressources externes (90)
 
 ### Roland Barthes, Rhétorique de l'image
 

@@ -75,7 +75,7 @@ button,input{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
 @media(max-width:520px){.st{padding:12px}.st b{font-size:24px}.st span{font-size:12px}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
 .chip{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--hair);background:var(--card);font-size:14px;font-weight:600;scroll-snap-align:start}
-.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
+.cgd{margin:-2px 0 12px;font-size:13px;line-height:1.45;color:var(--navy);font-weight:500}.chip.sel{background:var(--navy);border-color:var(--navy);color:#fff}
 .lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:820px){.lv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.lv{grid-template-columns:minmax(0,1fr)}}
 .lc{position:relative;text-align:left;border:0;border-radius:26px;padding:20px 18px;min-height:220px;display:flex;flex-direction:column;gap:8px;color:var(--navy);transition:transform .15s,box-shadow .15s;overflow:hidden}
@@ -654,8 +654,8 @@ const dots=x=>`<span class="dots">${SK.map(([k,l])=>{if(k==='ap'&&!inCase.has(x.
 let theme='',level=1,mode='';
 const MODES=[['','Toutes'],['rev','À revoir'],['nm','Sans les maîtrisées'],['ms','Maîtrisées']];
 const inMode=x=>mode==='rev'?(S.miss[x.id]||0)>0:mode==='nm'?!mastered(x):mode==='ms'?mastered(x):true;
-const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Auteurs étudiés en cours'],['opt','Complémentaires facultatives']]],
- ['Priorité',[['p1','Priorité 1'],['p2','Priorité 2'],['p3','Priorité 3']]],['Notions',Object.entries(N).filter(([k])=>k!=='theories')]];
+const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Ressources externes'],['opt','Complémentaires facultatives']]],
+ ['Priorité',[['p1','Priorité 1'],['p2','Priorité 2'],['p3','Priorité 3']],'Priorité 1 : les ouvrages des bibliographies officielles (CELSA et Cours Tocqueville), à connaître absolument. Priorité 2 : les ressources externes les plus utiles, souvent mobilisées dans les fiches notions et les cours. Priorité 3 : les ressources externes secondaires ou complémentaires, pour enrichir une copie.'],['Notions',Object.entries(N).filter(([k])=>k!=='theories')]];
 const THEMES=()=>TG.flatMap(g=>g[1]);
 const themeName=()=>{const t=(THEMES().find(t=>t[0]===theme)||['','Toutes'])[1];return mode?t+' · '+MODES.find(m=>m[0]===mode)[1].toLowerCase():t};
 function inTheme(x){if(!theme)return true;if(theme==='c')return inC(x);if(theme==='t')return inT(x);if(theme==='both')return both(x);if(theme==='cours')return x.cat==='cours'||x.cat==='perso';if(theme==='opt')return x.cat==='opt';
@@ -695,7 +695,7 @@ function top(p,label){return `<div class="top"><button class="ib" id="back" aria
 function bindBack(){const b=$('#back');if(b)b.onclick=back}
 const recKey=()=>`L${level}|${theme||'tous'}${mode?'|'+mode:''}`;
 const panel=h=>`<div class="panel">${h}</div>`;
-const chipsHTML=()=>`<div class="cg"><span class="cgl">Fiches à jouer</span><div class="chips">${MODES.map(([k,v])=>`<button class="chip${mode===k?' sel':''}" data-m="${k}">${esc(v)}</button>`).join('')}</div></div>`+TG.map(([g,l])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>`).join('');
+const chipsHTML=()=>`<div class="cg"><span class="cgl">Fiches à jouer</span><div class="chips">${MODES.map(([k,v])=>`<button class="chip${mode===k?' sel':''}" data-m="${k}">${esc(v)}</button>`).join('')}</div></div>`+TG.map(([g,l,d])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>${d?`<p class="cgd">${esc(d)}</p>`:''}`).join('');
 // ---------- accueil ----------
 const LV=[
  {n:1,t:'Reconnaissance',d:"Relie chaque auteur à sa thèse, puis choisis l'auteur d'une thèse parmi 4.",bg:'var(--lime)',ic:'<svg viewBox="0 0 90 90"><circle cx="25" cy="30" r="14" fill="#1f2d66"/><circle cx="65" cy="62" r="14" fill="#1f2d66"/><path d="M33 40 57 54" stroke="#1f2d66" stroke-width="6" stroke-linecap="round"/></svg>'},
@@ -850,7 +850,7 @@ function bank(){
   <input class="search" id="q" placeholder="Chercher un auteur, un ouvrage, un concept, une campagne…" value="${esc(fq)}">${chipsHTML()}
   <p style="color:var(--soft);font-size:14px;margin:10px 0 0">${pool.length} fiches · pastilles : reconnaissance, titre, date, thèse, application, distinction</p>
   <div class="cards" id="list"></div>
-  <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Ajouter un auteur vu en cours</summary>
+  <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Ajouter une ressource externe</summary>
   <form id="add"><div class="two"><label class="fld">Auteur<input id="fa" required></label><label class="fld">Nom à deviner<input id="fk" required placeholder="ex. Goffman"></label></div>
   <div class="two"><label class="fld">Ouvrage<input id="fo" required></label><label class="fld">Année<input id="fy" inputmode="numeric" placeholder="1959"></label></div>
   <label class="fld">Thèse en une phrase<input id="ft" required></label><label class="fld">Exemple réel (facultatif)<input id="fi"></label>
