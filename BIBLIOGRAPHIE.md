@@ -2,6 +2,8 @@
 
 Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), lectures incontournables de Cours Tocqueville, documents de cours d'Elise et Drive partagé de la prépa. Les citations bibliographiques sont reproduites telles que les sources les donnent.
 
+Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources externes les plus utiles. Priorité 3 : ressources externes secondaires ou complémentaires.
+
 ## Dans les deux bibliographies (4)
 
 ### Olivier Aïm et Stéphane Billiet, Communication
@@ -11,8 +13,8 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2015 (éd. citée par Cours Tocqueville) ; 2020 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Dunod, 2020
-- Cours Tocqueville : La communication est polémique par essence : toujours prise dans des rapports de force, elle se transforme avec ses techniques (écriture, imprimé, écrans) et ses dispositifs, jusqu'aux plateformes qui, devenues « infomédiaires », brouillent la question « qui est le média ? ».
-- Thèse : La communication n'est pas la transmission d'une information d'un point à un autre : c'est un processus social de production de sens, pris dans des médiations, des dispositifs et des rapports de pouvoir.
+- Cours Tocqueville : Paris, Dunod, 2015
+- Thèse : Échanger des messages est toujours pris dans des rapports de force : les techniques (écriture, imprimé, écrans) et les dispositifs transforment ces échanges, jusqu'aux plateformes qui, devenues « infomédiaires », brouillent la question « qui est le média ? ».
 - Concepts : dispositif, modèle de la médiation, infomédiation, écrit d'écran, écologie de la communication
 - À vérifier : Thèse établie à partir des notes de la prépa sur l'introduction et les chapitres 1 et 2 (Drive partagé). Les chapitres suivants ne sont pas encore résumés.
 
@@ -35,7 +37,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Dates : 1968 (1re publication (Gallimard), date citée par Cours Tocqueville) ; 1986 (éd. Folio citée par le CELSA)
 - CELSA, parcours Marque : Folio, Essais, 1986 [1968]
 - Cours Tocqueville : Paris, Gallimard, 1968
-- Thèse : Les objets ne valent pas par leur usage mais par leur place dans un système de signes : consommer, c'est manipuler des différences codées.
+- Thèse : Les choses que l'on possède ne valent pas par leur usage mais par leur place dans un ensemble codé de signes : posséder, c'est manipuler des différences.
 - Concepts : objet-signe, système, différence marginale, personnalisation
 
 ### Daniel Bougnoux, Introduction aux sciences de la communication
@@ -59,7 +61,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (parcours Marque)
 - Dates : 1985 (1re publication) ; 1991 (éd. Points citée par le CELSA)
 - CELSA, parcours Marque : Points, Essais, 1991 [1985]
-- Thèse : La sémiologie lit les objets, les images et les récits de la culture comme des systèmes de signes dont le sens est socialement codé, au-delà de leur fonction apparente.
+- Thèse : Les objets, les images et les récits de la culture se lisent comme des systèmes de signes : leur sens est socialement codé, au-delà de leur fonction apparente.
 - Concepts : signe, code, système, connotation
 - À vérifier : Recueil : vérifier le sommaire avant de citer un texte précis de ce volume.
 
@@ -70,7 +72,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (parcours Marque) ; Fiche notion Désir ; Dissertation pour le cours n°3 (Watzlawick)
 - Dates : 1970 (1re publication (Denoël)) ; 2001 (éd. Folio citée par le CELSA)
 - CELSA, parcours Marque : Folio, Essais, 2001 [1986]
-- Thèse : La consommation n'est pas la satisfaction de besoins préexistants mais une logique sociale de différenciation : les besoins sont produits par le système, et consommer revient à se classer.
+- Thèse : On n'achète pas pour satisfaire des besoins préexistants : ces besoins sont produits, et l'achat obéit à une logique sociale de différenciation par laquelle chacun se classe.
 - Concepts : logique de la différenciation, besoins produits, consommation comme langage
 - À vérifier : La bibliographie CELSA indique [1986] comme date d'origine alors que l'ouvrage paraît en 1970 : sans doute la date d'une édition de poche. Les deux dates sont gardées.
 
@@ -81,7 +83,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2018 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Armand Colin, 2018
-- Thèse : La culture populaire et médiatique n'est pas un simple divertissement : c'est un terrain où se construisent et se contestent les rapports de pouvoir de classe, de genre et de race.
+- Thèse : Les pratiques ordinaires qui produisent du sens (séries, musiques, styles, médias) sont un terrain de lutte idéologique : les représentations ne reflètent pas le réel, elles le construisent dans des rapports de domination de classe, de genre et de race, que les publics peuvent aussi détourner.
 - Concepts : culture ordinaire (Williams), hégémonie (Gramsci), représentations, subcultures et détournement, codage / décodage
 - À vérifier : Thèse établie à partir de la retranscription de la prépa (introduction et chapitres 1 à 4, Drive partagé).
 
@@ -92,7 +94,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Suspicion ; Fiche notion Vérité
 - Dates : 2010 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Éditions Belin, 2010
-- Thèse : La « rumeur » n'est pas une catégorie d'information objectivable : c'est une étiquette qui disqualifie une parole jugée illégitime, et qui dit la défiance envers les sources autorisées.
+- Thèse : Qualifier une information de bruit non vérifié n'est pas un constat objectif : c'est une étiquette qui disqualifie une parole jugée illégitime et révèle la défiance envers les sources autorisées.
 - Concepts : rumeur, disqualification, défiance, sources autorisées
 
 ### Yves Jeanneret et Bruno Ollivier (dir.), Les Sciences de l'information et de la communication
@@ -102,7 +104,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs)
 - Dates : 2004 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Hermès, n°38, CNRS Éditions, 2004
-- Thèse : Les sciences de l'information et de la communication forment une interdiscipline qui étudie la communication comme un processus à la fois technique, sémiotique et social, et pas seulement les médias.
+- Thèse : Étudier les échanges humains demande une interdiscipline : les saisir comme des processus à la fois techniques, sémiotiques et sociaux, et pas seulement comme l'étude des médias.
 - Concepts : interdiscipline, SIC, savoirs
 - À vérifier : Numéro collectif : thèse générale du numéro, à confirmer à la lecture.
 
@@ -113,7 +115,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Suspicion ; Fiche notion Silence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1962 (1re publication (allemand)) ; 1978 (1re traduction française (Payot)) ; 1993 (éd. Payot citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Payot, 1993 [1962]
-- Thèse : La publicité, d'abord usage public de la raison par des personnes privées pour soumettre le pouvoir à la critique, se « reféodalise » : elle devient une mise en scène qui fabrique l'adhésion.
+- Thèse : Né de l'usage public de la raison par des personnes privées pour soumettre le pouvoir à la critique, le débat bourgeois se « reféodalise » : il devient une mise en scène qui fabrique l'adhésion.
 - Concepts : espace public, publicité critique, publicité représentative, reféodalisation
 
 ### Stuart Hall, Identités et cultures. Politiques des cultural studies
@@ -123,7 +125,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Dissertation pour le cours n°3 (Watzlawick) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2008 (recueil traduit, éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Éditions Amsterdam, 2008
-- Thèse : Les identités ne sont pas des essences mais des positions construites dans la représentation, et la culture est un terrain de lutte pour l'hégémonie, c'est-à-dire pour faire accepter une vision du monde par consentement.
+- Thèse : Ce que nous sommes n'est pas une essence mais une position construite dans la représentation ; les pratiques symboliques sont un terrain de lutte pour l'hégémonie, c'est-à-dire pour faire accepter une vision du monde par consentement.
 - Concepts : hégémonie, représentation, identité, articulation
 
 ### Virginie Julliard et Alexandra Saemmer, Étudier les communautés interprétatives et émotionnelles. Bricolages méthodologiques
@@ -133,7 +135,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs)
 - Dates : 2022 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Communication & Langages, n°212, 2022
-- Thèse : Les publics se constituent en communautés qui partagent une manière d'interpréter et de ressentir les messages ; les étudier demande de combiner des méthodes.
+- Thèse : Les publics se regroupent autour de manières partagées d'interpréter et de ressentir les messages ; les saisir demande de combiner et d'ajuster plusieurs méthodes.
 - Concepts : communauté interprétative, émotions, méthodes
 - À vérifier : Thèse résumée à partir du titre et de l'objet de l'article : à confirmer à la lecture.
 
@@ -144,7 +146,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Attention
 - Dates : 2014 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Le Bord de l'eau, 2014
-- Thèse : La « dépublicitarisation » : les marques effacent les signes reconnaissables de la publicité pour se fondre dans les contenus, les médias et les pratiques, ce qui étend le publicitaire au lieu de le réduire.
+- Thèse : Les marques effacent les signes reconnaissables de l'annonce pour se fondre dans les contenus, les médias et les pratiques : loin de reculer, la logique de la réclame s'étend.
 - Concepts : dépublicitarisation, hyperpublicitarisation, contenus de marque
 
 ### Adeline Wrona, Face au portrait. De Sainte-Beuve à Facebook
@@ -154,7 +156,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Image
 - Dates : 2012 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Hermann, 2012
-- Thèse : Le portrait médiatique, de la presse du XIXe siècle aux profils numériques, ne reflète pas une personne : c'est un genre qui fabrique des figures publiques et des formes d'individualité.
+- Thèse : La figure médiatique d'une personne, de la presse du XIXe siècle aux profils numériques, ne la reflète pas : c'est un genre qui fabrique des célébrités et des formes d'individualité.
 - Concepts : portrait, figure publique, profil
 
 ### Julien Féré (dir.), Les Dessous du marketing et de la communication. Cartographie des imaginaires
@@ -164,7 +166,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (parcours Marque)
 - Dates : 2019 (éd. citée par le CELSA)
 - CELSA, parcours Marque : Paris, Ellipses, 2019
-- Thèse : Le marketing et la communication puisent dans des imaginaires collectifs qu'on peut cartographier : les analyser permet de comprendre ce que les marques promettent au-delà de leurs produits.
+- Thèse : Les discours des marques puisent dans des représentations collectives qu'on peut repérer et classer : les analyser permet de comprendre ce que les marques promettent au-delà de leurs produits.
 - Concepts : imaginaires, représentations collectives
 - À vérifier : Thèse résumée à partir du titre et du sous-titre : à confirmer à la lecture.
 
@@ -175,7 +177,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Bibliographie officielle CELSA (parcours Marque) ; Fiche notion Influence
 - Dates : sans date
 - CELSA, parcours Marque : Dictionnaire encyclopédique et critique des publics, en ligne : publictionnaire.huma-num.fr (entrées Consommateur, Influenceurs, Marketing…)
-- Thèse : L'influenceur n'est pas un simple relais d'opinion : c'est une figure construite par les plateformes et les marques, qui monnaie une relation de proximité avec un public.
+- Thèse : Le créateur de contenu rémunéré n'est pas un simple relais d'opinion : c'est une figure construite par les plateformes et les marques, qui monnaie une relation de proximité avec un public.
 - Concepts : influenceur, public, proximité
 - À vérifier : Contenu de l'entrée à relire directement sur le site avant de citer.
 
@@ -188,7 +190,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Cours Tocqueville, lectures incontournables ; Ta liste de la copie sur Baudrillard / Citton
 - Dates : 2017 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, Seuil, 2017
-- Thèse : Nous vivons moins en démocratie qu'en « médiarchie » : les médias forment le milieu qui conditionne nos perceptions et nos attentions ; on ne peut pas en sortir, seulement apprendre à y agir.
+- Thèse : Nous vivons moins sous le pouvoir du peuple que sous celui des médias : ils forment le milieu qui conditionne nos perceptions et nos attentions ; on ne peut pas en sortir, seulement apprendre à y agir.
 - Concepts : médiarchie, milieu médiatique, attention
 
 ### Yves Winkin (textes réunis et présentés), La Nouvelle Communication
@@ -208,7 +210,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Cours Tocqueville, lectures incontournables ; Fiche notion Vérité
 - Dates : 2006 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, PUF, 2006
-- Thèse : La communication des organisations ne se limite pas à informer : elle produit des récits et des promesses qui fondent leur légitimité et les engagent devant leurs publics.
+- Thèse : La parole des organisations ne se limite pas à informer : elle produit des récits et des engagements qui fondent leur légitimité et les obligent devant leurs publics.
 - Concepts : promesse, récit organisationnel, légitimité
 - À vérifier : Thèse résumée de mémoire : à confirmer à la lecture.
 
@@ -219,7 +221,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2001 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, La Découverte, 2001
-- Thèse : Internet ne s'est pas imposé par la seule technique : des imaginaires, utopies communautaires et idéologies libertaires, ont orienté sa conception et ses usages.
+- Thèse : Le réseau mondial ne s'est pas imposé par la seule technique : des représentations collectives, utopies communautaires et idéologies libertaires, ont orienté sa conception et ses usages.
 - Concepts : imaginaire technique, utopie, idéologie
 
 ### Michel Villette, Sociologie du conseil en management
@@ -229,7 +231,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2003 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, La Découverte, 2003
-- Thèse : Le conseil en management est une activité d'experts qui vendent aux organisations des méthodes et une légitimité extérieure pour accompagner et justifier le changement.
+- Thèse : Les cabinets d'experts vendent aux organisations des méthodes et une légitimité extérieure pour accompagner et justifier le changement.
 - Concepts : expertise, conseil, légitimation
 - À vérifier : Thèse résumée à partir de l'objet de l'ouvrage : à confirmer à la lecture.
 
@@ -240,7 +242,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2007 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Presses universitaires du Septentrion, 2007
-- Thèse : Les machines ne transportent pas de l'information : elles mettent en forme des écrits que des humains doivent interpréter, si bien que l'expression « technologies de l'information » masque le travail du sens.
+- Thèse : Les machines ne transportent pas du sens tout fait : elles mettent en forme des écrits que des humains doivent interpréter, et parler de simple transmission masque ce travail d'interprétation.
 - Concepts : information, écrits d'écran, interprétation
 
 ## Ressources externes (90)
@@ -251,7 +253,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Image
 - Dates : 1964 (Communications n°4)
-- Thèse : L'image publicitaire superpose un message dénoté et un message connoté, culturel et intentionnel, que le texte vient « ancrer » pour fixer le sens.
+- Thèse : Toute photographie publicitaire superpose un message dénoté et un message connoté, culturel et intentionnel, que le texte vient « ancrer » pour fixer le sens.
 - Concepts : dénotation, connotation, ancrage, relais
 
 ### Roland Barthes, L'effet de réel
@@ -260,7 +262,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Vérité
 - Dates : 1968 (Communications n°11)
-- Thèse : Dans un récit, le détail « inutile » ne sert à rien d'autre qu'à signifier « nous sommes le réel » : il produit un effet de vérité.
+- Thèse : Dans un récit, le détail « inutile » ne sert à rien d'autre qu'à signifier « nous sommes le réel » : il produit une illusion de vérité.
 - Concepts : effet de réel, détail, vraisemblance
 
 ### Jean Baudrillard, Requiem pour les media
@@ -279,7 +281,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Suspicion ; Fiche notion Image ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1981 (1re publication)
-- Thèse : Dans l'hyperréel, les signes ne renvoient plus à une réalité qu'ils copieraient : les simulacres précèdent et remplacent le réel.
+- Thèse : Dans l'hyperréel, les signes ne renvoient plus à une réalité qu'ils copieraient : des copies sans original précèdent et remplacent le réel.
 - Concepts : simulacre, hyperréel, précession des simulacres
 
 ### Jean Baudrillard, Le Crime parfait
@@ -288,7 +290,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Vérité
 - Dates : 1995 (1re publication)
-- Thèse : La réalité a été « assassinée » par sa duplication en signes : un crime parfait, car il ne laisse pas de cadavre, seulement des simulations.
+- Thèse : La réalité a été éliminée par sa duplication en signes, sans laisser de trace : il ne reste que des simulations.
 - Concepts : crime parfait, virtuel, disparition du réel
 
 ### Jean Baudrillard, À l'ombre des majorités silencieuses
@@ -315,7 +317,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Image ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1956 (1re éd. (Édimbourg)) ; 1959 (éd. américaine) ; 1973 (trad. fr. (Minuit))
-- Thèse : La vie sociale est une représentation : chacun joue un rôle devant un public, sur une scène, en gardant des coulisses où il prépare et relâche sa façade.
+- Thèse : La vie sociale est une représentation théâtrale : chacun joue un rôle devant un public, en gardant des coulisses où il prépare et relâche sa façade.
 - Concepts : représentation, façade, scène / coulisses, rôle
 
 ### Erving Goffman, Les Rites d'interaction
@@ -324,7 +326,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion La crise
 - Dates : 1967 (1re publication) ; 1974 (trad. fr. (Minuit))
-- Thèse : Chaque interaction est un rituel où l'on cherche à « garder la face » : protéger l'image positive de soi que les autres nous reconnaissent.
+- Thèse : Chaque rencontre est un rituel où l'on cherche à « garder la face » : protéger l'image positive de soi que les autres nous reconnaissent.
 - Concepts : face, figuration, rite
 
 ### Franck Cochoy, De la curiosité. L'art de la séduction marchande
@@ -333,7 +335,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Désir
 - Dates : 2011 (Armand Colin)
-- Thèse : Le marché séduit moins en montrant qu'en cachant : emballages, vitrines et teasing excitent la curiosité, désir de voir et de savoir, qui détourne le consommateur de ses habitudes.
+- Thèse : Le marché séduit moins en montrant qu'en cachant : emballages, vitrines et teasing excitent le désir de voir et de savoir, qui détourne le consommateur de ses habitudes.
 - Concepts : curiosité, dispositif marchand, teasing, captation
 
 ### Dominique Wolton, Informer n'est pas communiquer
@@ -342,7 +344,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance
 - Dates : 2009 (CNRS Éditions)
-- Thèse : Informer, c'est transmettre ; communiquer, c'est négocier avec un autre qui ne pense pas comme nous : l'incommunication est la règle, et la communication une cohabitation à construire.
+- Thèse : Transmettre ne suffit pas : échanger, c'est négocier avec un autre qui ne pense pas comme nous ; l'incommunication est la règle, et la relation une cohabitation à construire.
 - Concepts : incommunication, altérité, négociation, cohabitation
 
 ### Dominique Wolton, Il faut sauver la communication
@@ -366,8 +368,8 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 ### Marshall McLuhan, La Galaxie Gutenberg
 
 - Type : ouvrage
-- Priorité : 3
-- Trouvé dans : Fiche notion Distance
+- Priorité : 2
+- Trouvé dans : Fiche notion Distance ; Mis en priorité 2 à ta demande
 - Dates : 1962 (The Gutenberg Galaxy) ; 1967 (trad. fr.)
 - Thèse : L'imprimerie a façonné un homme visuel, linéaire et individualiste ; les médias électriques retribalisent le monde en « village global ».
 - Concepts : village global, culture typographique, retribalisation
@@ -378,7 +380,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Vérité ; Dissertation pour le cours n°3 (Watzlawick)
 - Dates : 1976 (1re publication (allemand)) ; 1978 (trad. fr. (Seuil))
-- Thèse : Il n'existe pas une seule réalité : la réalité de second ordre, le sens que nous attribuons aux choses, est un effet de la communication.
+- Thèse : Il n'existe pas un seul monde objectif : le sens que nous attribuons aux choses, ce « second ordre », est un effet de la communication.
 - Concepts : réalité de premier ordre, réalité de second ordre, constructivisme
 
 ### Paul Watzlawick, Janet Beavin et Don Jackson, Une logique de la communication
@@ -396,7 +398,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Image ; Fiche notion La crise ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1967 (Buchet-Chastel)
-- Thèse : Le spectacle n'est pas un ensemble d'images mais un rapport social entre des personnes, médiatisé par des images : ce qui était directement vécu s'éloigne dans une représentation.
+- Thèse : Ce qui était directement vécu s'éloigne dans une représentation : les images ne sont pas un simple décor mais un rapport social entre des personnes, médiatisé par elles.
 - Concepts : spectacle, séparation, marchandise, aliénation
 
 ### Pierre Bourdieu, La Distinction. Critique sociale du jugement
@@ -424,7 +426,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Suspicion ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1975 (Gallimard)
-- Thèse : Le pouvoir moderne ne châtie plus les corps en public : il les surveille et les normalise, et le panoptique fait que chacun, se sentant vu, se discipline lui-même.
+- Thèse : Le pouvoir moderne ne châtie plus les corps en public : il les observe et les normalise, et le panoptique fait que chacun, se sentant vu, se discipline lui-même.
 - Concepts : panoptique, discipline, normalisation
 
 ### Michel Foucault, L'Ordre du discours
@@ -433,7 +435,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 1970 (leçon prononcée le 2 décembre 1970) ; 1971 (publication (Gallimard))
-- Thèse : Dans toute société, la production du discours est contrôlée et sélectionnée par des procédures d'exclusion : on n'a pas le droit de tout dire, partout, et n'importe qui ne peut pas parler de n'importe quoi.
+- Thèse : Dans toute société, la production de la parole est contrôlée et sélectionnée par des procédures d'exclusion : on n'a pas le droit de tout dire, partout, et n'importe qui ne peut pas parler de n'importe quoi.
 - Concepts : ordre du discours, procédures d'exclusion, pouvoir et savoir
 - À vérifier : Sujet d'annales 2014 selon tes notes : vérifier l'extrait exact.
 
@@ -443,7 +445,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Suspicion
 - Dates : 2012 (1re publication (allemand)) ; 2017 (trad. fr. (PUF))
-- Thèse : L'exigence de transparence généralisée n'apporte pas la confiance : elle installe un contrôle où chacun s'expose et nourrit le soupçon envers ce qui reste caché.
+- Thèse : L'exigence de tout montrer n'apporte pas la confiance : elle installe un contrôle où chacun s'expose et nourrit la défiance envers ce qui reste caché.
 - Concepts : transparence, exposition, contrôle
 
 ### Nathalie Sarraute, L'Ère du soupçon
@@ -452,7 +454,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Suspicion
 - Dates : 1956 (Gallimard)
-- Thèse : Le lecteur moderne ne croit plus aux personnages du roman traditionnel : l'écrivain doit soupçonner ses propres conventions.
+- Thèse : Le lecteur moderne ne croit plus aux personnages du roman traditionnel : l'écrivain doit se méfier de ses propres conventions.
 - Concepts : soupçon, personnage, convention
 
 ### Régis Debray, Vie et mort de l'image
@@ -479,7 +481,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion La crise
 - Dates : 1958 (essai) ; 1961 (recueil Between Past and Future) ; 1972 (trad. fr. La Crise de la culture (Gallimard))
-- Thèse : Une crise fait tomber les réponses toutes faites et oblige à juger par soi-même ; elle ne devient un désastre que si l'on y répond par des préjugés.
+- Thèse : Un moment de rupture fait tomber les réponses toutes faites et oblige à juger par soi-même ; il ne devient un désastre que si l'on y répond par des préjugés.
 - Concepts : crise, jugement, préjugé, autorité
 
 ### Hannah Arendt, Vérité et politique
@@ -488,7 +490,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Vérité
 - Dates : 1967 (essai (The New Yorker)) ; 1972 (trad. fr. dans La Crise de la culture (Gallimard))
-- Thèse : Les vérités de fait sont plus fragiles que les vérités de raison : le mensonge politique organisé peut les effacer et détruire le monde commun.
+- Thèse : Les faits établis sont plus fragiles que les démonstrations rationnelles : le mensonge organisé du pouvoir peut les effacer et détruire le monde commun.
 - Concepts : vérité de fait, mensonge organisé, opinion
 
 ### René Girard, Mensonge romantique et vérité romanesque
@@ -515,7 +517,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Désir
 - Dates : 2006 (Gallimard)
-- Thèse : L'hyperconsommateur cherche dans l'achat des expériences et un bonheur privé, mais plus il consomme, plus son insatisfaction grandit.
+- Thèse : Le consommateur contemporain cherche dans l'achat des expériences et une satisfaction privée, mais plus il achète, plus son insatisfaction grandit.
 - Concepts : hyperconsommation, consommation émotionnelle, bonheur paradoxal
 
 ### Gilles Lipovetsky, L'Ère du vide
@@ -561,7 +563,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Entraînement plans détaillés (Transparence, Nostalgie, Vitesse)
 - Dates : 1977 (Galilée)
-- Thèse : La vitesse est une forme de pouvoir : l'histoire politique est celle de la maîtrise des vitesses (« dromologie »).
+- Thèse : Le pouvoir appartient à qui va le plus vite : l'histoire des États est celle de la maîtrise du mouvement (« dromologie »).
 - Concepts : dromologie, vitesse, pouvoir
 
 ### Émile Durkheim, Les Formes élémentaires de la vie religieuse
@@ -570,7 +572,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Distance ; Fiche notion Vérité
 - Dates : 1912 (Alcan)
-- Thèse : Le religieux repose sur la séparation du sacré et du profane, et ce que le groupe vénère à travers le sacré, c'est lui-même.
+- Thèse : Toute croyance collective repose sur la séparation du sacré et du profane, et ce que le groupe vénère à travers le sacré, c'est lui-même.
 - Concepts : sacré / profane, rite, effervescence collective
 
 ### Luc Boltanski, La Souffrance à distance
@@ -579,7 +581,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Distance
 - Dates : 1993 (Métailié)
-- Thèse : Le spectateur de la souffrance lointaine est tenu moralement sans pouvoir agir directement : il doit transformer sa pitié en parole et en engagement.
+- Thèse : Le spectateur des malheurs lointains est tenu moralement sans pouvoir agir directement : il doit transformer sa pitié en parole et en engagement.
 - Concepts : politique de la pitié, spectateur, topiques
 
 ### Edgar Morin, Pour une crisologie
@@ -606,7 +608,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Suspicion
 - Dates : 1969 (Seuil)
-- Thèse : Une rumeur fonctionne comme un mythe moderne : elle réactive des peurs anciennes et résiste aux démentis.
+- Thèse : Un bruit qui court fonctionne comme un mythe moderne : il réactive des peurs anciennes et résiste aux démentis.
 - Concepts : rumeur, mythe, peur
 
 ### Olivier Aïm, Les Théories de la surveillance. Du panoptique aux Surveillance Studies
@@ -615,7 +617,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Suspicion
 - Dates : 2020 (Armand Colin)
-- Thèse : La surveillance n'est plus seulement un regard d'État : elle devient un ensemble de dispositifs diffus, techniques et souvent consentis.
+- Thèse : Le contrôle des conduites n'est plus seulement un regard d'État : il devient un ensemble de dispositifs diffus, techniques et souvent consentis.
 - Concepts : surveillance, panoptique, Surveillance Studies
 - À vérifier : Dans la bibliographie CELSA des parcours Culture et Médias (pas commune ni Marque).
 
@@ -625,7 +627,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Attention
 - Dates : 2021 (PUF)
-- Thèse : Le temps de cerveau libéré par la technique est capté par les écrans, qui exploitent nos penchants cognitifs.
+- Thèse : Le temps de cerveau libéré par la technique est capté par les écrans, qui exploitent nos penchants mentaux.
 - Concepts : disponibilité mentale, biais cognitifs, dérégulation du marché cognitif
 
 ### Herbert Simon, Designing Organizations for an Information-Rich World
@@ -634,7 +636,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Attention
 - Dates : 1971 (1re publication)
-- Thèse : L'information consomme l'attention de ceux qui la reçoivent : une abondance d'information crée une pauvreté d'attention.
+- Thèse : L'abondance de messages consomme la concentration de ceux qui les reçoivent : plus ils sont nombreux, plus elle se raréfie.
 - Concepts : rareté de l'attention, surcharge informationnelle
 
 ### Yves Citton, Pour une écologie de l'attention
@@ -643,7 +645,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Attention ; Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2014 (Seuil)
-- Thèse : L'attention n'est pas seulement une ressource individuelle à capter : c'est un milieu collectif à préserver, dont dépend ce que nous voyons ensemble.
+- Thèse : Notre capacité à nous concentrer n'est pas seulement une ressource individuelle à capter : c'est un milieu collectif à préserver, dont dépend ce que nous voyons ensemble.
 - Concepts : écologie de l'attention, attention collective
 
 ### Tim Wu, The Attention Merchants
@@ -652,7 +654,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Attention
 - Dates : 2016 (Knopf)
-- Thèse : Les médias gratuits ne vendent pas des contenus : ils revendent l'attention de leur public aux annonceurs.
+- Thèse : Les médias gratuits ne vendent pas des contenus : ils revendent le temps de regard de leur public aux annonceurs.
 - Concepts : marchands d'attention, modèle publicitaire
 
 ### Carlos Gomez-Uribe et Neil Hunt, The Netflix Recommender System
@@ -671,7 +673,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Attention ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2005 (1re publication (allemand)) ; 2010 (trad. fr. (La Découverte))
-- Thèse : La modernité se définit par une triple accélération, technique, du changement social et du rythme de vie, qui rend nos rapports au monde « fluides » et finit par nous en aliéner.
+- Thèse : La modernité se définit par un triple emballement, technique, du changement social et du rythme de vie, qui rend nos rapports au monde « fluides » et finit par nous en aliéner.
 - Concepts : accélération, aliénation, résonance (ouvrages ultérieurs)
 - À vérifier : Sujet d'annales (2012 selon tes notes, sujet du 19/12 en prépa).
 
@@ -690,7 +692,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion Influence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1955 (Free Press)
-- Thèse : Les médias n'agissent pas directement sur les individus : leur influence passe par des leaders d'opinion qui relaient et filtrent les messages dans leur entourage (« two-step flow »).
+- Thèse : Les médias n'agissent pas directement sur les individus : leurs effets passent par des leaders d'opinion qui relaient et filtrent les messages dans leur entourage (« two-step flow »).
 - Concepts : leaders d'opinion, two-step flow, effets limités
 
 ### Paul Lazarsfeld, Bernard Berelson et Hazel Gaudet, The People's Choice
@@ -745,7 +747,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Influence
 - Dates : 1973 (The Anxiety of Influence)
-- Thèse : Tout poète se construit dans une lutte contre les prédécesseurs qui l'ont influencé.
+- Thèse : Tout poète se construit dans une lutte contre les prédécesseurs qui l'ont marqué.
 - Concepts : influence, prédécesseur
 
 ### Elisabeth Noelle-Neumann, The Spiral of Silence
@@ -754,7 +756,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Silence
 - Dates : 1974 (article)
-- Thèse : Par peur de l'isolement, les individus taisent les opinions qu'ils croient minoritaires, ce qui les rend encore plus minoritaires : une spirale du silence.
+- Thèse : Par peur de l'isolement, les individus taisent les opinions qu'ils croient minoritaires, ce qui les rend encore plus minoritaires : le mécanisme s'auto-entretient.
 - Concepts : spirale du silence, peur de l'isolement
 
 ### David Le Breton, Du silence
@@ -763,7 +765,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Silence
 - Dates : 1997 (Métailié)
-- Thèse : Le silence n'est pas un vide mais une manière d'être au monde et à l'autre, devenue rare et presque suspecte dans des sociétés saturées de bruit.
+- Thèse : Se taire n'est pas un vide mais une manière d'être au monde et à l'autre, devenue rare et presque suspecte dans des sociétés saturées de bruit.
 - Concepts : silence, bruit
 - À vérifier : Thèse à citer en paraphrase (comme noté dans ta fiche Silence).
 
@@ -810,7 +812,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1969 (Prentice Hall)
-- Thèse : Nous agissons envers les choses selon le sens qu'elles ont pour nous, et ce sens naît des interactions et se transforme par l'interprétation.
+- Thèse : Nous agissons envers les choses selon le sens qu'elles ont pour nous, et ce sens naît des échanges avec autrui et se transforme par l'interprétation.
 - Concepts : interactionnisme symbolique, interprétation
 
 ### Richard Hoggart, La Culture du pauvre
@@ -819,7 +821,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1957 (The Uses of Literacy) ; 1970 (trad. fr. (Minuit))
-- Thèse : Les classes populaires ne subissent pas passivement la culture de masse : elles la reçoivent avec une « attention oblique », distante et ironique.
+- Thèse : Les classes populaires ne subissent pas passivement les produits de masse : elles les reçoivent avec une « attention oblique », distante et ironique.
 - Concepts : attention oblique, culture populaire
 
 ### Michel de Certeau, L'Invention du quotidien
@@ -864,7 +866,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1985 (article)
-- Thèse : Un média fidélise moins par ce qu'il dit que par la relation qu'il installe avec son lecteur : le contrat de lecture.
+- Thèse : Un média fidélise moins par ce qu'il dit que par la relation qu'il installe avec son public, une sorte de pacte implicite.
 - Concepts : contrat de lecture, énonciation
 - À vérifier : Publication exacte (ouvrage collectif de 1985) à vérifier.
 
@@ -874,7 +876,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1999 (L'Harmattan)
-- Thèse : L'exposition est un dispositif de médiation qui construit la rencontre entre un public et des objets, et produit ainsi du sens.
+- Thèse : Le musée met en scène une rencontre construite entre un public et des objets : c'est un dispositif de médiation qui produit du sens.
 - Concepts : médiation, dispositif, exposition
 - À vérifier : Article associé : « La médiation : la communication en procès ? », MEI n°19, 2003.
 
@@ -884,7 +886,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1987 (1re publication (espagnol))
-- Thèse : Pour comprendre les médias, il faut partir des médiations : les cultures populaires par lesquelles le public s'approprie les messages.
+- Thèse : Pour comprendre la réception, il faut partir des cultures populaires par lesquelles le public s'approprie les messages, plutôt que des supports eux-mêmes.
 - Concepts : médiations, cultures populaires
 - À vérifier : Date de la traduction française à vérifier.
 
@@ -894,7 +896,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1999 (Hermès n°25)
-- Thèse : Un dispositif agence des techniques, des acteurs et des usages : il cadre les pratiques sans les déterminer entièrement.
+- Thèse : Les agencements de techniques, d'acteurs et de pratiques cadrent ce que l'on fait sans le déterminer entièrement.
 - Concepts : dispositif
 - À vérifier : Titre exact du numéro à vérifier.
 
@@ -904,7 +906,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 2012 (Polity)
-- Thèse : L'interface n'est pas une fenêtre transparente : c'est un effet, un processus qui organise ce que l'on peut voir et faire.
+- Thèse : L'écran par lequel on accède aux contenus n'est pas une fenêtre transparente : c'est un processus qui organise ce que l'on peut voir et faire.
 - Concepts : interface, effet d'interface
 
 ### Gilles Deleuze, Post-scriptum sur les sociétés de contrôle
@@ -913,7 +915,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1990 (L'Autre journal)
-- Thèse : Après les sociétés disciplinaires, fondées sur l'enfermement, viennent des sociétés de contrôle continu, à l'air libre, par des codes et des données.
+- Thèse : Après les sociétés disciplinaires, fondées sur l'enfermement, vient une régulation continue, à l'air libre, par des codes et des données.
 - Concepts : société de contrôle, dividuel
 
 ### Louis Althusser, Idéologie et appareils idéologiques d'État
@@ -922,7 +924,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1970 (La Pensée)
-- Thèse : L'idéologie représente le rapport imaginaire des individus à leurs conditions réelles d'existence, et elle les « interpelle » en sujets.
+- Thèse : Les croyances dominantes représentent le rapport imaginaire des individus à leurs conditions réelles d'existence, et elles les « interpellent » en sujets.
 - Concepts : idéologie, interpellation, appareils idéologiques d'État
 
 ### Marcel Mauss, Essai sur le don
@@ -967,7 +969,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion La crise
 - Dates : 2012 (Seuil)
-- Thèse : La crise n'est plus un moment de décision : elle est devenue un état permanent, signe que nous ne savons plus vers quel avenir nous allons.
+- Thèse : Le moment de rupture n'est plus l'instant où l'on tranche : il est devenu un état permanent, signe que nous ne savons plus vers quel avenir nous allons.
 - Concepts : crise permanente, expérience du temps
 
 ### Ulrich Beck, La Société du risque. Sur la voie d'une autre modernité
@@ -976,7 +978,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion La crise
 - Dates : 1986 (1re publication (allemand)) ; 2001 (trad. fr. (Aubier))
-- Thèse : Dans la modernité avancée, les dangers ne viennent plus de la nature mais du progrès lui-même : risques invisibles, connus par les experts, qui reviennent frapper leurs producteurs (« effet boomerang »).
+- Thèse : Dans les sociétés industrielles avancées, les dangers ne viennent plus de la nature mais du progrès lui-même : menaces invisibles, connues par les experts, qui reviennent frapper leurs producteurs (« effet boomerang »).
 - Concepts : société du risque, effet boomerang, risques invisibles
 
 ### Thierry Libaert, La Communication de crise
@@ -985,7 +987,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Fiche notion La crise
 - Dates : 2001 (1re éd. (Dunod))
-- Thèse : Une crise se gère avant (prévention, signaux faibles), pendant (rapidité, transparence, une seule voix) et après (retour d'expérience, confiance) : bien conduite, elle peut renforcer une organisation.
+- Thèse : Un événement grave se gère avant (prévention, signaux faibles), pendant (rapidité, transparence, une seule voix) et après (retour d'expérience, confiance) : bien conduit, il peut renforcer une organisation.
 - Concepts : anticipation, gestion de crise, retour d'expérience
 - À vérifier : Libaert est cité par le CELSA pour un autre ouvrage (parcours RH, avec d'Almeida), pas pour celui-ci.
 
@@ -995,7 +997,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 2
 - Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2000 (The Age of Access, et trad. fr.)
-- Thèse : Le capitalisme passe de la propriété à l'accès : on paie pour utiliser des services et des expériences plutôt que pour posséder des biens.
+- Thèse : Le capitalisme passe de la propriété à l'usage : on paie pour utiliser des services et des expériences plutôt que pour posséder des biens.
 - Concepts : accès, économie de l'expérience
 - À vérifier : Sujet d'annales (2011 selon tes notes) : vérifier l'extrait.
 
@@ -1025,7 +1027,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Fiche notion Vérité ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2001 (texte du sujet d'annales 2021)
-- Thèse : Les techniques de communication arrivent entourées de « discours d'escorte » qui leur prêtent des pouvoirs et fabriquent leur valeur avant tout usage.
+- Thèse : Les techniques de communication arrivent entourées de commentaires valorisants qui leur prêtent des pouvoirs et fabriquent leur valeur avant tout usage.
 - Concepts : discours d'escorte, architexte
 - À vérifier : Référence exacte du texte (revue, numéro, titre) à vérifier.
 
@@ -1053,7 +1055,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1986 (1re publication, et trad. fr. (Armand Colin))
-- Thèse : L'écriture ne se contente pas de fixer la parole : en la rendant visible, elle permet la mise à distance, la comparaison et la critique, et transforme la pensée, la religion, l'économie et l'État.
+- Thèse : Fixer la parole par des signes la rend visible : cela permet la mise à distance, la comparaison et la critique, et transforme la pensée, la religion, l'économie et l'État.
 - Concepts : raison graphique, oralité / écriture, mise à distance
 - À vérifier : Cité dans les notes de la prépa sur Aïm et Billiet ; son ouvrage le plus connu est La Raison graphique (1977).
 
@@ -1073,7 +1075,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1958 (essai)
-- Thèse : La culture est ordinaire : ce n'est pas le privilège d'une élite mais l'ensemble d'un mode de vie, des façons de parler, de s'habiller et de faire, qui se transforme et devient un terrain de conflit.
+- Thèse : Les façons de vivre de tous, de parler, de s'habiller, de faire, ne valent pas moins que les œuvres d'une élite : elles forment un mode de vie qui se transforme et devient un terrain de conflit.
 - Concepts : culture ordinaire, mode de vie, matérialisme culturel
 - À vérifier : Cité dans la retranscription de la prépa sur Cultural Studies ; texte original à consulter.
 
@@ -1085,7 +1087,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ajout proposé par Claude (références suggérées dans ta mission)
 - Dates : 1899 (The Theory of the Leisure Class) ; 1970 (trad. fr. (Gallimard))
-- Thèse : La consommation ostentatoire : les classes aisées dépensent pour montrer leur rang, et la valeur d'un bien tient en partie à ce qu'il coûte et signale.
+- Thèse : Les plus riches dépensent de façon ostentatoire pour montrer leur rang : la valeur d'un bien tient en partie à ce qu'il coûte et signale.
 - Concepts : consommation ostentatoire, loisir ostentatoire, émulation
 
 ### Jean-Marie Floch, Sémiotique, marketing et communication. Sous les signes, les stratégies
@@ -1094,7 +1096,7 @@ Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), 
 - Priorité : 3
 - Trouvé dans : Ajout proposé par Claude (références suggérées dans ta mission)
 - Dates : 1990 (PUF)
-- Thèse : La sémiotique permet d'analyser les stratégies de marque : derrière les signes (logos, espaces, publicités), il y a des systèmes de valeurs organisés.
+- Thèse : Derrière les logos, les espaces et les publicités d'une marque, l'analyse du sens révèle des systèmes de valeurs organisés.
 - Concepts : sémiotique structurale, valorisations de consommation, identité visuelle
 
 ### Naomi Klein, No Logo
