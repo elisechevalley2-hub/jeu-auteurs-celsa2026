@@ -619,10 +619,28 @@ const SK=[['r','Reconnaissance'],['ti','Titre'],['da','Date'],['th','Thèse'],['
 function normAdded(x){if(!Array.isArray(x.k))x.k=[String(x.k||x.a)];if(!x.n)x.n=[];x.cat='perso';x.pr=x.pr||2;
   if(!x.dates){const y=parseInt(x.y||x.d);x.dates=isNaN(y)?[]:[[y,'ajout personnel']]}
   if(!x.ex){const i=Array.isArray(x.i)?x.i:[x.i];x.ex=i.filter(Boolean).map(f=>({f}))}x.cs=x.cs||[];return x}
-function loadS(){S={miss:{},ok:{},added:[],rec:{},sk:{},mex:[],msuj:[],mtest:[]};try{const r=JSON.parse(LS.get('jeuAuteurs:p:'+P.cur)||'null');if(r)S={miss:r.miss||{},ok:r.ok||{},added:r.added||[],rec:r.rec||{},sk:r.sk||{},mex:r.mex||[],msuj:r.msuj||[],mtest:r.mtest||[]}}catch(e){}
-  S.added.forEach(normAdded);
-  const w=document.getElementById('who');if(w)w.innerHTML=P.cur?`Profil : ${esc(P.cur)} · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">changer</button>`:'Prépa CELSA · parcours Marque';const c=document.getElementById('chg');if(c)c.onclick=profiles}
-const save=()=>{if(P.cur)LS.set('jeuAuteurs:p:'+P.cur,JSON.stringify(S))};
+const normS=r=>{const s={miss:{},ok:{},added:[],rec:{},sk:{},mex:[],msuj:[],mtest:[],_t:0};if(r&&typeof r==='object')for(const k in s)if(r[k]!=null)s[k]=r[k];s.added.forEach(normAdded);return s};
+// ---------- comptes (Supabase) ----------
+const SB={u:'https://qcoqzhmjprstfmwcxqte.supabase.co',k:'sb_publishable_QGJosLHhKThUmf0r0g7EWA_OwaRcQPM'};
+let A=null;try{A=JSON.parse(LS.get('jeuAuteurs:auth')||'null')}catch(e){}
+const mailOf=u=>u+'@jeu-auteurs-celsa.invalid';
+const normU=u=>String(u).trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,'.');
+async function sbAuth(path,body){const r=await fetch(SB.u+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB.k,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw j;return j}
+function setA(j,u){A={u,uid:j.user.id,at:j.access_token,rt:j.refresh_token,exp:Date.now()+((j.expires_in||3600)-120)*1000};LS.set('jeuAuteurs:auth',JSON.stringify(A))}
+async function tok(){if(!A)throw{msg:'noauth'};if(Date.now()>A.exp){const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:A.rt});setA(j,A.u)}return A.at}
+async function pull(){const t=await tok();const r=await fetch(SB.u+'/rest/v1/progress?select=data&user_id=eq.'+A.uid,{headers:{apikey:SB.k,Authorization:'Bearer '+t}});if(!r.ok)throw{status:r.status};const j=await r.json();return j[0]?j[0].data:null}
+async function push(keep){const t=await tok();const r=await fetch(SB.u+'/rest/v1/progress',{method:'POST',keepalive:!!keep,headers:{apikey:SB.k,Authorization:'Bearer '+t,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({user_id:A.uid,username:A.u,data:S,updated_at:new Date().toISOString()})});if(!r.ok)throw{status:r.status};syncMsg(true)}
+let dirty=false;function syncMsg(ok){const s=document.getElementById('sync');if(s)s.textContent=ok?'sauvegardé en ligne':'hors ligne : sauvegardé sur cet appareil'}
+function flush(keep){if(!A||!dirty)return;dirty=false;push(keep).catch(()=>{dirty=true;syncMsg(false)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush(true)});
+const who=()=>A?A.u:P.cur;
+function header(){const w=document.getElementById('who');if(!w)return;
+  w.innerHTML=A?`Compte : ${esc(A.u)} · <span id="sync"></span> · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">déconnexion</button>`
+   :P.cur?`Profil : ${esc(P.cur)} (sans compte) · <button id="chg" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">changer</button>`:'Prépa CELSA · parcours Marque';
+  const c=document.getElementById('chg');if(c)c.onclick=A?logout:profiles}
+function logout(){flush(true);A=null;LS.set('jeuAuteurs:auth','null');header();account()}
+function loadS(){let r=null;try{r=JSON.parse(LS.get(A?'jeuAuteurs:acc:'+A.u:'jeuAuteurs:p:'+P.cur)||'null')}catch(e){}S=normS(r);header()}
+const save=()=>{S._t=Date.now();if(A){LS.set('jeuAuteurs:acc:'+A.u,JSON.stringify(S));dirty=true;clearTimeout(save._t);save._t=setTimeout(()=>flush(false),1500)}else if(P.cur)LS.set('jeuAuteurs:p:'+P.cur,JSON.stringify(S))};
 const ALL=()=>B.concat(S.added);
 const byId=id=>ALL().find(x=>x.id===id);
 // ---------- utilitaires ----------
@@ -707,7 +725,7 @@ const LV=[
 const STARTS=()=>[startL1,startL2,startL3,startL4,startL5];
 function home(){
   const pool=POOL(),all=ALL(),rev=all.filter(x=>(S.miss[x.id]||0)>0).length,kn=all.filter(mastered).length,ok=nfam(pool)>=3;
-  app.innerHTML=`<section class="hello"><div><h1>Bonjour ${esc(P.cur)}</h1><p>Choisis un filtre, puis un niveau. Monte au niveau suivant quand tu dépasses 16/20.</p></div>
+  app.innerHTML=`<section class="hello"><div><h1>Bonjour ${esc(who())}</h1><p>Choisis un filtre, puis un niveau. Monte au niveau suivant quand tu dépasses 16/20.</p></div>
   <svg class="books" viewBox="0 0 150 130" aria-hidden="true"><rect x="18" y="92" width="118" height="22" rx="6" fill="#1f2d66"/><rect x="28" y="68" width="100" height="22" rx="6" fill="#E6F7A8"/><rect x="22" y="44" width="108" height="22" rx="6" fill="#FFCBF8"/><rect x="40" y="20" width="80" height="22" rx="6" fill="#D3E6FF"/></svg></section>
   <div class="stats"><button class="st" id="s1" style="background:var(--sky)"><b>${pool.length}</b><span>fiches · ${esc(themeName())}</span></button><button class="st" id="s2" style="background:var(--pink)"><b>${rev}</b><span>à revoir</span></button><button class="st" id="s3" style="background:var(--lime)"><b>${kn}</b><span>maîtrisées (toutes compétences)</span></button></div>
   <div class="lab">Filtrer</div>${chipsHTML()}
@@ -966,8 +984,43 @@ function fiche(id){
   bindBack();
 }
 // ---------- profils ----------
+
+// ---------- écran de connexion ----------
+const ERR=j=>{const c=(j&&(j.error_code||j.code||j.msg||j.error_description||j.message))||'';
+  if(/already|exists/i.test(c))return'Ce nom d\'utilisateur est déjà pris.';if(/invalid_credentials|Invalid login/i.test(c))return'Nom d\'utilisateur ou mot de passe incorrect.';
+  if(/weak_password|at least/i.test(c))return'Mot de passe trop court : 6 caractères minimum.';if(/rate|over_/i.test(c))return'Trop d\'essais d\'affilée : réessaie dans une minute.';return'Connexion impossible pour le moment. Vérifie ta connexion internet.'};
+function account(mode){H.length=0;G=null;mode=mode||'in';
+  app.innerHTML=`<div class="panel" style="max-width:520px"><div class="q"><h2>${mode==='in'?'Connexion':'Créer mon compte'}</h2><p>Ton compte garde ta progression, tes records et tes exemples, sur tous tes appareils.</p></div>
+  <div class="chips" style="margin-bottom:14px"><button class="chip${mode==='in'?' sel':''}" id="mi">J'ai un compte</button><button class="chip${mode==='up'?' sel':''}" id="mu">Créer un compte</button></div>
+  <form id="af"><label class="fld">Nom d'utilisateur<input id="au" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. elise.c"></label>
+  <label class="fld">Mot de passe<input id="ap" type="password" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></label>
+  ${mode==='up'?'<label class="fld">Confirmer le mot de passe<input id="ap2" type="password" required minlength="6" autocomplete="new-password"></label><p style="font-size:13px;margin:-4px 0 12px">Lettres, chiffres, point, tiret. Note bien ton mot de passe : il n\'y a pas d\'e-mail de récupération.</p>':''}
+  <p id="ae" style="color:var(--ko);font-weight:700;font-size:14px;min-height:1em;margin:0 0 8px"></p>
+  <button class="pill" type="submit" id="ab">${mode==='in'?'Se connecter':'Créer mon compte'}</button></form>
+  <div class="lab">Sans compte</div><p style="font-size:14px;margin:0 0 10px">Tu peux aussi jouer sans compte : la progression reste alors sur cet appareil seulement.</p>
+  <button class="pill ghost" id="loc">Jouer sans compte</button></div>`;
+  $('#mi').onclick=()=>account('in');$('#mu').onclick=()=>account('up');$('#loc').onclick=()=>{LS.set('jeuAuteurs:local','1');profiles()};
+  $('#af').onsubmit=async ev=>{ev.preventDefault();const u=normU($('#au').value),p=$('#ap').value,er=$('#ae'),b=$('#ab');er.textContent='';
+    if(!/^[a-z0-9][a-z0-9._-]{2,23}$/.test(u)){er.textContent='Nom d\'utilisateur : 3 à 24 caractères, lettres, chiffres, point ou tiret.';return}
+    if(mode==='up'&&p!==$('#ap2').value){er.textContent='Les deux mots de passe ne sont pas identiques.';return}
+    b.disabled=true;b.textContent='Un instant…';
+    try{let j;if(mode==='up'){j=await sbAuth('signup',{email:mailOf(u),password:p,data:{username:u}});if(!j.access_token)throw{msg:'confirm'}}else j=await sbAuth('token?grant_type=password',{email:mailOf(u),password:p});
+      setA(j,u);let d=null;try{d=await pull()}catch(x){}
+      if(d){S=normS(d);LS.set('jeuAuteurs:acc:'+u,JSON.stringify(S));header();toast('Bon retour '+u);goHome()}else importStep()}
+    catch(x){er.textContent=ERR(x);b.disabled=false;b.textContent=mode==='in'?'Se connecter':'Créer mon compte'}};
+  $('#au').focus();
+}
+function importStep(){const loc=P.list.filter(n=>LS.get('jeuAuteurs:p:'+n));
+  const go=s=>{S=normS(s);header();save();flush(false);goHome()};
+  if(!loc.length){go(null);return}
+  app.innerHTML=panel(`<div class="q"><h2>Reprendre ta progression ?</h2><p>Cet appareil garde des progressions sans compte. Choisis celle à mettre dans ton compte ${esc(A.u)}, ou pars de zéro.</p></div>
+  <div class="opts">${loc.map((n,i)=>`<button class="opt" data-i="${i}"><span class="av" style="background:${COLS[i%6]}">${esc(n.slice(0,2).toUpperCase())}</span><span><b>${esc(n)}</b><small>Importer cette progression</small></span></button>`).join('')}</div>
+  <div class="foot"><button class="pill ghost" id="zero">Partir de zéro</button></div>`);
+  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let s=null;try{s=JSON.parse(LS.get('jeuAuteurs:p:'+loc[+b.dataset.i]))}catch(x){}go(s);toast('Progression importée')});
+  $('#zero').onclick=()=>go(null);
+}
 function profiles(){H.length=0;G=null;
-  app.innerHTML=`<div class="panel"><div class="q"><h2>Qui joue ?</h2><p>Chaque profil garde sa propre progression, ses records et ses ajouts, sur cet appareil.</p></div>
+  app.innerHTML=`<div class="panel"><div class="q"><h2>Jouer sans compte</h2><p>Chaque profil garde sa propre progression, ses records et ses ajouts, sur cet appareil seulement. <button id="toacc" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">Me connecter à un compte</button></p></div>
   ${P.list.length?`<div class="opts">${P.list.map((n,i)=>`<button class="opt" data-p="${i}"><span class="av" style="background:${COLS[i%6]}">${esc(n.slice(0,2).toUpperCase())}</span><span><b>${esc(n)}</b><small>${n===P.cur?'Profil actuel':'Continuer avec ce profil'}</small></span></button>`).join('')}</div><div class="lab">Nouveau profil</div>`:''}
   <form id="np"><label class="fld">Prénom<input id="pn" required maxlength="24" autocomplete="off"></label><button class="pill" type="submit">Créer et jouer</button></form>
   <div class="lab">Changer d'appareil ou de navigateur</div>
@@ -978,10 +1031,13 @@ function profiles(){H.length=0;G=null;
   $('#np').onsubmit=e=>{e.preventDefault();const n=$('#pn').value.trim();if(!n)return;if(!P.list.includes(n))P.list.push(n);P.cur=n;LS.set('jeuAuteurs:profils',JSON.stringify(P));loadS();goHome()};
   const cp=$('#cp');if(cp)cp.onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({n:P.cur,s:S}))));try{await navigator.clipboard.writeText(code);toast('Code copié')}catch(e){$('#ic').value=code;$('#ic').select();toast('Sélectionne et copie le code')}};
   $('#im').onsubmit=e=>{e.preventDefault();try{const o=JSON.parse(decodeURIComponent(escape(atob($('#ic').value.trim()))));if(!o.n||!o.s)throw 0;if(!P.list.includes(o.n))P.list.push(o.n);P.cur=o.n;LS.set('jeuAuteurs:profils',JSON.stringify(P));LS.set('jeuAuteurs:p:'+o.n,JSON.stringify(o.s));loadS();toast('Progression récupérée');goHome()}catch(err){toast('Code non reconnu')}};
+  $('#toacc').onclick=()=>account('in');
   const pn=$('#pn');if(pn&&!P.list.length)pn.focus();
 }
 try{window.__T={cmpA,cmp,bookT,byId}}catch(e){}
-if(P.cur){loadS();goHome()}else{S={miss:{},ok:{},added:[],rec:{},sk:{}};profiles()}
+S=normS(null);
+if(A){loadS();goHome();pull().then(d=>{if(d&&(d._t||0)>(S._t||0)){S=normS(d);LS.set('jeuAuteurs:acc:'+A.u,JSON.stringify(S));if(!H.length||H.length===1)goHome()}else if(!d||(S._t||0)>(d._t||0)){dirty=true;flush(false)}else syncMsg(true)}).catch(()=>syncMsg(false))}
+else if(P.cur&&LS.get('jeuAuteurs:local')){loadS();goHome()}else account('in');
 }
 
 </script>
