@@ -1,6 +1,6 @@
 # Base bibliographique consolidée du jeu
 
-Générée à partir des données du jeu. Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque) et lectures incontournables de Cours Tocqueville. Les citations bibliographiques sont reproduites telles que les sources les donnent.
+Sources : bibliographie officielle CELSA (ouvrages communs et parcours Marque), lectures incontournables de Cours Tocqueville, documents de cours d'Elise et Drive partagé de la prépa. Les citations bibliographiques sont reproduites telles que les sources les donnent.
 
 ## Dans les deux bibliographies (4)
 
@@ -8,17 +8,19 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : manuel
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2015 (éd. citée par Cours Tocqueville) ; 2020 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Dunod, 2020
-- Cours Tocqueville : Paris, Dunod, 2015
+- Cours Tocqueville : La communication est polémique par essence : toujours prise dans des rapports de force, elle se transforme avec ses techniques (écriture, imprimé, écrans) et ses dispositifs, jusqu'aux plateformes qui, devenues « infomédiaires », brouillent la question « qui est le média ? ».
 - Thèse : La communication n'est pas la transmission d'une information d'un point à un autre : c'est un processus social de production de sens, pris dans des médiations, des dispositifs et des rapports de pouvoir.
-- Concepts : médiation, dispositif, production de sens
-- À vérifier : Thèse résumée à partir de la présentation de l'ouvrage (manuel d'enseignants du CELSA) : à confirmer à la lecture.
+- Concepts : dispositif, modèle de la médiation, infomédiation, écrit d'écran, écologie de la communication
+- À vérifier : Thèse établie à partir des notes de la prépa sur l'introduction et les chapitres 1 et 2 (Drive partagé). Les chapitres suivants ne sont pas encore résumés.
 
 ### Roland Barthes, Mythologies
 
 - Type : ouvrage (recueil d'essais)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables ; Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance ; Fiche notion Suspicion ; Fiche notion La crise ; Dissertation pour le cours n°3 (Watzlawick) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1957 (1re publication) ; 1970 (éd. Seuil citée par le CELSA et par Cours Tocqueville)
 - CELSA, ouvrages communs : Paris, Seuil, 1970
 - Cours Tocqueville : Paris, Seuil, 1970
@@ -29,6 +31,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (parcours Marque) ; Cours Tocqueville, lectures incontournables ; Fiche notion Désir
 - Dates : 1968 (1re publication (Gallimard), date citée par Cours Tocqueville) ; 1986 (éd. Folio citée par le CELSA)
 - CELSA, parcours Marque : Folio, Essais, 1986 [1968]
 - Cours Tocqueville : Paris, Gallimard, 1968
@@ -39,6 +42,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage (introduction)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables
 - Dates : 2001 (éd. citée par le CELSA) ; 2002 (éd. citée par Cours Tocqueville)
 - CELSA, ouvrages communs : Paris, La Découverte, 2001
 - Cours Tocqueville : Paris, La Découverte, 2002
@@ -52,6 +56,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : recueil de textes (posthume)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (parcours Marque)
 - Dates : 1985 (1re publication) ; 1991 (éd. Points citée par le CELSA)
 - CELSA, parcours Marque : Points, Essais, 1991 [1985]
 - Thèse : La sémiologie lit les objets, les images et les récits de la culture comme des systèmes de signes dont le sens est socialement codé, au-delà de leur fonction apparente.
@@ -62,6 +67,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (parcours Marque) ; Fiche notion Désir ; Dissertation pour le cours n°3 (Watzlawick)
 - Dates : 1970 (1re publication (Denoël)) ; 2001 (éd. Folio citée par le CELSA)
 - CELSA, parcours Marque : Folio, Essais, 2001 [1986]
 - Thèse : La consommation n'est pas la satisfaction de besoins préexistants mais une logique sociale de différenciation : les besoins sont produits par le système, et consommer revient à se classer.
@@ -72,16 +78,18 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : manuel
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2018 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Armand Colin, 2018
 - Thèse : La culture populaire et médiatique n'est pas un simple divertissement : c'est un terrain où se construisent et se contestent les rapports de pouvoir de classe, de genre et de race.
-- Concepts : cultural studies, rapports de pouvoir, culture populaire, représentations
-- À vérifier : Thèse résumée à partir du champ couvert par le manuel : à confirmer à la lecture.
+- Concepts : culture ordinaire (Williams), hégémonie (Gramsci), représentations, subcultures et détournement, codage / décodage
+- À vérifier : Thèse établie à partir de la retranscription de la prépa (introduction et chapitres 1 à 4, Drive partagé).
 
 ### Pascal Froissart, La Rumeur. Histoire et fantasmes
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Suspicion ; Fiche notion Vérité
 - Dates : 2010 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Éditions Belin, 2010
 - Thèse : La « rumeur » n'est pas une catégorie d'information objectivable : c'est une étiquette qui disqualifie une parole jugée illégitime, et qui dit la défiance envers les sources autorisées.
@@ -91,6 +99,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : numéro de revue (Hermès n°38), direction
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs)
 - Dates : 2004 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Hermès, n°38, CNRS Éditions, 2004
 - Thèse : Les sciences de l'information et de la communication forment une interdiscipline qui étudie la communication comme un processus à la fois technique, sémiotique et social, et pas seulement les médias.
@@ -101,6 +110,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Suspicion ; Fiche notion Silence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1962 (1re publication (allemand)) ; 1978 (1re traduction française (Payot)) ; 1993 (éd. Payot citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Payot, 1993 [1962]
 - Thèse : La publicité, d'abord usage public de la raison par des personnes privées pour soumettre le pouvoir à la critique, se « reféodalise » : elle devient une mise en scène qui fabrique l'adhésion.
@@ -110,6 +120,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : recueil de textes traduits (1974-2002)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Dissertation pour le cours n°3 (Watzlawick) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2008 (recueil traduit, éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Éditions Amsterdam, 2008
 - Thèse : Les identités ne sont pas des essences mais des positions construites dans la représentation, et la culture est un terrain de lutte pour l'hégémonie, c'est-à-dire pour faire accepter une vision du monde par consentement.
@@ -119,6 +130,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Communication & Langages n°212)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs)
 - Dates : 2022 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Communication & Langages, n°212, 2022
 - Thèse : Les publics se constituent en communautés qui partagent une manière d'interpréter et de ressentir les messages ; les étudier demande de combiner des méthodes.
@@ -129,6 +141,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage collectif
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Attention
 - Dates : 2014 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Le Bord de l'eau, 2014
 - Thèse : La « dépublicitarisation » : les marques effacent les signes reconnaissables de la publicité pour se fondre dans les contenus, les médias et les pratiques, ce qui étend le publicitaire au lieu de le réduire.
@@ -138,6 +151,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Fiche notion Distance ; Fiche notion Image
 - Dates : 2012 (éd. citée par le CELSA)
 - CELSA, ouvrages communs : Paris, Hermann, 2012
 - Thèse : Le portrait médiatique, de la presse du XIXe siècle aux profils numériques, ne reflète pas une personne : c'est un genre qui fabrique des figures publiques et des formes d'individualité.
@@ -147,6 +161,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage collectif (direction)
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (parcours Marque)
 - Dates : 2019 (éd. citée par le CELSA)
 - CELSA, parcours Marque : Paris, Ellipses, 2019
 - Thèse : Le marketing et la communication puisent dans des imaginaires collectifs qu'on peut cartographier : les analyser permet de comprendre ce que les marques promettent au-delà de leurs produits.
@@ -157,6 +172,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : dictionnaire encyclopédique et critique en ligne
 - Priorité : 1
+- Trouvé dans : Bibliographie officielle CELSA (parcours Marque) ; Fiche notion Influence
 - Dates : sans date
 - CELSA, parcours Marque : Dictionnaire encyclopédique et critique des publics, en ligne : publictionnaire.huma-num.fr (entrées Consommateur, Influenceurs, Marketing…)
 - Thèse : L'influenceur n'est pas un simple relais d'opinion : c'est une figure construite par les plateformes et les marques, qui monnaie une relation de proximité avec un public.
@@ -169,6 +185,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables ; Ta liste de la copie sur Baudrillard / Citton
 - Dates : 2017 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, Seuil, 2017
 - Thèse : Nous vivons moins en démocratie qu'en « médiarchie » : les médias forment le milieu qui conditionne nos perceptions et nos attentions ; on ne peut pas en sortir, seulement apprendre à y agir.
@@ -178,6 +195,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : anthologie de textes (Bateson, Birdwhistell, Goffman, Hall, Jackson, Watzlawick…)
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1981 (1re publication) ; 2000 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, Le Seuil, 2000
 - Thèse : Contre le modèle « télégraphique » (émetteur, message, récepteur), le « collège invisible » de Palo Alto pense la communication sur un modèle « orchestral » : chacun participe à une partition sociale commune.
@@ -187,6 +205,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables ; Fiche notion Vérité
 - Dates : 2006 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, PUF, 2006
 - Thèse : La communication des organisations ne se limite pas à informer : elle produit des récits et des promesses qui fondent leur légitimité et les engagent devant leurs publics.
@@ -197,6 +216,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2001 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, La Découverte, 2001
 - Thèse : Internet ne s'est pas imposé par la seule technique : des imaginaires, utopies communautaires et idéologies libertaires, ont orienté sa conception et ses usages.
@@ -206,6 +226,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2003 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Paris, La Découverte, 2003
 - Thèse : Le conseil en management est une activité d'experts qui vendent aux organisations des méthodes et une légitimité extérieure pour accompagner et justifier le changement.
@@ -216,17 +237,19 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 1
+- Trouvé dans : Cours Tocqueville, lectures incontournables
 - Dates : 2007 (éd. citée par Cours Tocqueville)
 - Cours Tocqueville : Presses universitaires du Septentrion, 2007
 - Thèse : Les machines ne transportent pas de l'information : elles mettent en forme des écrits que des humains doivent interpréter, si bien que l'expression « technologies de l'information » masque le travail du sens.
 - Concepts : information, écrits d'écran, interprétation
 
-## Auteurs étudiés en cours (87)
+## Auteurs étudiés en cours (90)
 
 ### Roland Barthes, Rhétorique de l'image
 
 - Type : article (Communications n°4)
 - Priorité : 2
+- Trouvé dans : Fiche notion Image
 - Dates : 1964 (Communications n°4)
 - Thèse : L'image publicitaire superpose un message dénoté et un message connoté, culturel et intentionnel, que le texte vient « ancrer » pour fixer le sens.
 - Concepts : dénotation, connotation, ancrage, relais
@@ -234,7 +257,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Roland Barthes, L'effet de réel
 
 - Type : article (Communications n°11)
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Fiche notion Vérité
 - Dates : 1968 (Communications n°11)
 - Thèse : Dans un récit, le détail « inutile » ne sert à rien d'autre qu'à signifier « nous sommes le réel » : il produit un effet de vérité.
 - Concepts : effet de réel, détail, vraisemblance
@@ -243,6 +267,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : chapitre de Pour une critique de l'économie politique du signe
 - Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 1972 (Pour une critique de l'économie politique du signe)
 - Thèse : Les médias se définissent par l'irréciprocité : ils parlent sans permettre de répondre, et cette « parole sans réponse » fonde leur pouvoir.
 - Concepts : irréciprocité, parole sans réponse, échange symbolique
@@ -252,6 +277,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Suspicion ; Fiche notion Image ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1981 (1re publication)
 - Thèse : Dans l'hyperréel, les signes ne renvoient plus à une réalité qu'ils copieraient : les simulacres précèdent et remplacent le réel.
 - Concepts : simulacre, hyperréel, précession des simulacres
@@ -260,6 +286,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Vérité
 - Dates : 1995 (1re publication)
 - Thèse : La réalité a été « assassinée » par sa duplication en signes : un crime parfait, car il ne laisse pas de cadavre, seulement des simulations.
 - Concepts : crime parfait, virtuel, disparition du réel
@@ -268,6 +295,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Silence
 - Dates : 1978 (1re publication)
 - Thèse : Les masses absorbent les messages sans les renvoyer : leur silence n'est pas passivité mais une forme d'inertie qui défie le pouvoir et les sondages.
 - Concepts : masses, silence, implosion du social
@@ -276,6 +304,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Centre for Contemporary Cultural Studies, Birmingham)
 - Priorité : 2
+- Trouvé dans : Fiche notion Influence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1973 (texte de travail du CCCS)
 - Thèse : Un message codé dans un cadre de production est décodé selon la position sociale du public : lecture dominante, négociée ou oppositionnelle.
 - Concepts : codage, décodage, lecture dominante, lecture négociée, lecture oppositionnelle
@@ -284,6 +313,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Image ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1956 (1re éd. (Édimbourg)) ; 1959 (éd. américaine) ; 1973 (trad. fr. (Minuit))
 - Thèse : La vie sociale est une représentation : chacun joue un rôle devant un public, sur une scène, en gardant des coulisses où il prépare et relâche sa façade.
 - Concepts : représentation, façade, scène / coulisses, rôle
@@ -292,6 +322,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 1967 (1re publication) ; 1974 (trad. fr. (Minuit))
 - Thèse : Chaque interaction est un rituel où l'on cherche à « garder la face » : protéger l'image positive de soi que les autres nous reconnaissent.
 - Concepts : face, figuration, rite
@@ -300,6 +331,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Désir
 - Dates : 2011 (Armand Colin)
 - Thèse : Le marché séduit moins en montrant qu'en cachant : emballages, vitrines et teasing excitent la curiosité, désir de voir et de savoir, qui détourne le consommateur de ses habitudes.
 - Concepts : curiosité, dispositif marchand, teasing, captation
@@ -308,6 +340,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance
 - Dates : 2009 (CNRS Éditions)
 - Thèse : Informer, c'est transmettre ; communiquer, c'est négocier avec un autre qui ne pense pas comme nous : l'incommunication est la règle, et la communication une cohabitation à construire.
 - Concepts : incommunication, altérité, négociation, cohabitation
@@ -316,6 +349,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Distance
 - Dates : 2005 (Flammarion)
 - Thèse : Plus les techniques abolissent les distances physiques, plus elles révèlent les distances culturelles : la proximité technique ne crée pas la compréhension.
 - Concepts : distance culturelle, mondialisation, incommunication
@@ -324,6 +358,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance
 - Dates : 1964 (Understanding Media) ; 1968 (trad. fr.)
 - Thèse : « Le message, c'est le médium » : un média est un prolongement de nos sens, et c'est sa forme, non son contenu, qui transforme les échelles, les rythmes et les formes de l'expérience sociale.
 - Concepts : médium, prolongement des sens, médias chauds / froids
@@ -332,6 +367,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Distance
 - Dates : 1962 (The Gutenberg Galaxy) ; 1967 (trad. fr.)
 - Thèse : L'imprimerie a façonné un homme visuel, linéaire et individualiste ; les médias électriques retribalisent le monde en « village global ».
 - Concepts : village global, culture typographique, retribalisation
@@ -340,6 +376,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Vérité ; Dissertation pour le cours n°3 (Watzlawick)
 - Dates : 1976 (1re publication (allemand)) ; 1978 (trad. fr. (Seuil))
 - Thèse : Il n'existe pas une seule réalité : la réalité de second ordre, le sens que nous attribuons aux choses, est un effet de la communication.
 - Concepts : réalité de premier ordre, réalité de second ordre, constructivisme
@@ -348,6 +385,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Suspicion ; Fiche notion Silence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1967 (Pragmatics of Human Communication) ; 1972 (trad. fr. (Seuil))
 - Thèse : On ne peut pas ne pas communiquer : tout comportement, même le silence, a valeur de message, et toute communication a un contenu et une relation.
 - Concepts : axiomes, contenu / relation, pragmatique, double contrainte
@@ -356,6 +394,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Image ; Fiche notion La crise ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1967 (Buchet-Chastel)
 - Thèse : Le spectacle n'est pas un ensemble d'images mais un rapport social entre des personnes, médiatisé par des images : ce qui était directement vécu s'éloigne dans une représentation.
 - Concepts : spectacle, séparation, marchandise, aliénation
@@ -364,6 +403,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Distance ; Fiche notion Silence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1979 (Minuit)
 - Thèse : Les goûts ne sont pas personnels : façonnés par l'habitus et le capital culturel, ils classent ceux qui les expriment et reproduisent les hiérarchies sociales.
 - Concepts : habitus, capital culturel, distinction, distance à la nécessité
@@ -372,6 +412,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai
 - Priorité : 2
+- Trouvé dans : Fiche notion Distance ; Fiche notion Image ; Fiche notion Attention
 - Dates : 1935 (rédaction de la 1re version) ; 1936 (1re publication (en français))
 - Thèse : La reproduction technique détruit l'« aura » de l'œuvre, « l'unique apparition d'un lointain, si proche soit-il », mais ouvre une réception de masse, distraite et politique.
 - Concepts : aura, reproductibilité, valeur cultuelle / valeur d'exposition
@@ -381,6 +422,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Suspicion ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1975 (Gallimard)
 - Thèse : Le pouvoir moderne ne châtie plus les corps en public : il les surveille et les normalise, et le panoptique fait que chacun, se sentant vu, se discipline lui-même.
 - Concepts : panoptique, discipline, normalisation
@@ -388,7 +430,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Michel Foucault, L'Ordre du discours
 
 - Type : leçon inaugurale au Collège de France
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 1970 (leçon prononcée le 2 décembre 1970) ; 1971 (publication (Gallimard))
 - Thèse : Dans toute société, la production du discours est contrôlée et sélectionnée par des procédures d'exclusion : on n'a pas le droit de tout dire, partout, et n'importe qui ne peut pas parler de n'importe quoi.
 - Concepts : ordre du discours, procédures d'exclusion, pouvoir et savoir
@@ -398,6 +441,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Suspicion
 - Dates : 2012 (1re publication (allemand)) ; 2017 (trad. fr. (PUF))
 - Thèse : L'exigence de transparence généralisée n'apporte pas la confiance : elle installe un contrôle où chacun s'expose et nourrit le soupçon envers ce qui reste caché.
 - Concepts : transparence, exposition, contrôle
@@ -406,6 +450,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : recueil d'essais
 - Priorité : 3
+- Trouvé dans : Fiche notion Suspicion
 - Dates : 1956 (Gallimard)
 - Thèse : Le lecteur moderne ne croit plus aux personnages du roman traditionnel : l'écrivain doit soupçonner ses propres conventions.
 - Concepts : soupçon, personnage, convention
@@ -414,6 +459,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Image
 - Dates : 1992 (Gallimard)
 - Thèse : Le regard porté sur les images dépend des techniques de transmission de chaque époque : logosphère (l'image idole), graphosphère (l'art), vidéosphère (le visuel).
 - Concepts : médiologie, logosphère, graphosphère, vidéosphère
@@ -422,6 +468,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai
 - Priorité : 3
+- Trouvé dans : Fiche notion Image
 - Dates : 2003 (Regarding the Pain of Others, et trad. fr.)
 - Thèse : Les images de souffrance ne suffisent ni à faire comprendre ni à faire agir : elles interrogent la responsabilité de celui qui regarde.
 - Concepts : image de guerre, compassion, spectateur
@@ -430,6 +477,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai, repris dans La Crise de la culture
 - Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 1958 (essai) ; 1961 (recueil Between Past and Future) ; 1972 (trad. fr. La Crise de la culture (Gallimard))
 - Thèse : Une crise fait tomber les réponses toutes faites et oblige à juger par soi-même ; elle ne devient un désastre que si l'on y répond par des préjugés.
 - Concepts : crise, jugement, préjugé, autorité
@@ -438,6 +486,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai, repris dans La Crise de la culture
 - Priorité : 2
+- Trouvé dans : Fiche notion Vérité
 - Dates : 1967 (essai (The New Yorker)) ; 1972 (trad. fr. dans La Crise de la culture (Gallimard))
 - Thèse : Les vérités de fait sont plus fragiles que les vérités de raison : le mensonge politique organisé peut les effacer et détruire le monde commun.
 - Concepts : vérité de fait, mensonge organisé, opinion
@@ -446,6 +495,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Désir
 - Dates : 1961 (Grasset)
 - Thèse : Le désir est mimétique : nous ne désirons pas un objet pour lui-même mais parce qu'un modèle, un médiateur, le désire.
 - Concepts : désir mimétique, médiateur, triangle du désir
@@ -454,6 +504,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Désir
 - Dates : 1928 (1re publication)
 - Thèse : Dans une démocratie de masse, des minorités organisées peuvent fabriquer le consentement en orientant les désirs et les émotions : c'est le rôle des relations publiques.
 - Concepts : propagande, relations publiques, manipulation de l'opinion
@@ -462,6 +513,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Désir
 - Dates : 2006 (Gallimard)
 - Thèse : L'hyperconsommateur cherche dans l'achat des expériences et un bonheur privé, mais plus il consomme, plus son insatisfaction grandit.
 - Concepts : hyperconsommation, consommation émotionnelle, bonheur paradoxal
@@ -470,6 +522,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence
 - Dates : 1983 (Gallimard)
 - Thèse : Le « procès de personnalisation » : la société postmoderne gouverne par la séduction et le choix individuel plutôt que par la contrainte.
 - Concepts : procès de personnalisation, séduction, individualisme
@@ -478,6 +531,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article scientifique (revue Psychiatry)
 - Priorité : 2
+- Trouvé dans : Fiche notion Distance
 - Dates : 1956 (revue Psychiatry)
 - Thèse : Les médias créent une « intimité à distance » : le spectateur noue avec une personnalité médiatique une relation qu'il vit comme réciproque alors qu'elle est à sens unique.
 - Concepts : relation parasociale, intimacy at a distance
@@ -485,7 +539,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Edward T. Hall, La Dimension cachée
 
 - Type : ouvrage
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Fiche notion Distance
 - Dates : 1966 (The Hidden Dimension) ; 1971 (trad. fr. (Seuil))
 - Thèse : La proxémie : l'espace entre les corps est un langage silencieux, codé différemment selon les cultures (distances intime, personnelle, sociale, publique).
 - Concepts : proxémie, distances
@@ -494,6 +549,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Distance
 - Dates : 1990 (Christian Bourgois)
 - Thèse : La vitesse des télécommunications abolit l'étendue : tout arrive sans que l'on parte, et le corps immobile devient le centre d'un monde rétréci.
 - Concepts : vitesse, télé-présence, inertie
@@ -503,6 +559,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Entraînement plans détaillés (Transparence, Nostalgie, Vitesse)
 - Dates : 1977 (Galilée)
 - Thèse : La vitesse est une forme de pouvoir : l'histoire politique est celle de la maîtrise des vitesses (« dromologie »).
 - Concepts : dromologie, vitesse, pouvoir
@@ -511,6 +568,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Distance ; Fiche notion Vérité
 - Dates : 1912 (Alcan)
 - Thèse : Le religieux repose sur la séparation du sacré et du profane, et ce que le groupe vénère à travers le sacré, c'est lui-même.
 - Concepts : sacré / profane, rite, effervescence collective
@@ -519,6 +577,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Distance
 - Dates : 1993 (Métailié)
 - Thèse : Le spectateur de la souffrance lointaine est tenu moralement sans pouvoir agir directement : il doit transformer sa pitié en parole et en engagement.
 - Concepts : politique de la pitié, spectateur, topiques
@@ -527,6 +586,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Communications n°25)
 - Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 1976 (Communications n°25)
 - Thèse : La crise est révélatrice et effectrice : en déréglant un système, elle fait apparaître ce qui était caché et peut le pousser à se transformer.
 - Concepts : crise révélatrice, désorganisation, régénération
@@ -535,6 +595,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Désir
 - Dates : 1962 (Grasset)
 - Thèse : La culture de masse invente de nouveaux modèles d'identification : les stars deviennent des « olympiens modernes », à la fois divins et proches.
 - Concepts : culture de masse, olympiens, identification
@@ -543,6 +604,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : enquête collective
 - Priorité : 3
+- Trouvé dans : Fiche notion Suspicion
 - Dates : 1969 (Seuil)
 - Thèse : Une rumeur fonctionne comme un mythe moderne : elle réactive des peurs anciennes et résiste aux démentis.
 - Concepts : rumeur, mythe, peur
@@ -550,7 +612,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Olivier Aïm, Les Théories de la surveillance. Du panoptique aux Surveillance Studies
 
 - Type : ouvrage
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Fiche notion Suspicion
 - Dates : 2020 (Armand Colin)
 - Thèse : La surveillance n'est plus seulement un regard d'État : elle devient un ensemble de dispositifs diffus, techniques et souvent consentis.
 - Concepts : surveillance, panoptique, Surveillance Studies
@@ -560,6 +623,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Attention
 - Dates : 2021 (PUF)
 - Thèse : Le temps de cerveau libéré par la technique est capté par les écrans, qui exploitent nos penchants cognitifs.
 - Concepts : disponibilité mentale, biais cognitifs, dérégulation du marché cognitif
@@ -567,7 +631,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Herbert Simon, Designing Organizations for an Information-Rich World
 
 - Type : contribution à un ouvrage collectif
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Fiche notion Attention
 - Dates : 1971 (1re publication)
 - Thèse : L'information consomme l'attention de ceux qui la reçoivent : une abondance d'information crée une pauvreté d'attention.
 - Concepts : rareté de l'attention, surcharge informationnelle
@@ -576,6 +641,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Attention ; Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 2014 (Seuil)
 - Thèse : L'attention n'est pas seulement une ressource individuelle à capter : c'est un milieu collectif à préserver, dont dépend ce que nous voyons ensemble.
 - Concepts : écologie de l'attention, attention collective
@@ -584,6 +650,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Attention
 - Dates : 2016 (Knopf)
 - Thèse : Les médias gratuits ne vendent pas des contenus : ils revendent l'attention de leur public aux annonceurs.
 - Concepts : marchands d'attention, modèle publicitaire
@@ -592,6 +659,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (ACM Transactions on Management Information Systems)
 - Priorité : 3
+- Trouvé dans : Fiche notion Désir
 - Dates : 2015 (article)
 - Thèse : Les algorithmes de recommandation orientent le choix : selon les ingénieurs de la plateforme, environ 80 % des heures vues proviennent des recommandations.
 - Concepts : recommandation, personnalisation
@@ -601,6 +669,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Attention ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2005 (1re publication (allemand)) ; 2010 (trad. fr. (La Découverte))
 - Thèse : La modernité se définit par une triple accélération, technique, du changement social et du rythme de vie, qui rend nos rapports au monde « fluides » et finit par nous en aliéner.
 - Concepts : accélération, aliénation, résonance (ouvrages ultérieurs)
@@ -610,6 +679,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Attention ; Fiche notion Silence
 - Dates : 1992 (Media Events) ; 1996 (trad. fr. (PUF))
 - Thèse : Certains événements retransmis en direct, compétitions, conquêtes, couronnements, interrompent la vie ordinaire et rassemblent une société comme un rituel.
 - Concepts : événement médiatique, cérémonie, direct
@@ -618,6 +688,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion Influence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1955 (Free Press)
 - Thèse : Les médias n'agissent pas directement sur les individus : leur influence passe par des leaders d'opinion qui relaient et filtrent les messages dans leur entourage (« two-step flow »).
 - Concepts : leaders d'opinion, two-step flow, effets limités
@@ -626,6 +697,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : enquête
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1944 (Columbia University Press)
 - Thèse : Pendant la campagne présidentielle de 1940, les médias renforcent surtout des opinions déjà formées : les choix se décident dans les groupes d'appartenance.
 - Concepts : effets limités, renforcement, groupes primaires
@@ -634,6 +706,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Public Opinion Quarterly)
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1973 (article)
 - Thèse : Ce ne sont pas les médias qui agissent sur le public, c'est le public qui se sert des médias pour satisfaire ses propres besoins.
 - Concepts : usages et gratifications, public actif
@@ -642,6 +715,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence
 - Dates : 1984 (Influence: The Psychology of Persuasion)
 - Thèse : Quelques principes psychologiques, dont la réciprocité, la preuve sociale, l'autorité et la rareté, suffisent souvent à obtenir un « oui ».
 - Concepts : preuve sociale, rareté, réciprocité, autorité
@@ -651,6 +725,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Scientific American)
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence
 - Dates : 1955 (article)
 - Thèse : Face à un groupe unanime, beaucoup d'individus donnent une réponse qu'ils savent fausse : la pression sociale produit la conformité.
 - Concepts : conformité, pression du groupe
@@ -659,6 +734,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage (posthume)
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence
 - Dates : 1922 (publication posthume) ; 1971 (trad. fr. (tome 1))
 - Thèse : L'autorité charismatique repose sur des qualités extraordinaires prêtées à une personne, à côté de l'autorité traditionnelle et de l'autorité légale-rationnelle.
 - Concepts : charisme, types de domination
@@ -667,6 +743,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai
 - Priorité : 3
+- Trouvé dans : Fiche notion Influence
 - Dates : 1973 (The Anxiety of Influence)
 - Thèse : Tout poète se construit dans une lutte contre les prédécesseurs qui l'ont influencé.
 - Concepts : influence, prédécesseur
@@ -675,6 +752,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Journal of Communication)
 - Priorité : 3
+- Trouvé dans : Fiche notion Silence
 - Dates : 1974 (article)
 - Thèse : Par peur de l'isolement, les individus taisent les opinions qu'ils croient minoritaires, ce qui les rend encore plus minoritaires : une spirale du silence.
 - Concepts : spirale du silence, peur de l'isolement
@@ -683,6 +761,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : essai
 - Priorité : 3
+- Trouvé dans : Fiche notion Silence
 - Dates : 1997 (Métailié)
 - Thèse : Le silence n'est pas un vide mais une manière d'être au monde et à l'autre, devenue rare et presque suspecte dans des sociétés saturées de bruit.
 - Concepts : silence, bruit
@@ -691,7 +770,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Claude Shannon et Warren Weaver, A Mathematical Theory of Communication
 
 - Type : article (1948) puis livre
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Fiche notion Silence ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1948 (article de Shannon) ; 1949 (livre avec Weaver)
 - Thèse : Communiquer, c'est transmettre un signal d'une source à un destinataire à travers un canal, en luttant contre le bruit, indépendamment du sens du message.
 - Concepts : émetteur / récepteur, canal, bruit, information
@@ -699,7 +779,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Harold Lasswell, The Structure and Function of Communication in Society
 
 - Type : article
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1948 (article)
 - Thèse : Toute communication peut se décrire par la suite : qui dit quoi, par quel canal, à qui, avec quel effet.
 - Concepts : formule de Lasswell, effets
@@ -707,7 +788,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Norbert Wiener, Cybernétique et société
 
 - Type : ouvrage
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1950 (The Human Use of Human Beings) ; 1952 (trad. fr.)
 - Thèse : Machines et êtres vivants se régulent par la rétroaction : l'information qui revient de leurs actions leur permet de s'ajuster.
 - Concepts : cybernétique, rétroaction (feedback)
@@ -717,6 +799,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage posthume (cours)
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1934 (Mind, Self and Society)
 - Thèse : Le soi se forme dans l'interaction : on devient soi en prenant le point de vue des autres sur soi-même.
 - Concepts : soi, autrui généralisé, interaction
@@ -725,6 +808,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1969 (Prentice Hall)
 - Thèse : Nous agissons envers les choses selon le sens qu'elles ont pour nous, et ce sens naît des interactions et se transforme par l'interprétation.
 - Concepts : interactionnisme symbolique, interprétation
@@ -733,6 +817,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1957 (The Uses of Literacy) ; 1970 (trad. fr. (Minuit))
 - Thèse : Les classes populaires ne subissent pas passivement la culture de masse : elles la reçoivent avec une « attention oblique », distante et ironique.
 - Concepts : attention oblique, culture populaire
@@ -741,6 +826,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1980 (1re publication)
 - Thèse : Le consommateur n'est pas passif : par des « tactiques », il braconne, détourne et s'approprie ce que les « stratégies » des institutions lui imposent.
 - Concepts : tactiques / stratégies, braconnage, arts de faire
@@ -749,6 +835,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1990 (Oxford University Press)
 - Thèse : Une même série n'a pas le même sens partout : chaque groupe culturel la relit à travers ses propres valeurs.
 - Concepts : réception interculturelle, négociation du sens
@@ -757,6 +844,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : recueil traduit
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1978 (trad. fr. (Gallimard))
 - Thèse : Une œuvre est reçue selon l'« horizon d'attente » de son public, et sa valeur tient à l'écart qu'elle crée avec cet horizon.
 - Concepts : horizon d'attente, écart esthétique
@@ -764,7 +852,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Umberto Eco, Lector in fabula
 
 - Type : ouvrage
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1979 (1re publication (italien)) ; 1985 (trad. fr. (Grasset))
 - Thèse : Un texte est une machine paresseuse : il prévoit un « lecteur modèle » capable de coopérer pour combler ses non-dits.
 - Concepts : lecteur modèle, coopération interprétative
@@ -773,6 +862,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1985 (article)
 - Thèse : Un média fidélise moins par ce qu'il dit que par la relation qu'il installe avec son lecteur : le contrat de lecture.
 - Concepts : contrat de lecture, énonciation
@@ -781,7 +871,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Jean Davallon, L'Exposition à l'œuvre
 
 - Type : ouvrage
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1999 (L'Harmattan)
 - Thèse : L'exposition est un dispositif de médiation qui construit la rencontre entre un public et des objets, et produit ainsi du sens.
 - Concepts : médiation, dispositif, exposition
@@ -791,6 +882,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1987 (1re publication (espagnol))
 - Thèse : Pour comprendre les médias, il faut partir des médiations : les cultures populaires par lesquelles le public s'approprie les messages.
 - Concepts : médiations, cultures populaires
@@ -800,6 +892,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : numéro de revue
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1999 (Hermès n°25)
 - Thèse : Un dispositif agence des techniques, des acteurs et des usages : il cadre les pratiques sans les déterminer entièrement.
 - Concepts : dispositif
@@ -808,7 +901,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Alexander Galloway, The Interface Effect
 
 - Type : ouvrage
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 2012 (Polity)
 - Thèse : L'interface n'est pas une fenêtre transparente : c'est un effet, un processus qui organise ce que l'on peut voir et faire.
 - Concepts : interface, effet d'interface
@@ -816,7 +910,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Gilles Deleuze, Post-scriptum sur les sociétés de contrôle
 
 - Type : article
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1990 (L'Autre journal)
 - Thèse : Après les sociétés disciplinaires, fondées sur l'enfermement, viennent des sociétés de contrôle continu, à l'air libre, par des codes et des données.
 - Concepts : société de contrôle, dividuel
@@ -825,6 +920,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (La Pensée)
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1970 (La Pensée)
 - Thèse : L'idéologie représente le rapport imaginaire des individus à leurs conditions réelles d'existence, et elle les « interpelle » en sujets.
 - Concepts : idéologie, interpellation, appareils idéologiques d'État
@@ -833,6 +929,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (L'Année sociologique)
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1925 (publication)
 - Thèse : Le don n'est jamais gratuit : il crée l'obligation de recevoir et de rendre, et lie les personnes.
 - Concepts : don / contre-don, obligation
@@ -841,6 +938,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Kursbuch)
 - Priorité : 3
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1970 (article)
 - Thèse : Les médias électroniques pourraient devenir émancipateurs si chaque récepteur devenait aussi émetteur.
 - Concepts : usage émancipateur, réciprocité
@@ -849,6 +947,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : article (Social Text)
 - Priorité : 2
+- Trouvé dans : Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)
 - Dates : 1990 (article)
 - Thèse : L'espace public bourgeois décrit par Habermas reposait sur des exclusions : les groupes dominés forment des « contre-publics subalternes » pour se faire entendre.
 - Concepts : contre-publics subalternes, espace public pluriel
@@ -856,7 +955,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Antonio Gramsci, Cahiers de prison
 
 - Type : notes écrites en prison (1929-1935)
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Fiche notion La crise ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
 - Dates : 1930 (cahier 3)
 - Thèse : La crise est un interrègne : l'ancien meurt et le nouveau ne peut pas naître, et dans cet entre-deux surgissent des phénomènes morbides.
 - Concepts : interrègne, hégémonie
@@ -864,7 +964,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Myriam Revault d'Allonnes, La Crise sans fin. Essai sur l'expérience moderne du temps
 
 - Type : essai
-- Priorité : 3
+- Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 2012 (Seuil)
 - Thèse : La crise n'est plus un moment de décision : elle est devenue un état permanent, signe que nous ne savons plus vers quel avenir nous allons.
 - Concepts : crise permanente, expérience du temps
@@ -873,6 +974,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 1986 (1re publication (allemand)) ; 2001 (trad. fr. (Aubier))
 - Thèse : Dans la modernité avancée, les dangers ne viennent plus de la nature mais du progrès lui-même : risques invisibles, connus par les experts, qui reviennent frapper leurs producteurs (« effet boomerang »).
 - Concepts : société du risque, effet boomerang, risques invisibles
@@ -881,6 +983,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : manuel
 - Priorité : 2
+- Trouvé dans : Fiche notion La crise
 - Dates : 2001 (1re éd. (Dunod))
 - Thèse : Une crise se gère avant (prévention, signaux faibles), pendant (rapidité, transparence, une seule voix) et après (retour d'expérience, confiance) : bien conduite, elle peut renforcer une organisation.
 - Concepts : anticipation, gestion de crise, retour d'expérience
@@ -890,6 +993,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 2
+- Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2000 (The Age of Access, et trad. fr.)
 - Thèse : Le capitalisme passe de la propriété à l'accès : on paie pour utiliser des services et des expériences plutôt que pour posséder des biens.
 - Concepts : accès, économie de l'expérience
@@ -898,7 +1002,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Michel Serres, Petite Poucette
 
 - Type : essai
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2012 (Le Pommier)
 - Thèse : Une génération qui a tout le savoir dans sa poche transforme le rapport au savoir, à l'espace et à l'autorité, et oblige à réinventer la transmission.
 - Concepts : Petite Poucette, savoir accessible
@@ -907,7 +1012,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Émile Zola, Le Journal
 
 - Type : article (Le Figaro)
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Fiche notion Distance ; Fiche notion Vérité ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 1894 (article)
 - Thèse : La presse d'information, emportée par la course à l'instantané et à l'émotion, sacrifie la réflexion et la vérification.
 - Concepts : information, sensation, instantané
@@ -916,7 +1022,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Yves Jeanneret et Emmanuël Souchier, discours d'escorte
 
 - Type : notion (texte de 2001)
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Fiche notion Vérité ; Ta liste du cours de théories (transmission, réception, médiation, critique des médias…) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
 - Dates : 2001 (texte du sujet d'annales 2021)
 - Thèse : Les techniques de communication arrivent entourées de « discours d'escorte » qui leur prêtent des pouvoirs et fabriquent leur valeur avant tout usage.
 - Concepts : discours d'escorte, architexte
@@ -926,6 +1033,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : œuvre musicale
 - Priorité : 3
+- Trouvé dans : Fiche notion Silence
 - Dates : 1952 (création le 29 août 1952 par David Tudor)
 - Thèse : Le silence absolu n'existe pas : en ne jouant rien, l'œuvre fait entendre les bruits du monde.
 - Concepts : silence, bruit
@@ -934,9 +1042,40 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : manifeste (Le Figaro)
 - Priorité : 3
+- Trouvé dans : Entraînement plans détaillés (Transparence, Nostalgie, Vitesse)
 - Dates : 1909 (Le Figaro, 20 février 1909)
 - Thèse : La vitesse et la machine sont la beauté nouvelle : l'art doit rompre avec le passé.
 - Concepts : futurisme, vitesse
+
+### Jack Goody, La Logique de l'écriture
+
+- Type : ouvrage
+- Priorité : 3
+- Trouvé dans : Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
+- Dates : 1986 (1re publication, et trad. fr. (Armand Colin))
+- Thèse : L'écriture ne se contente pas de fixer la parole : en la rendant visible, elle permet la mise à distance, la comparaison et la critique, et transforme la pensée, la religion, l'économie et l'État.
+- Concepts : raison graphique, oralité / écriture, mise à distance
+- À vérifier : Cité dans les notes de la prépa sur Aïm et Billiet ; son ouvrage le plus connu est La Raison graphique (1977).
+
+### Bruno Latour, Changer de société, refaire de la sociologie
+
+- Type : ouvrage
+- Priorité : 3
+- Trouvé dans : Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
+- Dates : 2005 (Reassembling the Social) ; 2006 (trad. fr. (La Découverte))
+- Thèse : Il faut distinguer l'intermédiaire, qui transporte sans transformer, du médiateur, qui transforme ce qu'il transporte : objets, techniques et institutions sont des médiateurs qui participent à l'action.
+- Concepts : médiateur / intermédiaire, sociologie de la traduction, acteur-réseau
+- À vérifier : Les notes de la prépa citent la sociologie de la traduction sans ouvrage précis : celui-ci expose la distinction médiateur / intermédiaire.
+
+### Raymond Williams, Culture is Ordinary
+
+- Type : essai
+- Priorité : 3
+- Trouvé dans : Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
+- Dates : 1958 (essai)
+- Thèse : La culture est ordinaire : ce n'est pas le privilège d'une élite mais l'ensemble d'un mode de vie, des façons de parler, de s'habiller et de faire, qui se transforme et devient un terrain de conflit.
+- Concepts : culture ordinaire, mode de vie, matérialisme culturel
+- À vérifier : Cité dans la retranscription de la prépa sur Cultural Studies ; texte original à consulter.
 
 ## Références complémentaires facultatives (3)
 
@@ -944,6 +1083,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ajout proposé par Claude (références suggérées dans ta mission)
 - Dates : 1899 (The Theory of the Leisure Class) ; 1970 (trad. fr. (Gallimard))
 - Thèse : La consommation ostentatoire : les classes aisées dépensent pour montrer leur rang, et la valeur d'un bien tient en partie à ce qu'il coûte et signale.
 - Concepts : consommation ostentatoire, loisir ostentatoire, émulation
@@ -951,7 +1091,8 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 ### Jean-Marie Floch, Sémiotique, marketing et communication. Sous les signes, les stratégies
 
 - Type : ouvrage
-- Priorité : 2
+- Priorité : 3
+- Trouvé dans : Ajout proposé par Claude (références suggérées dans ta mission)
 - Dates : 1990 (PUF)
 - Thèse : La sémiotique permet d'analyser les stratégies de marque : derrière les signes (logos, espaces, publicités), il y a des systèmes de valeurs organisés.
 - Concepts : sémiotique structurale, valorisations de consommation, identité visuelle
@@ -960,6 +1101,7 @@ Générée à partir des données du jeu. Sources : bibliographie officielle CEL
 
 - Type : ouvrage
 - Priorité : 3
+- Trouvé dans : Ajout proposé par Claude (références suggérées dans ta mission)
 - Dates : 1999 (1re publication) ; 2001 (trad. fr.)
 - Thèse : Les grandes marques ont cessé de vendre des produits pour vendre des images et des modes de vie, en externalisant la production et en colonisant l'espace public et culturel.
 - Concepts : marque-image, externalisation, contestation anti-marques

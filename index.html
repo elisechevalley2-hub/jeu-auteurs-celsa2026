@@ -134,9 +134,9 @@ const N={distance:"Distance",suspicion:"Suspicion",image:"Image",verite:"Vérit�
 // n notions, av point à vérifier, alt variantes acceptées du MÊME titre.
 const B=[
 // ===== BIBLIOGRAPHIES (CELSA communes + Marque, Cours Tocqueville) =====
-{id:"aimbilliet",a:"Olivier Aïm et Stéphane Billiet",k:["Aïm","Aim","Billiet"],o:"Communication",typ:"manuel",dates:[[2015,"éd. citée par Cours Tocqueville"],[2020,"éd. citée par le CELSA"]],bib:{c:"Paris, Dunod, 2020",t:"Paris, Dunod, 2015"},cat:"bib",pr:1,
+{id:"aimbilliet",a:"Olivier Aïm et Stéphane Billiet",k:["Aïm","Aim","Billiet"],o:"Communication",typ:"manuel",dates:[[2015,"éd. citée par Cours Tocqueville"],[2020,"éd. citée par le CELSA"]],bib:{c:"Paris, Dunod, 2020",t:"La communication est polémique par essence : toujours prise dans des rapports de force, elle se transforme avec ses techniques (écriture, imprimé, écrans) et ses dispositifs, jusqu'aux plateformes qui, devenues « infomédiaires », brouillent la question « qui est le média ? »."},cat:"bib",pr:1,
  t:"La communication n'est pas la transmission d'une information d'un point à un autre : c'est un processus social de production de sens, pris dans des médiations, des dispositifs et des rapports de pouvoir.",
- cs:["médiation","dispositif","production de sens"],dom:"Définitions de base, introduction de toute copie",ex:[],n:["theories"],av:"Thèse résumée à partir de la présentation de l'ouvrage (manuel d'enseignants du CELSA) : à confirmer à la lecture."},
+ cs:["dispositif", "modèle de la médiation", "infomédiation", "écrit d'écran", "écologie de la communication"],dom:"Définitions de base, introduction de toute copie",ex:[],n:["theories"],av:"Thèse établie à partir des notes de la prépa sur l'introduction et les chapitres 1 et 2 (Drive partagé). Les chapitres suivants ne sont pas encore résumés."},
 {id:"barthes",a:"Roland Barthes",k:["Barthes"],o:"Mythologies",typ:"ouvrage (recueil d'essais)",dates:[[1957,"1re publication"],[1970,"éd. Seuil citée par le CELSA et par Cours Tocqueville"]],bib:{c:"Paris, Seuil, 1970",t:"Paris, Seuil, 1970"},cat:"bib",pr:1,
  t:"Le mythe est une parole qui transforme l'histoire en nature : il fait passer pour évident et naturel ce qui est culturel, construit et idéologique.",
  cs:["mythe","naturalisation","système sémiologique second","idéologie"],dom:"Publicité, marques, objets de consommation, médias",
@@ -159,11 +159,11 @@ const B=[
 {id:"bougnoux",a:"Daniel Bougnoux",k:["Bougnoux"],o:"Introduction aux sciences de la communication",typ:"ouvrage (introduction)",dates:[[2001,"éd. citée par le CELSA"],[2002,"éd. citée par Cours Tocqueville"]],bib:{c:"Paris, La Découverte, 2001",t:"Paris, La Découverte, 2002"},cat:"bib",pr:1,
  t:"Communiquer relève d'abord de la relation avant l'information : on échange pour faire lien, et le contenu passe par ce cadre relationnel.",
  cs:["relation","information","pragmatique"],dom:"Introduction, distinction informer / communiquer",ex:[],n:["theories"],av:"Thèse résumée de mémoire : à confirmer à la lecture de l'ouvrage."},
-{id:"cervulle",a:"Maxime Cervulle et Nelly Quemener",k:["Cervulle","Quemener","Quéméner"],o:"Cultural Studies. Théories et méthodes",alt:["Cultural Studies"],typ:"manuel",dates:[[2018,"éd. citée par le CELSA"]],bib:{c:"Paris, Armand Colin, 2018"},cat:"bib",pr:1,
+{id:"cervulle",a:"Maxime Cervulle et Nelly Quemener",k:["Cervulle","Quemener","Quéméner"],o:"Cultural Studies. Théories et méthodes",alt:"La culture, entendue comme l'ensemble ordinaire des pratiques qui produisent du sens, est un terrain de lutte idéologique : les représentations ne reflètent pas la réalité, elles la construisent dans des rapports de pouvoir (classe, genre, race), que les publics peuvent aussi détourner.",typ:"manuel",dates:[[2018,"éd. citée par le CELSA"]],bib:{c:"Paris, Armand Colin, 2018"},cat:"bib",pr:1,
  t:"La culture populaire et médiatique n'est pas un simple divertissement : c'est un terrain où se construisent et se contestent les rapports de pouvoir de classe, de genre et de race.",
- cs:["cultural studies","rapports de pouvoir","culture populaire","représentations"],dom:"Représentations dans la publicité et les médias",
+ cs:["culture ordinaire (Williams)", "hégémonie (Gramsci)", "représentations", "subcultures et détournement", "codage / décodage"],dom:"Représentations dans la publicité et les médias",
  ex:[{f:"H&M, janvier 2018 : sur son site britannique, un enfant noir pose avec un sweat « Coolest Monkey in the Jungle » ; l'enseigne retire l'image et s'excuse.",an:"Une image commerciale banale réactive une représentation raciste ancienne.",mob:"La culture marchande est un lieu de rapports de pouvoir sur la représentation.",lim:"N'explique pas à elle seule le processus de décision interne de la marque."}],
- n:["image","influence","marque"],av:"Thèse résumée à partir du champ couvert par le manuel : à confirmer à la lecture."},
+ n:["image","influence","marque"],av:"Thèse établie à partir de la retranscription de la prépa (introduction et chapitres 1 à 4, Drive partagé)."},
 {id:"froissart",a:"Pascal Froissart",k:["Froissart"],o:"La Rumeur. Histoire et fantasmes",alt:["La Rumeur"],typ:"ouvrage",dates:[[2010,"éd. citée par le CELSA"]],bib:{c:"Paris, Éditions Belin, 2010"},cat:"bib",pr:1,
  t:"La « rumeur » n'est pas une catégorie d'information objectivable : c'est une étiquette qui disqualifie une parole jugée illégitime, et qui dit la défiance envers les sources autorisées.",
  cs:["rumeur","disqualification","défiance","sources autorisées"],dom:"Information, réseaux sociaux, communication de crise",
@@ -233,7 +233,7 @@ const B=[
  ex:[{f:"Publicité Panzani analysée par Barthes : pâtes, tomate, oignon dans un filet, sur fond rouge.",an:"L'image vend l'« italianité » plus qu'un produit.",mob:"Connotation culturelle portée par les couleurs et les objets.",lim:"Analyse d'une image fixe ; moins adaptée aux formats interactifs."},
      {f:"American Eagle, « Sydney Sweeney Has Great Jeans » (2025) : beaucoup entendent « genes », et la campagne est accusée de connotations raciales.",an:"Le jeu de mots produit un second sens que la marque ne contrôle pas.",mob:"La connotation déborde l'ancrage voulu par le texte.",lim:"Ne permet pas de trancher l'intention de la marque."}],
  n:["image","marque"]},
-{id:"barthes4",a:"Roland Barthes",k:["Barthes"],o:"L'effet de réel",typ:"article (Communications n°11)",dates:[[1968,"Communications n°11"]],cat:"cours",pr:3,
+{id:"barthes4",a:"Roland Barthes",k:["Barthes"],o:"L'effet de réel",typ:"article (Communications n°11)",dates:[[1968,"Communications n°11"]],cat:"cours",pr:2,
  t:"Dans un récit, le détail « inutile » ne sert à rien d'autre qu'à signifier « nous sommes le réel » : il produit un effet de vérité.",
  cs:["effet de réel","détail","vraisemblance"],dom:"Storytelling, authenticité dans la publicité",
  ex:[{f:"Burger King, « Moldy Whopper » (février 2020) : le burger moisit jour après jour pendant 34 jours pour montrer l'absence de conservateurs artificiels.",an:"L'image laide sert de preuve d'authenticité.",mob:"Le détail cru produit un effet de réel.",lim:"L'effet de réel reste un effet : il ne prouve rien sur l'ensemble de la gamme."}],
@@ -318,7 +318,7 @@ const B=[
 {id:"foucault",a:"Michel Foucault",k:["Foucault"],o:"Surveiller et punir",typ:"ouvrage",dates:[[1975,"Gallimard"]],cat:"cours",pr:2,
  t:"Le pouvoir moderne ne châtie plus les corps en public : il les surveille et les normalise, et le panoptique fait que chacun, se sentant vu, se discipline lui-même.",
  cs:["panoptique","discipline","normalisation"],dom:"Surveillance, données, transparence",ex:[],n:["suspicion","transparence"]},
-{id:"foucault2",a:"Michel Foucault",k:["Foucault"],o:"L'Ordre du discours",typ:"leçon inaugurale au Collège de France",dates:[[1970,"leçon prononcée le 2 décembre 1970"],[1971,"publication (Gallimard)"]],cat:"cours",pr:2,
+{id:"foucault2",a:"Michel Foucault",k:["Foucault"],o:"L'Ordre du discours",typ:"leçon inaugurale au Collège de France",dates:[[1970,"leçon prononcée le 2 décembre 1970"],[1971,"publication (Gallimard)"]],cat:"cours",pr:3,
  t:"Dans toute société, la production du discours est contrôlée et sélectionnée par des procédures d'exclusion : on n'a pas le droit de tout dire, partout, et n'importe qui ne peut pas parler de n'importe quoi.",
  cs:["ordre du discours","procédures d'exclusion","pouvoir et savoir"],dom:"Prise de parole, légitimité, modération des plateformes",ex:[],n:["verite"],av:"Sujet d'annales 2014 selon tes notes : vérifier l'extrait exact."},
 {id:"han",a:"Byung-Chul Han",k:["Han","Byung-Chul Han"],o:"La Société de la transparence",typ:"ouvrage",dates:[[2012,"1re publication (allemand)"],[2017,"trad. fr. (PUF)"]],cat:"cours",pr:3,
@@ -360,7 +360,7 @@ const B=[
  t:"Les médias créent une « intimité à distance » : le spectateur noue avec une personnalité médiatique une relation qu'il vit comme réciproque alors qu'elle est à sens unique.",
  cs:["relation parasociale","intimacy at a distance"],dom:"Influenceurs, célébrités, marques incarnées",
  ex:[{f:"Diesel, « Be a Follower » (février 2019, Publicis Italie) : la marque se moque des influenceurs et célèbre leurs followers.",an:"La campagne joue sur la relation entre influenceurs et abonnés.",mob:"La relation parasociale, ici tournée en dérision.",lim:"Article de 1956 sur la télévision : à actualiser pour les réseaux."}],n:["distance","influence"]},
-{id:"ethall",a:"Edward T. Hall",k:["Hall","Edward Hall"],o:"La Dimension cachée",typ:"ouvrage",dates:[[1966,"The Hidden Dimension"],[1971,"trad. fr. (Seuil)"]],cat:"cours",pr:3,
+{id:"ethall",a:"Edward T. Hall",k:["Hall","Edward Hall"],o:"La Dimension cachée",typ:"ouvrage",dates:[[1966,"The Hidden Dimension"],[1971,"trad. fr. (Seuil)"]],cat:"cours",pr:2,
  t:"La proxémie : l'espace entre les corps est un langage silencieux, codé différemment selon les cultures (distances intime, personnelle, sociale, publique).",
  cs:["proxémie","distances"],dom:"Communication interculturelle, espaces de vente",ex:[],n:["distance"]},
 {id:"virilio",a:"Paul Virilio",k:["Virilio"],o:"L'Inertie polaire",typ:"ouvrage",dates:[[1990,"Christian Bourgois"]],cat:"cours",pr:3,
@@ -386,13 +386,13 @@ const B=[
 {id:"morin3",a:"Edgar Morin",k:["Morin"],o:"La Rumeur d'Orléans",typ:"enquête collective",dates:[[1969,"Seuil"]],cat:"cours",pr:3,
  t:"Une rumeur fonctionne comme un mythe moderne : elle réactive des peurs anciennes et résiste aux démentis.",
  cs:["rumeur","mythe","peur"],dom:"Rumeurs, désinformation",ex:[],n:["suspicion"]},
-{id:"aim",a:"Olivier Aïm",k:["Aïm","Aim"],o:"Les Théories de la surveillance. Du panoptique aux Surveillance Studies",alt:["Les Théories de la surveillance"],typ:"ouvrage",dates:[[2020,"Armand Colin"]],cat:"cours",pr:3,
+{id:"aim",a:"Olivier Aïm",k:["Aïm","Aim"],o:"Les Théories de la surveillance. Du panoptique aux Surveillance Studies",alt:["Les Théories de la surveillance"],typ:"ouvrage",dates:[[2020,"Armand Colin"]],cat:"cours",pr:2,
  t:"La surveillance n'est plus seulement un regard d'État : elle devient un ensemble de dispositifs diffus, techniques et souvent consentis.",
  cs:["surveillance","panoptique","Surveillance Studies"],dom:"Données, plateformes",ex:[],n:["suspicion"],av:"Dans la bibliographie CELSA des parcours Culture et Médias (pas commune ni Marque)."},
 {id:"bronner",a:"Gérald Bronner",k:["Bronner"],o:"Apocalypse cognitive",typ:"ouvrage",dates:[[2021,"PUF"]],cat:"cours",pr:3,
  t:"Le temps de cerveau libéré par la technique est capté par les écrans, qui exploitent nos penchants cognitifs.",
  cs:["disponibilité mentale","biais cognitifs","dérégulation du marché cognitif"],dom:"Attention, réseaux sociaux",ex:[],n:["attention"]},
-{id:"simon",a:"Herbert Simon",k:["Simon"],o:"Designing Organizations for an Information-Rich World",alt:["Designing Organizations"],typ:"contribution à un ouvrage collectif",dates:[[1971,"1re publication"]],cat:"cours",pr:2,
+{id:"simon",a:"Herbert Simon",k:["Simon"],o:"Designing Organizations for an Information-Rich World",alt:["Designing Organizations"],typ:"contribution à un ouvrage collectif",dates:[[1971,"1re publication"]],cat:"cours",pr:3,
  t:"L'information consomme l'attention de ceux qui la reçoivent : une abondance d'information crée une pauvreté d'attention.",
  cs:["rareté de l'attention","surcharge informationnelle"],dom:"Économie de l'attention",
  ex:[{f:"Patrick Le Lay, PDG de TF1, dans Les Dirigeants face au changement (2004) : « ce que nous vendons à Coca-Cola, c'est du temps de cerveau humain disponible ».",an:"Le modèle économique des médias financés par la publicité devient explicite.",mob:"L'attention est la ressource rare.",lim:"Simon pense l'organisation de l'information, pas la publicité."}],n:["attention"]},
@@ -443,13 +443,13 @@ const B=[
 {id:"lebreton",a:"David Le Breton",k:["Le Breton","Breton","LeBreton"],o:"Du silence",typ:"essai",dates:[[1997,"Métailié"]],cat:"cours",pr:3,
  t:"Le silence n'est pas un vide mais une manière d'être au monde et à l'autre, devenue rare et presque suspecte dans des sociétés saturées de bruit.",
  cs:["silence","bruit"],dom:"Luxe discret, retrait",ex:[],n:["silence"],av:"Thèse à citer en paraphrase (comme noté dans ta fiche Silence)."},
-{id:"shannon",a:"Claude Shannon et Warren Weaver",k:["Shannon","Weaver"],o:"A Mathematical Theory of Communication",alt:["Mathematical Theory of Communication","Théorie mathématique de la communication"],typ:"article (1948) puis livre",dates:[[1948,"article de Shannon"],[1949,"livre avec Weaver"]],cat:"cours",pr:2,
+{id:"shannon",a:"Claude Shannon et Warren Weaver",k:["Shannon","Weaver"],o:"A Mathematical Theory of Communication",alt:["Mathematical Theory of Communication","Théorie mathématique de la communication"],typ:"article (1948) puis livre",dates:[[1948,"article de Shannon"],[1949,"livre avec Weaver"]],cat:"cours",pr:3,
  t:"Communiquer, c'est transmettre un signal d'une source à un destinataire à travers un canal, en luttant contre le bruit, indépendamment du sens du message.",
  cs:["émetteur / récepteur","canal","bruit","information"],dom:"Modèle télégraphique, point de départ à critiquer",ex:[],n:["silence","theories"]},
-{id:"lasswell",a:"Harold Lasswell",k:["Lasswell"],o:"The Structure and Function of Communication in Society",alt:["Structure and Function of Communication in Society"],typ:"article",dates:[[1948,"article"]],cat:"cours",pr:2,
+{id:"lasswell",a:"Harold Lasswell",k:["Lasswell"],o:"The Structure and Function of Communication in Society",alt:["Structure and Function of Communication in Society"],typ:"article",dates:[[1948,"article"]],cat:"cours",pr:3,
  t:"Toute communication peut se décrire par la suite : qui dit quoi, par quel canal, à qui, avec quel effet.",
  cs:["formule de Lasswell","effets"],dom:"Analyse d'une campagne",ex:[],n:["theories"]},
-{id:"wiener",a:"Norbert Wiener",k:["Wiener"],o:"Cybernétique et société",alt:["The Human Use of Human Beings"],typ:"ouvrage",dates:[[1950,"The Human Use of Human Beings"],[1952,"trad. fr."]],cat:"cours",pr:3,
+{id:"wiener",a:"Norbert Wiener",k:["Wiener"],o:"Cybernétique et société",alt:["The Human Use of Human Beings"],typ:"ouvrage",dates:[[1950,"The Human Use of Human Beings"],[1952,"trad. fr."]],cat:"cours",pr:2,
  t:"Machines et êtres vivants se régulent par la rétroaction : l'information qui revient de leurs actions leur permet de s'ajuster.",
  cs:["cybernétique","rétroaction (feedback)"],dom:"Systèmes, algorithmes",ex:[],n:["theories"],av:"Jugé hors sujet par ton correcteur dans la copie sur l'attention."},
 {id:"mead",a:"George Herbert Mead",k:["Mead"],o:"L'Esprit, le soi et la société",alt:["Mind, Self and Society"],typ:"ouvrage posthume (cours)",dates:[[1934,"Mind, Self and Society"]],cat:"cours",pr:3,
@@ -471,13 +471,13 @@ const B=[
 {id:"jauss",a:"Hans Robert Jauss",k:["Jauss"],o:"Pour une esthétique de la réception",typ:"recueil traduit",dates:[[1978,"trad. fr. (Gallimard)"]],cat:"cours",pr:3,
  t:"Une œuvre est reçue selon l'« horizon d'attente » de son public, et sa valeur tient à l'écart qu'elle crée avec cet horizon.",
  cs:["horizon d'attente","écart esthétique"],dom:"Réception, nouveauté",ex:[],n:["theories"]},
-{id:"eco",a:"Umberto Eco",k:["Eco"],o:"Lector in fabula",typ:"ouvrage",dates:[[1979,"1re publication (italien)"],[1985,"trad. fr. (Grasset)"]],cat:"cours",pr:2,
+{id:"eco",a:"Umberto Eco",k:["Eco"],o:"Lector in fabula",typ:"ouvrage",dates:[[1979,"1re publication (italien)"],[1985,"trad. fr. (Grasset)"]],cat:"cours",pr:3,
  t:"Un texte est une machine paresseuse : il prévoit un « lecteur modèle » capable de coopérer pour combler ses non-dits.",
  cs:["lecteur modèle","coopération interprétative"],dom:"Publicités à double lecture, clins d'œil",ex:[],n:["theories"]},
 {id:"veron",a:"Eliseo Verón",k:["Verón","Veron"],o:"L'analyse du contrat de lecture",alt:["Le contrat de lecture"],typ:"article",dates:[[1985,"article"]],cat:"cours",pr:3,
  t:"Un média fidélise moins par ce qu'il dit que par la relation qu'il installe avec son lecteur : le contrat de lecture.",
  cs:["contrat de lecture","énonciation"],dom:"Ton de marque, presse",ex:[],n:["theories"],av:"Publication exacte (ouvrage collectif de 1985) à vérifier."},
-{id:"davallon",a:"Jean Davallon",k:["Davallon"],o:"L'Exposition à l'œuvre",typ:"ouvrage",dates:[[1999,"L'Harmattan"]],cat:"cours",pr:3,
+{id:"davallon",a:"Jean Davallon",k:["Davallon"],o:"L'Exposition à l'œuvre",typ:"ouvrage",dates:[[1999,"L'Harmattan"]],cat:"cours",pr:2,
  t:"L'exposition est un dispositif de médiation qui construit la rencontre entre un public et des objets, et produit ainsi du sens.",
  cs:["médiation","dispositif","exposition"],dom:"Expositions de marques, fondations",
  ex:[{f:"Exposition « Christian Dior, couturier du rêve » (2017).",an:"La marque devient objet de musée.",mob:"La médiation muséale construit le sens et la légitimité.",lim:"Davallon étudie le musée, pas la stratégie de marque."}],n:["theories","marque"],av:"Article associé : « La médiation : la communication en procès ? », MEI n°19, 2003."},
@@ -487,11 +487,11 @@ const B=[
 {id:"hermes25",a:"Revue Hermès n°25 (collectif)",k:["Hermès","Hermes"],o:"Le dispositif. Entre usage et concept",alt:["Le dispositif"],typ:"numéro de revue",dates:[[1999,"Hermès n°25"]],cat:"cours",pr:3,
  t:"Un dispositif agence des techniques, des acteurs et des usages : il cadre les pratiques sans les déterminer entièrement.",
  cs:["dispositif"],dom:"Notion de dispositif",ex:[],n:["theories"],av:"Titre exact du numéro à vérifier."},
-{id:"galloway",a:"Alexander Galloway",k:["Galloway"],o:"The Interface Effect",typ:"ouvrage",dates:[[2012,"Polity"]],cat:"cours",pr:3,
+{id:"galloway",a:"Alexander Galloway",k:["Galloway"],o:"The Interface Effect",typ:"ouvrage",dates:[[2012,"Polity"]],cat:"cours",pr:2,
  t:"L'interface n'est pas une fenêtre transparente : c'est un effet, un processus qui organise ce que l'on peut voir et faire.",
  cs:["interface","effet d'interface"],dom:"Applications, design des plateformes",
  ex:[{f:"Apple, campagne « Privacy. That's iPhone. » (2019).",an:"L'interface et le discours de marque mettent en scène la protection des données.",mob:"L'interface organise et met en scène l'expérience.",lim:"Galloway est théorique : l'application à une campagne est un prolongement."}],n:["attention"]},
-{id:"deleuze",a:"Gilles Deleuze",k:["Deleuze"],o:"Post-scriptum sur les sociétés de contrôle",typ:"article",dates:[[1990,"L'Autre journal"]],cat:"cours",pr:3,
+{id:"deleuze",a:"Gilles Deleuze",k:["Deleuze"],o:"Post-scriptum sur les sociétés de contrôle",typ:"article",dates:[[1990,"L'Autre journal"]],cat:"cours",pr:2,
  t:"Après les sociétés disciplinaires, fondées sur l'enfermement, viennent des sociétés de contrôle continu, à l'air libre, par des codes et des données.",
  cs:["société de contrôle","dividuel"],dom:"Données, plateformes",
  ex:[{f:"Cambridge Analytica, révélé le 17 mars 2018 par The Guardian, The Observer et The New York Times : des données de dizaines de millions d'utilisateurs Facebook ont servi à cibler des messages politiques.",an:"Le contrôle passe par le profilage et le ciblage.",mob:"Le contrôle continu par les données.",lim:"Texte bref et prospectif."}],n:["suspicion","influence"]},
@@ -507,10 +507,10 @@ const B=[
 {id:"fraser",a:"Nancy Fraser",k:["Fraser"],o:"Rethinking the Public Sphere",typ:"article (Social Text)",dates:[[1990,"article"]],cat:"cours",pr:2,
  t:"L'espace public bourgeois décrit par Habermas reposait sur des exclusions : les groupes dominés forment des « contre-publics subalternes » pour se faire entendre.",
  cs:["contre-publics subalternes","espace public pluriel"],dom:"Militantisme en ligne, communautés",ex:[],n:["theories"]},
-{id:"gramsci",a:"Antonio Gramsci",k:["Gramsci"],o:"Cahiers de prison",typ:"notes écrites en prison (1929-1935)",dates:[[1930,"cahier 3"]],cat:"cours",pr:3,
+{id:"gramsci",a:"Antonio Gramsci",k:["Gramsci"],o:"Cahiers de prison",typ:"notes écrites en prison (1929-1935)",dates:[[1930,"cahier 3"]],cat:"cours",pr:2,
  t:"La crise est un interrègne : l'ancien meurt et le nouveau ne peut pas naître, et dans cet entre-deux surgissent des phénomènes morbides.",
  cs:["interrègne","hégémonie"],dom:"Crises politiques",ex:[{f:"Les gilets jaunes, à partir de novembre 2018 (d'après ta fiche Crise).",an:"Une crise politique durable sans issue claire.",mob:"L'interrègne.",lim:"Concept forgé pour l'Italie des années 1930."}],n:["crise"]},
-{id:"revault",a:"Myriam Revault d'Allonnes",k:["Revault d'Allonnes","Revault","Allonnes"],o:"La Crise sans fin. Essai sur l'expérience moderne du temps",alt:["La Crise sans fin"],typ:"essai",dates:[[2012,"Seuil"]],cat:"cours",pr:3,
+{id:"revault",a:"Myriam Revault d'Allonnes",k:["Revault d'Allonnes","Revault","Allonnes"],o:"La Crise sans fin. Essai sur l'expérience moderne du temps",alt:["La Crise sans fin"],typ:"essai",dates:[[2012,"Seuil"]],cat:"cours",pr:2,
  t:"La crise n'est plus un moment de décision : elle est devenue un état permanent, signe que nous ne savons plus vers quel avenir nous allons.",
  cs:["crise permanente","expérience du temps"],dom:"Crises, discours de crise",ex:[],n:["crise"]},
 {id:"beck",a:"Ulrich Beck",k:["Beck"],o:"La Société du risque. Sur la voie d'une autre modernité",alt:["La Société du risque"],typ:"ouvrage",dates:[[1986,"1re publication (allemand)"],[2001,"trad. fr. (Aubier)"]],cat:"cours",pr:2,
@@ -524,13 +524,13 @@ const B=[
 {id:"rifkin",a:"Jeremy Rifkin",k:["Rifkin"],o:"L'Âge de l'accès",typ:"ouvrage",dates:[[2000,"The Age of Access, et trad. fr."]],cat:"cours",pr:2,
  t:"Le capitalisme passe de la propriété à l'accès : on paie pour utiliser des services et des expériences plutôt que pour posséder des biens.",
  cs:["accès","économie de l'expérience"],dom:"Abonnements, plateformes",ex:[],n:["marque"],av:"Sujet d'annales (2011 selon tes notes) : vérifier l'extrait."},
-{id:"serres",a:"Michel Serres",k:["Serres"],o:"Petite Poucette",typ:"essai",dates:[[2012,"Le Pommier"]],cat:"cours",pr:2,
+{id:"serres",a:"Michel Serres",k:["Serres"],o:"Petite Poucette",typ:"essai",dates:[[2012,"Le Pommier"]],cat:"cours",pr:3,
  t:"Une génération qui a tout le savoir dans sa poche transforme le rapport au savoir, à l'espace et à l'autorité, et oblige à réinventer la transmission.",
  cs:["Petite Poucette","savoir accessible"],dom:"Numérique, éducation",ex:[],n:["vitesse"],av:"Sujet d'annales (2013 selon tes notes)."},
-{id:"zola",a:"Émile Zola",k:["Zola"],o:"Le Journal",typ:"article (Le Figaro)",dates:[[1894,"article"]],cat:"cours",pr:2,
+{id:"zola",a:"Émile Zola",k:["Zola"],o:"Le Journal",typ:"article (Le Figaro)",dates:[[1894,"article"]],cat:"cours",pr:3,
  t:"La presse d'information, emportée par la course à l'instantané et à l'émotion, sacrifie la réflexion et la vérification.",
  cs:["information","sensation","instantané"],dom:"Journalisme, vitesse de l'information",ex:[],n:["verite","distance"],av:"Sujet d'annales 2022. Date exacte de parution à vérifier."},
-{id:"jeansouchier",a:"Yves Jeanneret et Emmanuël Souchier",k:["Jeanneret","Souchier"],o:"discours d'escorte",typ:"notion (texte de 2001)",dates:[[2001,"texte du sujet d'annales 2021"]],cat:"cours",pr:2,
+{id:"jeansouchier",a:"Yves Jeanneret et Emmanuël Souchier",k:["Jeanneret","Souchier"],o:"discours d'escorte",typ:"notion (texte de 2001)",dates:[[2001,"texte du sujet d'annales 2021"]],cat:"cours",pr:3,
  t:"Les techniques de communication arrivent entourées de « discours d'escorte » qui leur prêtent des pouvoirs et fabriquent leur valeur avant tout usage.",
  cs:["discours d'escorte","architexte"],dom:"IA, nouvelles technologies, lancements",ex:[],n:["verite","theories"],av:"Référence exacte du texte (revue, numéro, titre) à vérifier."},
 {id:"cage",a:"John Cage",k:["Cage"],o:"4'33''",alt:["433","4 33"],typ:"œuvre musicale",dates:[[1952,"création le 29 août 1952 par David Tudor"]],cat:"cours",pr:3,
@@ -539,11 +539,21 @@ const B=[
 {id:"marinetti",a:"Filippo Tommaso Marinetti",k:["Marinetti"],o:"Manifeste du futurisme",typ:"manifeste (Le Figaro)",dates:[[1909,"Le Figaro, 20 février 1909"]],cat:"cours",pr:3,
  t:"La vitesse et la machine sont la beauté nouvelle : l'art doit rompre avec le passé.",
  cs:["futurisme","vitesse"],dom:"Esthétique de la vitesse",ex:[],n:["vitesse"]},
+{id:"goody",a:"Jack Goody",k:["Goody"],o:"La Logique de l'écriture",typ:"ouvrage",dates:[[1986,"1re publication, et trad. fr. (Armand Colin)"]],cat:"cours",pr:3,
+ t:"L'écriture ne se contente pas de fixer la parole : en la rendant visible, elle permet la mise à distance, la comparaison et la critique, et transforme la pensée, la religion, l'économie et l'État.",
+ cs:["raison graphique","oralité / écriture","mise à distance"],dom:"Techniques d'écriture, écrits d'écran",ex:[],n:["theories"],av:"Cité dans les notes de la prépa sur Aïm et Billiet ; son ouvrage le plus connu est La Raison graphique (1977)."},
+{id:"latour",a:"Bruno Latour",k:["Latour"],o:"Changer de société, refaire de la sociologie",typ:"ouvrage",dates:[[2005,"Reassembling the Social"],[2006,"trad. fr. (La Découverte)"]],cat:"cours",pr:3,
+ t:"Il faut distinguer l'intermédiaire, qui transporte sans transformer, du médiateur, qui transforme ce qu'il transporte : objets, techniques et institutions sont des médiateurs qui participent à l'action.",
+ cs:["médiateur / intermédiaire","sociologie de la traduction","acteur-réseau"],dom:"Dispositifs, objets techniques, médiation",
+ ex:[{f:"Un ralentisseur sur la route (exemple repris dans les notes de la prépa).",an:"L'objet ne transmet pas seulement une consigne : il modifie la conduite.",mob:"L'objet comme médiateur.",lim:"Exemple d'école, pas un cas de marque."}],n:["theories"],av:"Les notes de la prépa citent la sociologie de la traduction sans ouvrage précis : celui-ci expose la distinction médiateur / intermédiaire."},
+{id:"williams",a:"Raymond Williams",k:["Williams"],o:"Culture is Ordinary",alt:["La culture est ordinaire"],typ:"essai",dates:[[1958,"essai"]],cat:"cours",pr:3,
+ t:"La culture est ordinaire : ce n'est pas le privilège d'une élite mais l'ensemble d'un mode de vie, des façons de parler, de s'habiller et de faire, qui se transforme et devient un terrain de conflit.",
+ cs:["culture ordinaire","mode de vie","matérialisme culturel"],dom:"Culture populaire, cultural studies",ex:[],n:["theories"],av:"Cité dans la retranscription de la prépa sur Cultural Studies ; texte original à consulter."},
 // ===== RÉFÉRENCES COMPLÉMENTAIRES FACULTATIVES (ajoutées) =====
 {id:"veblen",a:"Thorstein Veblen",k:["Veblen"],o:"Théorie de la classe de loisir",typ:"ouvrage",dates:[[1899,"The Theory of the Leisure Class"],[1970,"trad. fr. (Gallimard)"]],cat:"opt",pr:3,
  t:"La consommation ostentatoire : les classes aisées dépensent pour montrer leur rang, et la valeur d'un bien tient en partie à ce qu'il coûte et signale.",
  cs:["consommation ostentatoire","loisir ostentatoire","émulation"],dom:"Luxe, logos, signes de statut",ex:[],n:["desir","marque"]},
-{id:"floch",a:"Jean-Marie Floch",k:["Floch"],o:"Sémiotique, marketing et communication. Sous les signes, les stratégies",alt:["Sémiotique, marketing et communication"],typ:"ouvrage",dates:[[1990,"PUF"]],cat:"opt",pr:2,
+{id:"floch",a:"Jean-Marie Floch",k:["Floch"],o:"Sémiotique, marketing et communication. Sous les signes, les stratégies",alt:["Sémiotique, marketing et communication"],typ:"ouvrage",dates:[[1990,"PUF"]],cat:"opt",pr:3,
  t:"La sémiotique permet d'analyser les stratégies de marque : derrière les signes (logos, espaces, publicités), il y a des systèmes de valeurs organisés.",
  cs:["sémiotique structurale","valorisations de consommation","identité visuelle"],dom:"Identité de marque, logos, publicités",ex:[],n:["image","marque"]},
 {id:"klein",a:"Naomi Klein",k:["Klein"],o:"No Logo",typ:"ouvrage",dates:[[1999,"1re publication"],[2001,"trad. fr."]],cat:"opt",pr:3,
@@ -584,6 +594,19 @@ const PAIRS=[
 {a:"debord",b:"baud3",com:"Tous deux critiquent une société saturée d'images.",diff:"Pour Debord, le spectacle sépare les gens d'un vécu réel qui existe encore ; pour Baudrillard, les simulacres ne renvoient plus à aucun réel.",sa:["Le spectacle est un rapport social médiatisé par des images.","Ce qui était vécu s'est éloigné dans une représentation."],sb:["Les signes ne renvoient plus à aucune réalité.","La copie précède et remplace le réel."]},
 {a:"veblen",b:"bourdieu",com:"Tous deux relient consommation et rang social.",diff:"Veblen décrit une dépense ostentatoire, visible et voulue ; Bourdieu montre une distinction incorporée, souvent discrète, liée à l'habitus.",sa:["Les classes aisées dépensent pour montrer leur rang.","La valeur d'un bien tient à ce qu'il coûte et signale."],sb:["Le goût est incorporé et classe ceux qui l'expriment.","Les dominants montrent leur distance à la nécessité."]}
 ];
+
+// Provenance de chaque fiche : documents d'Elise où l'auteur apparaît
+const SRCN={
+ bc:"Bibliographie officielle CELSA (ouvrages communs)",bm:"Bibliographie officielle CELSA (parcours Marque)",bt:"Cours Tocqueville, lectures incontournables",
+ p1:"Prépa, cours 1 (auteurs cités par le prof)",
+ fd:"Fiche notion Distance",fs:"Fiche notion Suspicion",fi:"Fiche notion Image",fv:"Fiche notion Vérité",fde:"Fiche notion Désir",fa:"Fiche notion Attention",fin:"Fiche notion Influence",fsi:"Fiche notion Silence",
+ fc:"Fiche notion La crise",ep:"Entraînement plans détaillés (Transparence, Nostalgie, Vitesse)",d3:"Dissertation pour le cours n°3 (Watzlawick)",
+ th:"Ta liste du cours de théories (transmission, réception, médiation, critique des médias…)",cc:"Ta liste de la copie sur Baudrillard / Citton",
+ an:"Sujets d'annales CELSA",cl:"Ajout proposé par Claude (références suggérées dans ta mission)",dr:"Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)"};
+const PROV={
+aimbilliet:["bc","bt","dr"],barthes:["bc","bt","p1","fd","fs","fc","d3","dr"],barthes3:["bm"],baud1:["bm","bt","fde"],baudconso:["bm","fde","d3"],bougnoux:["bc","bt"],cervulle:["bc","dr"],froissart:["bc","fs","fv"],jeanollivier:["bc"],habermas:["bc","fd","fs","fsi","th","dr"],shall:["bc","d3","dr"],julliard:["bc"],patrin:["bc","fd","fa"],wrona:["bc","fd","fi"],fere:["bm"],publictionnaire:["bm","fin"],
+citton:["bt","cc"],winkin:["bt","th"],dalmeida:["bt","fv"],flichy:["bt"],villette:["bt"],jeanneret:["bt"],
+barthes2:["fi"],barthes4:["fv"],baud2:["th","cc","an"],baud3:["fs","fi","ep","dr"],baud4:["fv"],baud5:["fsi"],shall2:["fin","th","cc","dr"],goffman:["fi","ep","th"],goffman2:["fc"],cochoy:["p1","fde"],wolton:["p1","fd"],wolton2:["fd"],mcluhan:["p1","fd"],mcluhan2:["fd"],watz:["p1","fv","d3"],watz2:["fs","fsi","th","dr"],debord:["fi","fc","th"],bourdieu:["fd","fsi","th"],benjamin:["fd","fi","fa"],foucault:["fs","th","dr"],foucault2:["cc","an"],han:["fs"],sarraute:["fs"],debray:["fi"],sontag:["fi"],arendt:["fc"],arendt2:["fv"],girard:["fde"],bernays:["fde"],lipo:["fde"],lipo2:["fin"],horton:["fd"],ethall:["fd"],virilio:["fd"],virilio2:["ep"],durkheim:["fd","fv"],boltanski:["fd"],morin:["fc"],morin2:["fde"],morin3:["fs"],aim:["fs"],bronner:["fa"],simon:["fa"],citton2:["fa","cc","dr"],wu:["fa"],netflix:["fde"],rosa:["fa","ep","cc","an"],dayan:["fa","fsi"],lazarsfeld:["fin","th"],pchoice:["fin","th"],kbg:["th"],cialdini:["fin"],asch:["fin"],weber:["fin"],bloom:["fin"],noelle:["fsi"],lebreton:["fsi"],shannon:["fsi","th","dr"],lasswell:["th"],wiener:["cc","dr"],mead:["th"],meadblumer:["th"],hoggart:["th","dr"],certeau:["th"],liebes:["th"],jauss:["th"],eco:["th"],veron:["th","dr"],davallon:["th","dr"],barbero:["th"],hermes25:["th"],galloway:["th"],deleuze:["th"],althusser:["th","dr"],mauss:["th"],enzensberger:["th"],fraser:["th"],gramsci:["fc","dr"],revault:["fc"],beck:["fc"],libaert:["fc"],rifkin:["cc","an"],serres:["cc","an"],zola:["fd","fv","cc","an"],jeansouchier:["fv","th","cc","an"],cage:["fsi"],marinetti:["ep"],goody:["dr"],latour:["dr"],williams:["dr"],veblen:["cl"],floch:["cl"],klein:["cl"]};
 
 // ---------- stockage et profils ----------
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -828,8 +851,8 @@ function bank(){
   <label class="fld">Thèse en une phrase<input id="ft" required></label><label class="fld">Exemple réel (facultatif)<input id="fi"></label>
   <button class="pill" type="submit">Ajouter</button></form></details></div>`;
   bindBack();
-  const draw=()=>{const q=deacc(fq.toLowerCase());const l=POOL().filter(x=>!q||deacc([x.a,x.o,x.t,(x.cs||[]).join(' '),(x.ex||[]).map(e=>e.f).join(' ')].join(' ').toLowerCase()).includes(q)).sort((a,b)=>a.pr-b.pr||a.a.localeCompare(b.a));
-    $('#list').innerHTML=l.length?l.map(x=>`<button class="card2" data-f="${x.id}">${av(x)}<b>${esc(x.a)}</b><span class="u">${esc(x.o)}</span><small>${esc(d1(x))} · ${esc(x.typ||'')}</small><span class="bd">${badge(x)}</span>${dots(x)}</button>`).join(''):'<p style="color:var(--soft)">Aucune fiche.</p>';
+  const draw=()=>{const q=deacc(fq.toLowerCase());const l=POOL().filter(x=>!q||deacc([x.a,x.o,x.t,(PROV[x.id]||[]).map(k=>SRCN[k]).join(' '),(x.cs||[]).join(' '),(x.ex||[]).map(e=>e.f).join(' ')].join(' ').toLowerCase()).includes(q)).sort((a,b)=>a.pr-b.pr||a.a.localeCompare(b.a));
+    $('#list').innerHTML=l.length?l.map(x=>`<button class="card2" data-f="${x.id}">${av(x)}<b>${esc(x.a)}</b><span class="u">${esc(x.o)}</span><small>${esc(d1(x))} · ${esc(x.typ||'')}</small><small>Trouvé dans : ${esc((PROV[x.id]||[]).map(k=>SRCN[k].split(' (')[0]).join(' · ')||'ton ajout')}</small><span class="bd">${badge(x)}</span>${dots(x)}</button>`).join(''):'<p style="color:var(--soft)">Aucune fiche.</p>';
     app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)))};
   draw();
   $('#q').oninput=e=>{fq=e.target.value;draw()};
@@ -845,6 +868,7 @@ function fiche(id){
   <div class="fh">${av(x,'l')}<div><h2>${esc(x.a)}</h2><p class="u" style="margin:4px 0 0;font-weight:700">${esc(x.o)}</p><p style="margin:2px 0 0;color:var(--soft);font-size:14px">${esc(x.typ||'')}</p></div></div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">${badge(x)}</div>
   <div class="box" style="background:var(--lime)"><b>Thèse</b><p>${esc(x.t)}</p></div>
+  <div class="lab">Où cet auteur a été trouvé</div><ul class="ul">${(PROV[x.id]||(x.cat==='perso'?[]:[])).map(k=>`<li>${esc(SRCN[k])}</li>`).join('')||'<li>Ajouté par toi dans la banque</li>'}</ul>
   ${x.cs&&x.cs.length?`<div class="lab">Concepts clés</div><div class="chips" style="flex-wrap:wrap">${x.cs.map(c=>`<span class="chip" style="cursor:default">${esc(c)}</span>`).join('')}</div>`:''}
   ${x.dom?`<div class="lab">Domaine d'application</div><p style="margin:0">${esc(x.dom)}</p>`:''}
   <div class="lab">Dates</div><ul class="ul">${(x.dates||[]).map(d=>`<li><b>${d[0]}</b> : ${esc(d[1])}</li>`).join('')||'<li>Pas de date</li>'}</ul>
