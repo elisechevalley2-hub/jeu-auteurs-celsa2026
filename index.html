@@ -419,7 +419,12 @@ const deacc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').rep
 const art=s=>s.replace(/^(l'|l |le |la |les |un |une |the |a )/,'');
 const squash=s=>s.replace(/['\s-]/g,'');
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
-function cmp(input,targets,isTitle){let u=clean(input);if(!u)return{r:'none'};if(isTitle)u=art(u);let best={r:'ko'};
+const nT=s=>squash(deacc(art(clean(s))));
+// titre court (sans sous-titre) : le titre complet commence par lui
+const isShortT=(t0,full)=>{const a=nT(t0),b=nT(full);return t0!==full&&b.startsWith(a)&&b.length>a.length+3};
+function cmp(input,targets,isTitle){const r=cmp0(input,targets,isTitle);
+  if(isTitle&&(r.r==='ok'||r.r==='orth')&&r.t&&isShortT(r.t,targets[0]))return{r:'part',t:targets[0],f:r.r==='ok'?1:.5,w:['titre sans la fin']};return r}
+function cmp0(input,targets,isTitle){let u=clean(input);if(!u)return{r:'none'};if(isTitle)u=art(u);let best={r:'ko'};
   for(const t0 of targets){let t=clean(t0);if(isTitle)t=art(t);if(squash(u)===squash(t))return{r:'ok',t:t0};const a=squash(deacc(u)),b=squash(deacc(t));
     if(a===b){best={r:'orth',t:t0};continue}const tol=b.length<=5?1:b.length<=12?2:Math.ceil(b.length*.15);if(lev(a,b)<=tol&&best.r!=='orth')best={r:'orth',t:t0}}
   if(isTitle&&best.r==='ko'){const p=partT(input,targets);if(p)return p}return best}
@@ -537,7 +542,7 @@ function after(x,full,p,rows,again){
   hit(full,`+ ${fmt(p)} point${p>1?'s':''}`);if(full&&combo>=4)confetti();
   $('#nx').focus();$('#nx').onclick=()=>{G.i++;if(G.i<G.set.length)nav(again);else{const s=G.s,w=G.wrong.map(byId),m=G.set.length;nav(()=>end(s,m,w,level===2?startL2:startL3))}};
 }
-const partRow=(r,x)=>`<div class="orth">Ouvrage reconnu en partie (${r.w.map(esc).join(', ')}) : le titre exact est « ${esc(x.o)} »</div>`;
+const partRow=(r,x)=>`<div class="orth">${r.w[0]==='titre sans la fin'?'Il manque la fin du titre':'Ouvrage reconnu en partie ('+r.w.map(esc).join(', ')+')'} : le titre exact est « ${esc(x.o)} »</div>`;
 const orthRow=(lab,typed,good)=>`<div class="orth">${lab} : tu as écrit « ${esc(typed)} », on écrit « ${esc(good)} »</div>`;
 function type2(){
   const x=byId(G.set[G.i].id),q=G.ask[G.i];let hint=0;
@@ -638,7 +643,7 @@ const allSuj=()=>SUJ.concat(S.msuj.map(s=>({id:s.id,t:s.t,src:'Ton sujet',au:[]}
 const sujBy=id=>allSuj().find(s=>s.id===id);
 const exLabel=x=>`${x.a} · ${x.o}`;
 function findAuthor(v){v=String(v).trim();if(!v)return null;const A=ALL();let x=A.find(y=>exLabel(y)===v);if(x)return x.id;
-  for(const y of A)if(cmpA(v,y).r==='ok'||cmp(v,bookT(y),true).r==='ok')return y.id;for(const y of A)if(cmpA(v,y).r==='orth')return y.id;return null}
+  for(const y of A){const c=cmp(v,bookT(y),true);if(cmpA(v,y).r==='ok'||c.r==='ok'||(c.r==='part'&&c.f===1))return y.id}for(const y of A)if(cmpA(v,y).r==='orth')return y.id;return null}
 function exHome(){
   const ex=S.mex,su=S.msuj,hist=S.mtest.slice(-6).reverse();
   app.innerHTML=panel(top(null,'Exemples')+`<div class="q"><h2>Tes exemples face aux sujets</h2><p>Enregistre tes exemples (campagnes, faits d'actualité, œuvres…), puis teste-les : un sujet, un exemple, l'idée qu'il sert, les auteurs qui l'éclairent et sa limite.</p></div>
