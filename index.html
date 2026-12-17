@@ -406,9 +406,16 @@ const inMode=x=>mode==='rev'?(S.miss[x.id]||0)>0:mode==='nm'?!mastered(x):mode==
 const TG=[['Sources',[['','Toutes les références'],['c','Bibliographie officielle CELSA'],['t','Bibliographie Cours Tocqueville'],['both','Dans les deux bibliographies'],['cours','Ressources externes'],['opt','Complémentaires facultatives']]],
  ['Priorité',[['p1','Priorité 1'],['p2','Priorité 2'],['p3','Priorité 3']],'Priorité 1 : les ouvrages des bibliographies officielles (CELSA et Cours Tocqueville), à connaître absolument. Priorité 2 : les ressources externes les plus utiles, souvent mobilisées dans les fiches notions et les cours. Priorité 3 : les ressources externes secondaires ou complémentaires, pour enrichir une copie.'],['Notions',Object.entries(N).filter(([k])=>k!=='theories')]];
 const THEMES=()=>TG.flatMap(g=>g[1]);
-const themeName=()=>{const t=(THEMES().find(t=>t[0]===theme)||['','Toutes'])[1];return mode?t+' · '+MODES.find(m=>m[0]===mode)[1].toLowerCase():t};
-function inTheme(x){if(!theme)return true;if(theme==='c')return inC(x);if(theme==='t')return inT(x);if(theme==='both')return both(x);if(theme==='cours')return x.cat==='cours'||x.cat==='perso';if(theme==='opt')return x.cat==='opt';
-  if(theme==='rev')return(S.miss[x.id]||0)>0;if(/^p[123]$/.test(theme))return x.pr===+theme[1];return(x.n||[]).includes(theme)}
+// filtres multiples : dans un même groupe on additionne (OU), entre groupes on croise (ET)
+const TSEL=()=>theme?theme.split(','):[];
+const TORDER=()=>THEMES().map(t=>t[0]).filter(Boolean);
+const setTheme=a=>{const o=TORDER();theme=[...new Set(a)].filter(Boolean).sort((p,q)=>o.indexOf(p)-o.indexOf(q)).join(',')};
+const toggleT=k=>{if(!k){theme='';return}const s=TSEL();setTheme(s.includes(k)?s.filter(z=>z!==k):s.concat(k))};
+const grpOf=k=>TG.findIndex(g=>g[1].some(t=>t[0]===k));
+const oneT=(x,k)=>k==='c'?inC(x):k==='t'?inT(x):k==='both'?both(x):k==='cours'?(x.cat==='cours'||x.cat==='perso'):k==='opt'?x.cat==='opt':/^p[123]$/.test(k)?x.pr===+k[1]:(x.n||[]).includes(k);
+function inTheme(x){const s=TSEL();if(!s.length)return true;const g={};s.forEach(k=>{(g[grpOf(k)]=g[grpOf(k)]||[]).push(k)});return Object.values(g).every(l=>l.some(k=>oneT(x,k)))}
+const themeName=()=>{const s=TSEL();let t='Toutes';if(s.length){const g={};s.forEach(k=>{(g[grpOf(k)]=g[grpOf(k)]||[]).push((THEMES().find(z=>z[0]===k)||[k,k])[1])});t=Object.values(g).map(l=>l.join(' + ')).join(' · ')}
+  return mode?t+' · '+MODES.find(m=>m[0]===mode)[1].toLowerCase():t};
 const POOL=()=>ALL().filter(x=>inTheme(x)&&inMode(x));
 const nfam=p=>new Set(p.map(fam)).size;
 function pick(n,pool){pool=pool||POOL();const out=[],seen=new Set();const w=x=>1+(S.miss[x.id]||0)*2+(4-x.pr)+(mastered(x)?0:1);
@@ -452,13 +459,14 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 // ---------- navigation ----------
 let G=null;const H=[];
 function nav(fn){const t=$('.toast');if(t)t.classList.remove('on');H.push({fn,g:G?structuredClone(G):null,c:combo,t:theme,m:mode});fn();window.scrollTo(0,0)}
+const syncH=()=>{const h=H[H.length-1];if(h){h.t=theme;h.m=mode}};
 function back(){H.pop();const p=H[H.length-1];if(!p){goHome();return}G=p.g?structuredClone(p.g):null;combo=p.c;if(p.t!=null){theme=p.t;mode=p.m}p.fn();window.scrollTo(0,0)}
 function goHome(){H.length=0;G=null;nav(home)}
 function top(p,label){return `<div class="top"><button class="ib" id="back" aria-label="Page précédente">&#8592;</button>${p!=null?`<div class="prog"><i style="width:${p*100}%"></i></div><span class="cnt">${esc(label||'')}</span><span class="combo">série ${combo}</span>`:`<span style="flex:1;font-weight:800">${esc(label||'')}</span>`}</div>`}
 function bindBack(){const b=$('#back');if(b)b.onclick=back}
 const recKey=()=>`L${level}|${theme||'tous'}${mode?'|'+mode:''}`;
 const panel=h=>`<div class="panel">${h}</div>`;
-const chipsHTML=()=>`<div class="cg"><span class="cgl">Fiches à jouer</span><div class="chips">${MODES.map(([k,v])=>`<button class="chip${mode===k?' sel':''}" data-m="${k}">${esc(v)}</button>`).join('')}</div></div>`+TG.map(([g,l,d])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${theme===k?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>${d?`<p class="cgd">${esc(d)}</p>`:''}`).join('');
+const chipsHTML=()=>`<div class="cg"><span class="cgl">Fiches à jouer</span><div class="chips">${MODES.map(([k,v])=>`<button class="chip${mode===k?' sel':''}" data-m="${k}">${esc(v)}</button>`).join('')}</div></div>`+`<p class="cgd" style="margin-top:4px">Tu peux cocher plusieurs filtres : ils s'additionnent dans un même groupe (Priorité 1 + Priorité 2) et se croisent entre groupes (Distance et Priorité 1 ou 2).${theme?' <button id="clr" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">Tout effacer</button>':''}</p>`+TG.map(([g,l,d])=>`<div class="cg"><span class="cgl">${g}</span><div class="chips">${l.map(([k,v])=>`<button class="chip${(k?TSEL().includes(k):!theme)?' sel':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></div>${d?`<p class="cgd">${esc(d)}</p>`:''}`).join('');
 // ---------- accueil ----------
 const LV=[
  {n:1,t:'Reconnaissance',d:"Relie chaque auteur à sa thèse, puis choisis l'auteur d'une thèse parmi 4.",bg:'var(--lime)',ic:'<svg viewBox="0 0 90 90"><circle cx="25" cy="30" r="14" fill="#1f2d66"/><circle cx="65" cy="62" r="14" fill="#1f2d66"/><path d="M33 40 57 54" stroke="#1f2d66" stroke-width="6" stroke-linecap="round"/></svg>'},
@@ -480,8 +488,8 @@ function home(){
   <button class="lc" id="bk" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Révision</span><h3>Banque de fiches</h3><p>Thèse, concepts, exemples analysés, références exactes et ton suivi par compétence.</p></button>
   <button class="lc" id="exm" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Entraînement libre</span><h3>Exemples</h3><p>Entre tes propres exemples, même absents de la banque, et teste-les sur des sujets.</p></button>
   <button class="lc" id="pls" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Méthode</span><h3>Plans types</h3><p>La méthode de la prépa et les plans corrigés : transparence, nostalgie, vitesse, crise.</p></button></div>`;
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;home()});
-  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;home()});
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggleT(b.dataset.t);syncH();home()});{const c=$('#clr');if(c)c.onclick=()=>{theme='';syncH();home()}}
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncH();home()});
   $('#s1').onclick=()=>nav(bank);$('#s2').onclick=()=>{theme='';mode='rev';nav(bank)};$('#s3').onclick=()=>{theme='';mode='ms';nav(bank)};
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{level=+b.dataset.l;combo=0;STARTS()[level-1]()});
   $('#bk').onclick=()=>nav(bank);$('#exm').onclick=()=>nav(exHome);$('#pls').onclick=()=>nav(plans);
@@ -626,8 +634,8 @@ function bank(){
     app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)))};
   draw();
   $('#q').oninput=e=>{fq=e.target.value;draw()};
-  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{theme=b.dataset.t;bank()});
-  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;bank()});
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggleT(b.dataset.t);syncH();bank()});{const c=$('#clr');if(c)c.onclick=()=>{theme='';syncH();bank()}}
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncH();bank()});
   $('#add').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();
     S.added.push(normAdded({id:'m'+Date.now(),a:v('#fa'),k:[v('#fk')],o:v('#fo'),y:v('#fy'),t:v('#ft'),i:[v('#fi')]}));save();toast('Fiche ajoutée');bank()};
 }
