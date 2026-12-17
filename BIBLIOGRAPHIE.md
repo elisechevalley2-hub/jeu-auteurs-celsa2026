@@ -24,7 +24,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage (recueil d'essais)
 - Priorité : 1
-- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables ; Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance ; Fiche notion Suspicion ; Fiche notion La crise ; Dissertation pour le cours n°3 (Watzlawick) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
+- Trouvé dans : Bibliographie officielle CELSA (ouvrages communs) ; Cours Tocqueville, lectures incontournables ; Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance ; Fiche notion Suspicion ; Fiche notion La crise ; Dissertation pour le cours n°3 (Watzlawick) ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies) ; Fiche notion La vitesse
 - Dates : 1957 (1re publication) ; 1970 (éd. Seuil citée par le CELSA et par Cours Tocqueville)
 - CELSA, ouvrages communs : Paris, Seuil, 1970
 - Cours Tocqueville : Paris, Seuil, 1970
@@ -32,6 +32,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 - Application à la communication : Outil de base pour lire une publicité : repérer ce qu'elle fait passer pour naturel (le « bon », le « vrai », le « français ») alors que c'est construit. Utile pour démonter un slogan, une égérie ou un récit de marque.
 - Exemple : Volkswagen vante aux États-Unis un « Clean Diesel » ; en septembre 2015, l'agence américaine de l'environnement révèle un logiciel qui truque les tests antipollution. Le slogan associe deux idées contradictoires et les fait paraître évidentes.
 - Exemple : Patagonia publie « Don't Buy This Jacket » en pleine page du New York Times, le 25 novembre 2011, jour du Black Friday. La marque se donne une image responsable par un discours qui semble refuser la vente.
+- Exemple : En 1955, Citroën présente la DS ; Barthes lui consacre le texte « La nouvelle Citroën » dans Mythologies. La voiture rapide est traitée comme l'équivalent des cathédrales gothiques, un objet consommé dans son image plus que dans son usage ; son nom, « Déesse », la sacralise.
 - Concepts : mythe, naturalisation, système sémiologique second, idéologie
 
 ### Jean Baudrillard, Le Système des objets
@@ -411,11 +412,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 2
-- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance
+- Trouvé dans : Prépa, cours 1 (auteurs cités par le prof) ; Fiche notion Distance ; Fiche notion La vitesse
 - Dates : 2009 (CNRS Éditions)
 - Thèse : Transmettre ne suffit pas : échanger, c'est négocier avec un autre qui ne pense pas comme nous ; l'incommunication est la règle, et la relation une cohabitation à construire.
 - Application à la communication : Pour la communication interculturelle et les campagnes mondiales : transmettre ne suffit pas, il faut négocier avec un public qui ne pense pas comme la marque.
 - Exemple : McDonald's Brésil sépare les deux arches de son logo sur les réseaux sociaux en mars 2020 ; le même mois, Coca-Cola espace les lettres de son nom à Times Square. Les marques jouent sur la distance physique pour signifier le lien.
+- Exemple : Le 11 octobre 2019, de nombreux médias annoncent l'arrestation de Xavier Dupont de Ligonnès à l'aéroport de Glasgow ; le lendemain, on apprend que c'était un autre homme, innocent. Pour aller plus vite que les concurrents, personne n'a vérifié, et une personne réelle en a payé le prix.
 - Concepts : incommunication, altérité, négociation, cohabitation
 
 ### Dominique Wolton, Il faut sauver la communication
@@ -444,11 +446,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 2
-- Trouvé dans : Fiche notion Distance ; Mis en priorité 2 à ta demande
+- Trouvé dans : Fiche notion Distance ; Mis en priorité 2 à ta demande ; Fiche notion La vitesse
 - Dates : 1962 (The Gutenberg Galaxy) ; 1967 (trad. fr.)
 - Thèse : L'imprimerie a façonné un homme visuel, linéaire et individualiste ; les médias électriques retribalisent le monde en « village global ».
 - Application à la communication : Pour penser la mondialisation de l'information : les médias électriques rapprochent le monde en « village global », où un événement devient immédiatement collectif.
 - Exemple : Les 20 et 21 juillet 1969, les premiers pas sur la Lune sont retransmis en direct et suivis dans le monde entier. Un événement devient immédiatement une expérience collective mondiale.
+- Exemple : Le 30 avril 1993, le CERN rend le World Wide Web libre d'accès pour tous, ce qui permet à Internet de se diffuser dans le monde entier. Une information publiée quelque part devient lisible partout, instantanément.
 - Concepts : village global, culture typographique, retribalisation
 
 ### Paul Watzlawick, La Réalité de la réalité
@@ -482,6 +485,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 - Thèse : Ce qui était directement vécu s'éloigne dans une représentation : les images ne sont pas un simple décor mais un rapport social entre des personnes, médiatisé par elles.
 - Application à la communication : Pour l'événementiel et la médiatisation : une marque ou un événement existe par l'image qu'il donne, et celui qui contrôle l'image contrôle en partie le récit.
 - Exemple : Intermarché, janvier 2018 : des pots de Nutella à -70 % provoquent des bousculades filmées et partagées. L'opération promotionnelle devient un spectacle médiatique qui échappe à l'enseigne.
+- Exemple : En 2022, l'application BeReal connaît un succès mondial : une notification à heure aléatoire laisse deux minutes pour publier une photo sans filtre. L'urgence est présentée comme une garantie d'authenticité, mais elle impose une nouvelle mise en scène.
 - Concepts : spectacle, séparation, marchandise, aliénation
 
 ### Pierre Bourdieu, La Distinction. Critique sociale du jugement
@@ -499,11 +503,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : essai
 - Priorité : 2
-- Trouvé dans : Fiche notion Distance ; Fiche notion Image ; Fiche notion Attention
+- Trouvé dans : Fiche notion Distance ; Fiche notion Image ; Fiche notion Attention ; Fiche notion La vitesse
 - Dates : 1935 (rédaction de la 1re version) ; 1936 (1re publication (en français))
 - Thèse : La reproduction technique détruit l'« aura » de l'œuvre, « l'unique apparition d'un lointain, si proche soit-il », mais ouvre une réception de masse, distraite et politique.
 - Application à la communication : Pour le luxe et la rareté : la reproduction de masse fait perdre l'aura, et les marques cherchent à la recréer (pièces uniques, savoir-faire, éditions limitées).
 - Exemple : Le sac Birkin d'Hermès (créé en 1984) n'est pas vendu sur le site de la maison et s'obtient en boutique, après une relation avec un vendeur. La marque reconstruit de la distance et de l'unicité.
+- Exemple : En août 2020, Instagram lance les Reels pour concurrencer TikTok : des vidéos de quelques secondes qu'on fait défiler sans s'arrêter. Les images défilent trop vite pour être contemplées : on les reçoit en passant, distraitement.
 - Concepts : aura, reproductibilité, valeur cultuelle / valeur d'exposition
 - À vérifier : La bibliographie CELSA (parcours Culture, hors Marque) cite l'éd. Payot, Rivages, 2017.
 
@@ -666,7 +671,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 3
-- Trouvé dans : Fiche notion Distance
+- Trouvé dans : Fiche notion Distance ; Fiche notion La vitesse
 - Dates : 1990 (Christian Bourgois)
 - Thèse : La vitesse des télécommunications abolit l'étendue : tout arrive sans que l'on parte, et le corps immobile devient le centre d'un monde rétréci.
 - Application à la communication : Pour le numérique et le télétravail : la vitesse des écrans immobilise les corps, tout vient à nous sans que nous bougions.
@@ -678,11 +683,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 3
-- Trouvé dans : Entraînement plans détaillés (Transparence, Nostalgie, Vitesse)
+- Trouvé dans : Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Fiche notion La vitesse
 - Dates : 1977 (Galilée)
 - Thèse : Le pouvoir appartient à qui va le plus vite : l'histoire des États est celle de la maîtrise du mouvement (« dromologie »).
 - Application à la communication : Pour la vitesse comme pouvoir : livraison express, information en continu, logistique. Celui qui va le plus vite domine.
 - Exemple : Amazon annonce en 2019 le passage de la livraison Prime de deux jours à un jour aux États-Unis. La vitesse devient l'argument central.
+- Exemple : Pendant la guerre froide, la course à l'espace oppose les États-Unis et l'URSS, du lancement de Spoutnik (4 octobre 1957) aux premiers pas sur la Lune (20 et 21 juillet 1969). Arriver le premier, c'est prouver la supériorité de son modèle politique.
 - Concepts : dromologie, vitesse, pouvoir
 
 ### Émile Durkheim, Les Formes élémentaires de la vie religieuse
@@ -778,7 +784,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 2
-- Trouvé dans : Fiche notion Attention ; Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies)
+- Trouvé dans : Fiche notion Attention ; Ta liste de la copie sur Baudrillard / Citton ; Drive partagé de la prépa (notes sur Aïm et Billiet, retranscription Cultural Studies) ; Fiche notion La vitesse
 - Dates : 2014 (Seuil)
 - Thèse : Notre capacité à nous concentrer n'est pas seulement une ressource individuelle à capter : c'est un milieu collectif à préserver, dont dépend ce que nous voyons ensemble.
 - Application à la communication : Pour penser l'attention comme un bien collectif à préserver : une marque peut l'exploiter ou chercher à la respecter.
@@ -812,11 +818,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 2
-- Trouvé dans : Fiche notion Attention ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA
+- Trouvé dans : Fiche notion Attention ; Entraînement plans détaillés (Transparence, Nostalgie, Vitesse) ; Ta liste de la copie sur Baudrillard / Citton ; Sujets d'annales CELSA ; Fiche notion La vitesse
 - Dates : 2005 (1re publication (allemand)) ; 2010 (trad. fr. (La Découverte))
 - Thèse : La modernité se définit par un triple emballement, technique, du changement social et du rythme de vie, qui rend nos rapports au monde « fluides » et finit par nous en aliéner.
 - Application à la communication : Pour la vitesse et la consommation : l'accélération du rythme de vie aliène, et les marques l'alimentent autant qu'elles prétendent nous en libérer.
 - Exemple : Depuis le 1er janvier 2017, le droit à la déconnexion est inscrit dans le Code du travail français. La loi tente de freiner une accélération qui fait déborder le travail sur la vie privée.
+- Exemple : Depuis 2020 environ, Shein met en ligne des milliers de nouveaux modèles chaque jour, d'abord fabriqués en petits lots ; un modèle qui se vend est refabriqué en quelques jours, sinon il disparaît. Le renouvellement permanent crée un besoin de nouveauté : on n'achète plus un vêtement, on suit un flux.
 - Concepts : accélération, aliénation, résonance (ouvrages ultérieurs)
 - À vérifier : Sujet d'annales (2012 selon tes notes, sujet du 19/12 en prépa).
 
@@ -1172,11 +1179,12 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : essai
 - Priorité : 2
-- Trouvé dans : Fiche notion La crise
+- Trouvé dans : Fiche notion La crise ; Fiche notion La vitesse
 - Dates : 2012 (Seuil)
 - Thèse : Le moment de rupture n'est plus l'instant où l'on tranche : il est devenu un état permanent, signe que nous ne savons plus vers quel avenir nous allons.
 - Application à la communication : Pour la banalisation du mot crise : devenue permanente, elle ne permet plus de décider. Utile en ouverture ou en conclusion.
 - Exemple : En 2022, le dictionnaire britannique Collins choisit « permacrisis » (crise permanente) comme mot de l'année. La crise n'est plus un moment, mais un état qui dure.
+- Exemple : Le 28 octobre 2019, Netflix confirme tester la lecture accélérée (x1,25 et x1,5) ; Judd Apatow, Aaron Paul et Brad Bird protestent. La fonction est lancée sur Android fin juillet 2020. On peut voir plus de contenus dans la même soirée, mais la durée voulue par l'auteur disparaît.
 - Concepts : crise permanente, expérience du temps
 
 ### Ulrich Beck, La Société du risque. Sur la voie d'une autre modernité
