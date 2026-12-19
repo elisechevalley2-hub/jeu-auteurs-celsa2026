@@ -292,7 +292,7 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 - Exemple : Le 30 novembre 2022, OpenAI met en ligne ChatGPT, présenté comme une IA capable de répondre à tout. La machine produit un texte, mais c'est l'humain qui doit l'interpréter et vérifier son sens.
 - Concepts : information, écrits d'écran, interprétation
 
-## Ressources externes (90)
+## Ressources externes (91)
 
 ### Roland Barthes, Rhétorique de l'image
 
@@ -446,13 +446,25 @@ Priorité 1 : ouvrages des bibliographies officielles. Priorité 2 : ressources 
 
 - Type : ouvrage
 - Priorité : 2
-- Trouvé dans : Fiche notion Distance ; Mis en priorité 2 à ta demande ; Fiche notion La vitesse
+- Trouvé dans : Fiche notion Distance ; Ajouté ou mis en priorité 2 à ta demande ; Fiche notion La vitesse
 - Dates : 1962 (The Gutenberg Galaxy) ; 1967 (trad. fr.)
 - Thèse : L'imprimerie a façonné un homme visuel, linéaire et individualiste ; les médias électriques retribalisent le monde en « village global ».
 - Application à la communication : Pour penser la mondialisation de l'information : les médias électriques rapprochent le monde en « village global », où un événement devient immédiatement collectif.
 - Exemple : Les 20 et 21 juillet 1969, les premiers pas sur la Lune sont retransmis en direct et suivis dans le monde entier. Un événement devient immédiatement une expérience collective mondiale.
 - Exemple : Le 30 avril 1993, le CERN rend le World Wide Web libre d'accès pour tous, ce qui permet à Internet de se diffuser dans le monde entier. Une information publiée quelque part devient lisible partout, instantanément.
 - Concepts : village global, culture typographique, retribalisation
+
+### Marshall McLuhan et Quentin Fiore, War and Peace in the Global Village
+
+- Type : ouvrage
+- Priorité : 2
+- Trouvé dans : Ajouté ou mis en priorité 2 à ta demande
+- Dates : 1968 (1re publication (États-Unis)) ; 1970 (trad. fr.)
+- Thèse : Les technologies électriques rendent tous les habitants de la planète voisins et impliqués dans tout ce qui arrive ; cette proximité ne crée pas l'harmonie, elle multiplie les chocs et les quêtes d'identité.
+- Application à la communication : Pour penser la mondialisation de l'information et des marques : tout le monde voit tout, tout de suite. Une campagne pensée pour un pays est vue partout, et une maladresse locale devient une crise mondiale.
+- Exemple : Le 11 septembre 2001, les attentats de New York sont suivis en direct à la télévision dans le monde entier. Un événement local devient immédiatement l'affaire de toute la planète, et il nourrit des conflits plutôt qu'une communauté apaisée.
+- Concepts : village global, implication, retribalisation, technologie électrique
+- À vérifier : Le titre de la traduction française (Guerre et paix dans le village planétaire, 1970) est à vérifier. L'expression « village global » apparaît déjà dans La Galaxie Gutenberg (1962).
 
 ### Paul Watzlawick, La Réalité de la réalité
 
