@@ -488,7 +488,7 @@ function home(){
   ${ok?'':`<p style="color:var(--ko);font-weight:600;font-size:14px">${mode==='rev'&&!pool.length?'Aucune fiche à revoir pour l\'instant : joue d\'abord une partie.':'Pas assez de fiches dans ce filtre pour jouer aux niveaux 1 à 3.'}</p>`}
   <div class="lab">Niveau</div>
   <div class="lv">${LV.map(x=>{const k=`L${x.n}|${theme||'tous'}${mode?'|'+mode:''}`,r=S.rec[k];const dis=x.n<=3&&!ok;return `<button class="lc" data-l="${x.n}" style="background:${x.bg}"${dis?' disabled':''}><span class="num">Niveau ${x.n}</span><h3>${x.t}</h3><p>${x.d}</p><span class="rec">${r!=null?`Record « ${esc(themeName())} » : ${fmt(r)}/20`:'Jamais joué avec ce filtre'}</span>${x.ic}</button>`}).join('')}
-  <button class="lc" id="bk" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Révision</span><h3>Banque de fiches</h3><p>Les fiches par ouvrage et les pages auteurs : pensée, idées clés, confrontations.</p></button>
+  <button class="lc" id="bk" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Révision</span><h3>Banque</h3><p>Les fiches par ouvrage, les pages auteurs et la banque d'exemples (pubs et actualité).</p></button>
   <button class="lc" id="exm" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Entraînement libre</span><h3>Exemples</h3><p>Entre tes propres exemples, même absents de la banque, et teste-les sur des sujets.</p></button>
   <button class="lc" id="pls" style="background:var(--card);border:2px solid var(--hair)"><span class="num">Méthode</span><h3>Plans types</h3><p>La méthode de la prépa et les plans corrigés : transparence, nostalgie, vitesse, crise.</p></button></div>`;
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggleT(b.dataset.t);syncH();home()});{const c=$('#clr');if(c)c.onclick=()=>{theme='';syncH();home()}}
@@ -622,10 +622,11 @@ function conf(done){
 let fq='';
 function bank(){
   const pool=POOL();
-  app.innerHTML=`<div class="panel" style="max-width:1000px">${top(null,bview==='a'?'Banque des auteurs':'Banque de fiches')}
-  <div class="chips" style="margin-bottom:12px"><button class="chip${bview==='a'?'':' sel'}" id="bvf">Fiches par ouvrage</button><button class="chip${bview==='a'?' sel':''}" id="bva">Auteurs : pensée, idées, confrontations</button></div>
-  <input class="search" id="q" placeholder="${bview==='a'?'Chercher un auteur, une idée, un concept…':'Chercher un auteur, un ouvrage, un concept, une campagne…'}" value="${esc(fq)}">${chipsHTML()}
-  <p style="color:var(--soft);font-size:14px;margin:10px 0 0">${bview==='a'?authorsIn(pool).length+' auteurs · une page par auteur, avec des boutons vers chacun de ses ouvrages':pool.length+' fiches · pastilles'} : reconnaissance, titre, date, thèse, application, distinction</p>
+  const BT={f:'Banque de fiches',a:'Banque des auteurs',e:'Banque d\'exemples'};
+  app.innerHTML=`<div class="panel" style="max-width:1000px">${top(null,BT[bview])}
+  <div class="chips" style="margin-bottom:12px;flex-wrap:wrap"><button class="chip${bview==='f'?' sel':''}" id="bvf">Fiches par ouvrage</button><button class="chip${bview==='a'?' sel':''}" id="bva">Auteurs</button><button class="chip${bview==='e'?' sel':''}" id="bve">Exemples : pubs et actualité</button></div>
+  <input class="search" id="q" placeholder="${bview==='a'?'Chercher un auteur, une idée, un concept…':bview==='e'?'Chercher une marque, un événement, une année, un auteur…':'Chercher un auteur, un ouvrage, un concept, une campagne…'}" value="${esc(fq)}">${chipsHTML()}
+  <p style="color:var(--soft);font-size:14px;margin:10px 0 0">${bview==='a'?authorsIn(pool).length+' auteurs · une page par auteur, avec des boutons vers chacun de ses ouvrages':bview==='e'?exIn(pool).length+' exemples liés à tes filtres · du plus récent au plus ancien':pool.length+' fiches · pastilles : reconnaissance, titre, date, thèse, application, distinction'}</p>
   <div class="cards" id="list"></div>
   <details style="margin-top:22px"><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Ajouter une ressource externe</summary>
   <form id="add"><div class="two"><label class="fld">Auteur<input id="fa" required></label><label class="fld">Nom à deviner<input id="fk" required placeholder="ex. Goffman"></label></div>
@@ -633,7 +634,12 @@ function bank(){
   <label class="fld">Thèse en une phrase<input id="ft" required></label><label class="fld">Exemple réel (facultatif)<input id="fi"></label>
   <button class="pill" type="submit">Ajouter</button></form></details></div>`;
   bindBack();
-  $('#bvf').onclick=()=>{bview='f';syncH();bank()};$('#bva').onclick=()=>{bview='a';syncH();bank()};
+  $('#bvf').onclick=()=>{bview='f';syncH();bank()};$('#bva').onclick=()=>{bview='a';syncH();bank()};$('#bve').onclick=()=>{bview='e';syncH();bank()};
+  const bindF=()=>{app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggleT(b.dataset.t);syncH();bank()});app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;syncH();bank()});{const c=$('#clr');if(c)c.onclick=()=>{theme='';syncH();bank()}}};
+  if(bview==='e'){const drawE=()=>{const q=deacc(fq.toLowerCase());const l=exIn(POOL()).filter(x=>!q||deacc([x.f,x.lim||'',x.l.map(k=>{const y=byId(k.fid);return y?y.a+' '+y.o+' '+(k.an||''):''}).join(' ')].join(' ').toLowerCase()).includes(q));
+      $('#list').innerHTML=l.length?l.map(x=>`<button class="card2" data-ex="${x.id}"><span class="av" style="background:${x.mine?'var(--peach)':x.cas?'var(--vio)':'var(--sky)'};font-size:13px">${x.y||'?'}</span><small style="color:var(--ink);font-size:14px;line-height:1.4">${esc(x.f.length>170?x.f.slice(0,168)+'…':x.f)}</small><small>${x.mine?'Ton exemple':x.cas?'Cas du niveau 4 · ':''}${x.l.length?x.l.map(k=>byId(k.fid)).filter(Boolean).map(y=>esc(y.k[0])).join(', '):''}</small></button>`).join(''):'<p style="color:var(--soft)">Aucun exemple.</p>';
+      app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>nav(()=>exPage(b.dataset.ex)))};
+    drawE();$('#q').oninput=ev=>{fq=ev.target.value;drawE()};const ad=app.querySelector('details');if(ad)ad.remove();bindF();return}
   if(bview==='a'){const drawA=()=>{const q=deacc(fq.toLowerCase());const l=authorsIn(POOL()).filter(a=>!q||deacc([a.n,a.q,a.p,a.i.join(' '),a.f.map(id=>{const x=byId(id);return x?x.o+' '+(x.cs||[]).join(' '):''}).join(' ')].join(' ').toLowerCase()).includes(q));
       $('#list').innerHTML=l.length?l.map(a=>{const fs=a.f.map(byId).filter(Boolean);const best=Math.min(...fs.map(x=>x.pr));return `<button class="card2" data-au="${a.id}">${av(fs[0])}<b>${esc(a.n)}</b><small style="color:var(--ink)">${esc(a.q)}</small><small>${fs.length} ouvrage${fs.length>1?'s':''} · meilleure priorité : ${best}</small></button>`}).join(''):'<p style="color:var(--soft)">Aucun auteur.</p>';
       app.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>nav(()=>author(b.dataset.au)))};
@@ -780,6 +786,39 @@ function author(id){const a=AUTH.find(z=>z.id===id)||authorsIn(ALL()).find(z=>z.
   bindBack();
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)));
   app.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>nav(()=>author(b.dataset.au)));
+}
+
+// ---------- BANQUE D'EXEMPLES ----------
+const yOf=s=>{const m=String(s).match(/\b(1[89]\d\d|20\d\d)\b/);return m?+m[1]:null};
+function EXB(){const m=new Map();
+  CASES.forEach(c=>m.set('c_'+c.id,{id:'c_'+c.id,f:c.f,y:yOf(c.f),lim:c.lim,cas:true,l:c.ok.map(([a,w])=>({fid:a,an:w}))}));
+  ALL().forEach(x=>(x.ex||[]).forEach((e,i)=>{const k='e_'+deacc(e.f.toLowerCase()).replace(/[^a-z0-9]/g,'').slice(0,60);const o=m.get(k)||{id:k,f:e.f,y:yOf(e.f),lim:e.lim,l:[]};o.l.push({fid:x.id,an:e.an,mob:e.mob});m.set(k,o)}));
+  // fusionner les doublons (même événement décrit dans plusieurs fiches)
+  const KEYS=['bereal','shein','metoo','quiet luxury','couronnement','everlane','dream crazy','cambridge analytica','rana plaza','tylenol','balenciaga','dieselgate','clean diesel','lactalis','nutella','birkin','don\'t buy this jacket','dupont de ligonnes','moldy whopper','fyre','live for now','coolest monkey','real beauty','be a follower','novig','great jeans','torches of freedom','panzani'];
+  const STOPW=new Set('le,la,les,en,un,une,pour,dans,depuis,pendant,apres,avec,fin,elle,il,on,au,aux,des,du,sur,lors,pas,ce,cette,ses,son,sa,leur,the,de,et,etats,unis,france,paris,premier,premiere'.split(','));
+  const sig=s=>new Set((String(s).split(/[^A-Za-zÀ-ÿ0-9]+/).filter(w=>w.length>=3&&/^[A-ZÀ-Ý]/.test(w))).map(w=>deacc(w.toLowerCase())).filter(w=>!STOPW.has(w)));
+  const arr=[...m.values()];const out=[];
+  arr.forEach(x=>{x._s=sig(x.f);const kx=KEYS.filter(k=>deacc(x.f.toLowerCase()).includes(k));const t=out.find(o=>{if(kx.some(k=>deacc(o.f.toLowerCase()).includes(k)))return true;let c=0;x._s.forEach(w=>{if(o._s.has(w))c++});return (c>=2&&o.y&&o.y===x.y)||c>=3});
+    if(!t){out.push(x);return}
+    x.l.forEach(k=>{if(!t.l.some(z=>z.fid===k.fid))t.l.push(k)});if(x.cas&&!t.cas){t.id=x.id;t.f=x.f;t.cas=true}else if(!t.cas&&x.f.length>t.f.length)t.f=x.f;if(!t.lim&&x.lim)t.lim=x.lim;x._s.forEach(w=>t._s.add(w))});
+  m.clear();out.forEach(x=>m.set(x.id,x));
+  (S.mex||[]).forEach(e=>m.set('m_'+e.id,{id:'m_'+e.id,f:e.t+(e.f?' : '+e.f:''),y:+e.y||yOf(e.t+' '+e.f),mine:true,l:[],eid:e.id}));
+  return [...m.values()]}
+function exIn(pool){const ids=new Set(pool.map(x=>x.id)),all=!theme&&!mode;return EXB().filter(x=>x.mine?all:x.l.some(k=>ids.has(k.fid))).sort((a,b)=>(b.y||0)-(a.y||0))}
+function exPage(id){const x=EXB().find(z=>z.id===id);if(!x){back();return}
+  const fs=x.l.map(k=>({k,y:byId(k.fid)})).filter(z=>z.y);
+  const nn=[...new Set(fs.flatMap(z=>(z.y.n||[]).filter(k=>N[k]&&k!=='theories')))].map(k=>N[k]);
+  app.innerHTML=`<div class="panel">${top(null,'Exemple')}
+  <div class="q"><h2>${x.y||'Date à préciser'}</h2><p>${x.mine?'Ton exemple':x.cas?'Cas multi-auteurs du niveau 4':'Exemple tiré des fiches'}</p></div>
+  ${nn.length?`<div class="chips" style="flex-wrap:wrap;margin:0 0 12px">${nn.map(n=>`<span class="chip" style="cursor:default">${esc(n)}</span>`).join('')}</div>`:''}
+  <div class="box" style="background:var(--lime)"><b>Le fait</b><p>${esc(x.f)}</p></div>
+  ${fs.length?`<div class="lab">Auteurs pour l'analyser</div>${fs.map(({k,y})=>`<div class="box" style="background:var(--sky)"><b>${esc(y.a)}, ${esc(y.o)} (${esc(d1(y))})</b>${k.an?`<p>${esc(k.an)}</p>`:''}${k.mob?`<p><i>Ce que l'auteur éclaire :</i> ${esc(k.mob)}</p>`:''}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pill" data-f="${y.id}" style="min-height:40px;font-size:14px;padding:0 16px">Voir la fiche</button>${authOf(y.id)?`<button class="pill ghost" data-au="${authOf(y.id).id}" style="min-height:40px;font-size:14px;padding:0 16px">Page auteur</button>`:''}</div></div>`).join('')}`:'<p style="color:var(--soft)">Aucun auteur lié pour l\'instant : teste-le pour en trouver.</p>'}
+  ${x.lim?`<div class="box" style="background:var(--pink)"><b>Limite</b><p>${esc(x.lim)}</p></div>`:''}
+  <div class="foot"><button class="pill" id="tst">Tester cet exemple sur un sujet</button></div></div>`;
+  bindBack();
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)));
+  app.querySelectorAll('[data-au]').forEach(b=>b.onclick=()=>nav(()=>author(b.dataset.au)));
+  $('#tst').onclick=()=>{const s=fs.length&&fs[0].y.n&&fs[0].y.n.find(k=>k!=='theories'&&N[k]);G={sid:s?'n_'+s:shuf(allSuj())[0].id,eid:x.eid||'',free:x.eid?'':x.f,keep:false,txt:'',au:[],lim:''};nav(exTest)};
 }
 function fiche(id){
   const x=byId(id);if(!x){back();return}
