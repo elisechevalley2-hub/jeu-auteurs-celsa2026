@@ -707,21 +707,21 @@ function exTest(){
   const add=()=>{keep();const v=$('#ai').value.trim();if(!v)return;const id=findAuthor(v);if(G.au.length<3&&!G.au.some(a=>id?a.id===id:a.v===v))G.au.push(id?{id}:{v});exTest()};
   $('#aa').onclick=add;$('#ai').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}};
   app.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{keep();G.au.splice(+b.dataset.ra,1);exTest()});
-  $('#val').onclick=()=>{keep();if(!G.eid&&!G.free.trim()){toast('Choisis ou tape un exemple');return}if(!G.txt.trim()){toast('Écris l\'idée que sert l\'exemple');return}
+  $('#val').onclick=()=>{keep();{const v=$('#ai').value.trim();if(v&&G.au.length<3){const id=findAuthor(v);if(!G.au.some(a=>id?a.id===id:a.v===v))G.au.push(id?{id}:{v})}}if(!G.eid&&!G.free.trim()){toast('Choisis ou tape un exemple');return}if(!G.txt.trim()){toast('Écris l\'idée que sert l\'exemple');return}
     if(!G.eid&&G.keep){const e={id:'e'+Date.now(),t:shortT(G.free.trim()),y:String(yOf(G.free)||''),f:G.free.trim()};S.mex.push(e);G.eid=e.id;save()}G.chk=[0,0,0,0];G.saved=false;G.prop=null;G.added=false;G.tk='t'+Date.now();{const h=H[H.length-1];if(h)h.g=structuredClone(G)}nav(exFeed)};
 }
 
 // ---------- proposer d'ajouter un exemple réussi à la banque ----------
-const cap=t=>{t=String(t||'').trim().replace(/^(il faut |cela permet de |ça permet de )?(d[ée]montrer|montrer|prouver|expliquer)\s+(que|qu')\s*/i,'').replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/ ?([:;!?])(?=\S|$)/g,' $1').replace(/\s+([:;!?])/g,' $1');if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return /[.!?…»"]$/.test(t)?t:t+'.'};
+const cap=t=>{t=String(t||'').trim().replace(/^(limite|analyse|id[ée]e|fait)\s*:\s*/i,'').replace(/^(il faut |cela permet de |ça permet de )?(d[ée]montrer|montrer|prouver|expliquer)\s+(que|qu')\s*/i,'').replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/ ?([:;!?])(?=\S|$)/g,' $1').replace(/\s+([:;!?])/g,' $1');if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return /[.!?…»"]$/.test(t)?t:t+'.'};
 const shortT=f=>{const a=String(f).split(/[,:;(]/)[0].trim();return a.length>4&&a.length<70?a:String(f).slice(0,60).trim()};
 function propBox(et,s,ids){const e0=S.mex.find(x=>x.id===G.eid)||{};const P=G.prop=G.prop||{t:e0.t||shortT(et),y:e0.y||(yOf(et)||''),f:cap(e0.f||et),an:cap(G.txt),lim:cap(G.lim)};
   return `<div class="box" style="background:var(--lime);border:2px solid var(--navy)"><b>Bonne idée : l'ajouter à ta banque d'exemples ?</b>
-  <p style="font-size:14px">Ton auto-évaluation est d'au moins 3/4 et tu as relié l'exemple à un auteur de la banque. J'ai remis ton texte au propre (majuscules, ponctuation, structure) : relis et corrige avant d'ajouter. Pour une vraie reformulation, utilise « Faire reformuler par Claude », puis colle le résultat dans les champs.</p>
+  <p style="font-size:14px">Ton auto-évaluation est d'au moins 3/4.${ids.length?'':' Pense à ajouter un auteur au-dessus : sans auteur, l\'exemple ne ressortira pas avec les filtres de la banque.'} J'ai remis ton texte au propre (majuscules, ponctuation, structure) : relis et corrige avant d'ajouter. Pour une vraie reformulation, utilise « Faire reformuler par Claude », puis colle le résultat dans les champs.</p>
   <div class="two"><label class="fld">Nom court de l'exemple<input id="pt" value="${esc(P.t)}"></label><label class="fld">Année<input id="py" inputmode="numeric" value="${esc(String(P.y||''))}"></label></div>
   <label class="fld">Le fait<textarea id="pf" class="ta" rows="2">${esc(P.f)}</textarea></label>
   <label class="fld">Analyse (l'idée que l'exemple sert)<textarea id="pn" class="ta" rows="3">${esc(P.an)}</textarea></label>
   <label class="fld">Limite<textarea id="pl" class="ta" rows="2">${esc(P.lim)}</textarea></label>
-  <p style="font-size:14px;margin:0 0 10px">Auteurs liés : ${ids.map(i=>esc(byId(i).a)).join(', ')} · Sujet : ${esc(s.t.length>80?s.t.slice(0,78)+'…':s.t)}</p>
+  <p style="font-size:14px;margin:0 0 10px">Auteurs liés : ${ids.length?ids.map(i=>esc(byId(i).a)).join(', '):'aucun'} · Sujet : ${esc(s.t.length>80?s.t.slice(0,78)+'…':s.t)}</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="pa"${G.added?' disabled':''}>${G.added?'Ajouté à ta banque':'Ajouter à ma banque d\'exemples'}</button><button class="pill ghost" id="pc">Faire reformuler par Claude</button></div></div>`}
 function bindProp(et,s,ids){const rd=()=>{G.prop={t:$('#pt').value,y:$('#py').value,f:$('#pf').value,an:$('#pn').value,lim:$('#pl').value}};
   ['#pt','#py','#pf','#pn','#pl'].forEach(q=>$(q).oninput=rd);
@@ -739,17 +739,18 @@ function exFeed(){
   const ids=G.au.filter(a=>a.id).map(a=>a.id),free=G.au.filter(a=>!a.id).map(a=>a.v);
   const near=s.n?ALL().filter(x=>(x.n||[]).includes(s.n)&&!ids.includes(x.id)).sort((a,b)=>a.pr-b.pr).slice(0,6):[];
   const cited=s.au.map(byId).filter(Boolean);
-  const good=scN>=3&&G.au.some(a=>a.id)&&G.txt.trim().length>=40;
+  const good=scN>=3&&G.txt.trim().length>=40;
   const CR=["L'exemple est précis : qui, quoi, quand.","Ma phrase dit une idée sur le sujet, elle ne décrit pas seulement l'exemple.","Chaque auteur choisi éclaire vraiment l'exemple (vérifie sa thèse ci-dessous).","J'ai donné une limite ou un contre-exemple."];
   app.innerHTML=panel(top(1,'Exemples · retour')+`<div class="case"><span class="tag">${esc(s.src)}</span><p>${esc(s.t)}</p></div>
-  <div class="lab">Ta réponse</div><div class="box" style="background:var(--lime)"><b>${esc(et)}</b><p>${esc(G.txt)}</p>${G.lim.trim()?`<p><i>Limite : ${esc(G.lim)}</i></p>`:''}</div>
+  <div class="lab">Ta réponse</div><div class="box" style="background:var(--lime)"><b>${esc(et)}</b><p>${esc(G.txt)}</p>${G.lim.trim()?`<p><i>Limite : ${esc(G.lim.trim().replace(/^limite\s*:\s*/i,''))}</i></p>`:''}</div>
   <div class="lab">Les auteurs que tu as choisis</div>
   ${ids.length||free.length?`<div class="opts">${ids.map(byId).map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span> (${esc(d1(x))})${s.n&&(x.n||[]).includes(s.n)?' · déjà rangé dans cette notion':''}</small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}${free.map(v=>`<div class="opt" style="cursor:default"><span><b>${esc(v)}</b><small>Pas dans la banque : vérifie l'orthographe ou ajoute la fiche.</small></span></div>`).join('')}</div>
-  <p style="font-size:14px;color:var(--soft)">Relis chaque thèse : ton exemple l'illustre-t-il vraiment, ou seulement le thème ?</p>`:'<p style="color:var(--ko);font-weight:600">Aucun auteur : au CELSA, un exemple sans référence reste une illustration.</p>'}
+  <p style="font-size:14px;color:var(--soft)">Relis chaque thèse : ton exemple l'illustre-t-il vraiment, ou seulement le thème ?</p>`:'<p style="color:var(--ko);font-weight:600">Aucun auteur : au CELSA, un exemple sans référence reste une illustration. Ajoute-en un ici :</p>'}
+  ${G.au.length<3&&!G.saved?`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><input id="fai" list="dlf" autocomplete="off" class="search" style="flex:1;min-width:220px;margin:0" placeholder="Ajouter un auteur (nom ou ouvrage)"><datalist id="dlf">${ALL().map(x=>`<option value="${esc(exLabel(x))}">`).join('')}</datalist><button class="pill ghost" id="faa" style="min-height:44px">Ajouter l'auteur</button></div>`:''}
   ${cited.length?`<div class="lab">Auteur du texte donné avec le sujet</div><div class="opts">${cited.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small>${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
   ${near.length?`<div class="lab">Autres pistes rangées dans la notion « ${esc(N[s.n])} »</div><div class="opts">${near.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span></small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
   <div class="lab">Auto-évaluation</div><div class="opts">${CR.map((c,i)=>`<button class="opt${G.chk[i]?' ok':''}" data-c="${i}"><span class="bx">${G.chk[i]?'&#10003;':''}</span><span>${esc(c)}</span></button>`).join('')}</div>
-  ${good?propBox(et,s,ids):`<div class="box" style="background:var(--card);border:2px dashed var(--hair)"><b>Ajouter cet exemple à ta banque</b><p style="font-size:14px">Pour pouvoir l'ajouter, il manque : ${[scN<3?'cocher au moins 3 critères ci-dessus':'',G.au.some(a=>a.id)?'':'relier au moins un auteur de la banque (reviens en arrière et utilise « Ajouter » sous « Auteurs qui l\'éclairent »)',G.txt.trim().length>=40?'':'une idée d\'au moins une phrase'].filter(Boolean).join(' ; ')}.</p></div>`}
+  ${good?propBox(et,s,ids):`<div class="box" style="background:var(--card);border:2px dashed var(--hair)"><b>Ajouter cet exemple à ta banque</b><p style="font-size:14px">Pour pouvoir l'ajouter, il manque : ${[scN<3?'cocher au moins 3 des 4 critères d\'auto-évaluation juste au-dessus':'',G.txt.trim().length>=40?'':'une idée d\'au moins une phrase'].filter(Boolean).join(' ; ')}.</p></div>`}
   <div class="foot"><button class="pill" id="sv"${G.saved?' disabled':''}>${G.saved?'Enregistré':`Enregistrer (${G.chk.reduce((a,b)=>a+b,0)}/4)`}</button><button class="pill ghost" id="ag">Nouveau test</button><button class="pill ghost" id="eh">Mes exemples</button></div>`);
   bindBack();
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(G.saved)return;G.chk[+b.dataset.c]^=1;exFeed()});
@@ -759,6 +760,7 @@ function exFeed(){
   $('#ag').onclick=()=>{G={sid:shuf(allSuj().filter(x=>x.id!==s.id))[0].id,eid:'',free:'',keep:true,txt:'',au:[],lim:''};nav(exTest)};
   $('#eh').onclick=()=>nav(exHome);
   if(good&&$('#pa'))bindProp(et,s,ids);
+  {const f=$('#faa');if(f){const go=()=>{const v=$('#fai').value.trim();if(!v)return;const id=findAuthor(v);if(!G.au.some(a=>id?a.id===id:a.v===v))G.au.push(id?{id}:{v});const h=H[H.length-2];if(h&&h.g)h.g.au=G.au.slice();exFeed()};f.onclick=go;$('#fai').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();go()}}}}
 }
 
 // ---------- PLANS TYPES ----------
