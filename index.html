@@ -708,28 +708,73 @@ function exTest(){
   $('#aa').onclick=add;$('#ai').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}};
   app.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{keep();G.au.splice(+b.dataset.ra,1);exTest()});
   $('#val').onclick=()=>{keep();{const v=$('#ai').value.trim();if(v&&G.au.length<3){const id=findAuthor(v);if(!G.au.some(a=>id?a.id===id:a.v===v))G.au.push(id?{id}:{v})}}if(!G.eid&&!G.free.trim()){toast('Choisis ou tape un exemple');return}if(!G.txt.trim()){toast('Écris l\'idée que sert l\'exemple');return}
-    if(!G.eid&&G.keep){const e={id:'e'+Date.now(),t:shortT(G.free.trim()),y:String(yOf(G.free)||''),f:G.free.trim()};S.mex.push(e);G.eid=e.id;save()}G.chk=[0,0,0,0];G.saved=false;G.prop=null;G.added=false;G.tk='t'+Date.now();{const h=H[H.length-1];if(h)h.g=structuredClone(G)}nav(exFeed)};
+    if(!G.eid&&G.keep){const e={id:'e'+Date.now(),t:shortT(G.free.trim()),y:String(yOf(G.free)||''),f:G.free.trim()};S.mex.push(e);G.eid=e.id;save()}G.chk=[0,0,0,0];G.saved=false;G.prop=null;G.added=false;G.ev=null;G.evErr='';G.sugOpen=false;G.tk='t'+Date.now();{const h=H[H.length-1];if(h)h.g=structuredClone(G)}nav(exFeed)};
 }
 
+
+// ---------- évaluation par Claude + suggestions d'auteurs ----------
+const HASCL=()=>!!(window.claude&&window.claude.use);
+const STOPF=new Set('dans,pour,avec,entre,cette,comme,leurs,elles,mais,plus,tout,tous,sont,etre,fait,faire,marque,marques,leur,ainsi,donc,celui,celle,parce,quand'.split(','));
+const kws=t=>[...new Set(deacc(String(t).toLowerCase()).split(/[^a-z0-9]+/).filter(w=>w.length>=5&&!STOPF.has(w)).map(w=>w.slice(0,6)))];
+function suggest(s,et,ids,n){const u=new Set(kws(et+' '+G.txt+' '+G.lim+' '+s.t));
+  return ALL().filter(x=>!ids.includes(x.id)).map(x=>{const k=kws([x.t,(x.cs||[]).join(' '),x.app||'',x.dom||'',(x.ex||[]).map(e=>e.an+' '+e.mob).join(' ')].join(' '));let sc=k.filter(w=>u.has(w)).length;if(s.n&&(x.n||[]).includes(s.n))sc+=2;sc+=(3-x.pr)*.3;return{x,sc}}).filter(z=>z.sc>1).sort((a,b)=>b.sc-a.sc).slice(0,n||5).map(z=>z.x)}
+function sugBox(s,et,ids){if(!G.sugOpen)return `<button class="pill ghost" id="sugb" style="margin:0 0 12px">Je ne trouve pas d'auteur : propose-m'en</button>`;
+  const l=(G.ev&&G.ev.auteurs||[]).map(a=>byId(a.id)).filter(x=>x&&!ids.includes(x.id));const k=suggest(s,et,ids,5).filter(x=>!l.includes(x));
+  return `<div class="box" style="background:var(--sky)"><b>Auteurs qui pourraient éclairer ton exemple</b><p style="font-size:13px">${G.ev?'Les premiers viennent de l\'évaluation de Claude ; les autres':'Ces pistes'} sont trouvées par les mots communs entre ton texte et les fiches : vérifie toujours la thèse avant de les utiliser.</p><div class="opts">${l.concat(k).slice(0,6).map(x=>`<div class="opt" style="cursor:default"><span style="flex:1"><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span></small><small style="color:var(--ink)">${esc(x.t)}</small></span><span style="display:flex;gap:6px;flex-direction:column"><button class="pill" data-sa="${x.id}" style="min-height:36px;font-size:13px;padding:0 12px">Ajouter</button><button class="pill ghost" data-f="${x.id}" style="min-height:36px;font-size:13px;padding:0 12px">Fiche</button></span></div>`).join('')||'<p>Aucune piste : essaie de préciser ton idée.</p>'}</div></div>`}
+function evBox(s,et,ids){const v=G.ev;
+  if(G.evBusy)return `<div class="box" style="background:var(--vio)"><b>Claude évalue ton exemple…</b><p id="evlive" style="font-size:14px">Quelques secondes.</p></div>`;
+  if(v)return `<div class="box" style="background:var(--vio)"><b>Évaluation de Claude : ${esc(String(v.note))}/20 · ${esc(v.verdict||'')}</b>
+    ${v.forts&&v.forts.length?`<p style="margin-bottom:2px"><i>Points forts</i></p><ul class="ul">${v.forts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    ${v.faibles&&v.faibles.length?`<p style="margin-bottom:2px"><i>À améliorer</i></p><ul class="ul">${v.faibles.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    ${v.auteurs&&v.auteurs.length?`<p style="margin-bottom:2px"><i>Auteurs conseillés</i></p><ul class="ul">${v.auteurs.map(a=>{const x=byId(a.id);return x?`<li><b>${esc(x.a)}, ${esc(x.o)}</b> : ${esc(a.pourquoi||'')} ${ids.includes(x.id)?'(déjà choisi)':`<button data-sa="${x.id}" style="border:0;background:none;padding:0;font:inherit;font-weight:700;color:inherit;text-decoration:underline;min-height:0">ajouter</button>`}</li>`:''}).join('')}</ul>`:''}
+    ${v.doutes&&v.doutes.length?`<p style="margin-bottom:2px"><i>À vérifier</i></p><ul class="ul">${v.doutes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+    <button class="pill ghost" id="evr" style="margin-top:8px;min-height:40px;font-size:14px">Réévaluer</button></div>`;
+  return `<div class="box" style="background:var(--vio)"><b>Évaluation</b><p style="font-size:14px">${HASCL()?'Claude lit ton exemple, ton idée, tes auteurs et ta limite, met une note indicative sur 20, propose des auteurs de la banque et une reformulation.':'Dans cette version du jeu, l\'évaluation s\'ouvre dans Claude : la demande est prête (sujet, exemple, idée, auteurs, limite et la liste des fiches à proposer). Colle ensuite la reformulation dans l\'encadré d\'ajout plus bas.'}</p><button class="pill" id="evb" style="min-height:44px">Faire évaluer par Claude</button>${G.evErr?`<p style="color:var(--ko);font-size:14px">${esc(G.evErr)}</p>`:''}</div>`}
+function evPrompt(s,et,ids,forChat){const L=ALL().map(x=>forChat?`- ${x.a}, ${x.o}`:`${x.id} | ${x.a}, ${x.o} | ${x.t}`).join('\n');
+  return `Tu es un correcteur exigeant du concours du CELSA (L3 Information-communication, parcours Marque). Une candidate teste un exemple sur un sujet. Évalue la qualité de l'exemple et de l'idée qu'il sert, la pertinence des auteurs et la limite. N'invente aucun fait : si une date, un nom ou un détail de l'exemple te paraît faux ou invérifiable, mets-le dans "doutes" au lieu de le corriger. Réponds en français, sans tirets longs.
+
+Sujet : ${s.t}
+Exemple : ${et}
+Idée que l'exemple doit servir : ${G.txt||'(vide)'}
+Auteurs choisis : ${ids.map(i=>byId(i).a+', '+byId(i).o).join(' ; ')||'aucun'}
+Limite proposée : ${G.lim||'(vide)'}
+
+${forChat?`Donne : une note indicative sur 20 et un verdict ; deux ou trois points forts ; deux ou trois points à améliorer ; jusqu'à trois auteurs de cette liste qui éclairent vraiment l'exemple, avec la raison ; une reformulation prête pour une copie (fait en une phrase datée, analyse en deux phrases maximum, limite en une phrase) ; les faits à vérifier.
+
+Auteurs disponibles :
+${L}`:`Auteurs disponibles (id | auteur, ouvrage | thèse) :
+${L}
+
+Réponds uniquement en JSON : {"note": nombre de 0 à 20, "verdict": "solide" ou "à retravailler" ou "hors sujet", "forts": [2 ou 3 phrases courtes], "faibles": [2 ou 3 phrases courtes], "auteurs": [{"id": id pris dans la liste, "pourquoi": une phrase}] (3 au plus, ceux qui éclairent vraiment l'exemple, choisis ou non par la candidate), "ajouter": true si l'exemple est assez solide pour sa banque d'exemples (note de 12 ou plus et faits plausibles), "reformulation": {"titre": nom court de l'exemple, "annee": année ou "", "fait": le fait en une phrase datée, "analyse": l'idée en deux phrases maximum, "limite": une phrase}, "doutes": [faits à vérifier]}`}`}
+function bindEv(s,et,ids){const b=$('#evb')||$('#evr');if(!b)return;
+  b.onclick=async()=>{if(!HASCL()){const pr=evPrompt(s,et,ids,true);try{navigator.clipboard.writeText(pr)}catch(x){}window.open('https://claude.ai/new?q='+encodeURIComponent(pr),'_blank','noopener');toast('Demande copiée : colle-la dans Claude si elle n\'apparaît pas');return}
+    G.evBusy=true;G.evErr='';exFeed();
+    try{const smp=await window.claude.use('sample');if(!smp)throw{message:'Claude n\'est pas disponible dans cette vue.'};
+      const v=await smp.json(evPrompt(s,et,ids,false),{modelTier:'default'});
+      if(!v||typeof v.note!=='number')throw{message:'Réponse illisible, réessaie.'};
+      v.auteurs=(v.auteurs||[]).filter(a=>byId(a.id));G.ev=v;G.prop=null;G.sugOpen=true}
+    catch(x){G.evErr=x&&x.code==='rate_limited'?'Trop de demandes d\'affilée : réessaie dans un moment.':x&&x.code==='not_granted'?'Tu n\'as pas autorisé le jeu à demander à Claude.':(x&&x.message)||'Évaluation impossible pour le moment.'}
+    G.evBusy=false;exFeed()};
+}
 // ---------- proposer d'ajouter un exemple réussi à la banque ----------
 const cap=t=>{t=String(t||'').trim().replace(/^(limite|analyse|id[ée]e|fait)\s*:\s*/i,'').replace(/^(il faut |cela permet de |ça permet de )?(d[ée]montrer|montrer|prouver|expliquer)\s+(que|qu')\s*/i,'').replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/ ?([:;!?])(?=\S|$)/g,' $1').replace(/\s+([:;!?])/g,' $1');if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return /[.!?…»"]$/.test(t)?t:t+'.'};
 const shortT=f=>{const a=String(f).split(/[,:;(]/)[0].trim();return a.length>4&&a.length<70?a:String(f).slice(0,60).trim()};
-function propBox(et,s,ids){const e0=S.mex.find(x=>x.id===G.eid)||{};const P=G.prop=G.prop||{t:e0.t||shortT(et),y:e0.y||(yOf(et)||''),f:cap(e0.f||et),an:cap(G.txt),lim:cap(G.lim)};
+function propBox(et,s,ids){const e0=S.mex.find(x=>x.id===G.eid)||{};const R=(G.ev&&G.ev.reformulation)||{};const P=G.prop=G.prop||{t:R.titre||e0.t||shortT(et),y:R.annee||e0.y||(yOf(et)||''),f:cap(R.fait||e0.f||et),an:cap(R.analyse||G.txt),lim:cap(R.limite||G.lim)};
   return `<div class="box" style="background:var(--lime);border:2px solid var(--navy)"><b>Bonne idée : l'ajouter à ta banque d'exemples ?</b>
-  <p style="font-size:14px">Ton auto-évaluation est d'au moins 3/4.${ids.length?'':' Pense à ajouter un auteur au-dessus : sans auteur, l\'exemple ne ressortira pas avec les filtres de la banque.'} J'ai remis ton texte au propre (majuscules, ponctuation, structure) : relis et corrige avant d'ajouter. Pour une vraie reformulation, utilise « Faire reformuler par Claude », puis colle le résultat dans les champs.</p>
+  <p style="font-size:14px">${G.ev?'Claude juge l\'exemple solide et a proposé une reformulation : relis-la, corrige si besoin, puis ajoute.':'Relis et corrige avant d\'ajouter.'}${ids.length?'':' Pense à ajouter un auteur au-dessus : sans auteur, l\'exemple ne ressortira pas avec les filtres de la banque.'}</p>
   <div class="two"><label class="fld">Nom court de l'exemple<input id="pt" value="${esc(P.t)}"></label><label class="fld">Année<input id="py" inputmode="numeric" value="${esc(String(P.y||''))}"></label></div>
   <label class="fld">Le fait<textarea id="pf" class="ta" rows="2">${esc(P.f)}</textarea></label>
   <label class="fld">Analyse (l'idée que l'exemple sert)<textarea id="pn" class="ta" rows="3">${esc(P.an)}</textarea></label>
   <label class="fld">Limite<textarea id="pl" class="ta" rows="2">${esc(P.lim)}</textarea></label>
   <p style="font-size:14px;margin:0 0 10px">Auteurs liés : ${ids.length?ids.map(i=>esc(byId(i).a)).join(', '):'aucun'} · Sujet : ${esc(s.t.length>80?s.t.slice(0,78)+'…':s.t)}</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="pa"${G.added?' disabled':''}>${G.added?'Ajouté à ta banque':'Ajouter à ma banque d\'exemples'}</button><button class="pill ghost" id="pc">Faire reformuler par Claude</button></div></div>`}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="pa"${G.added?' disabled':''}>${G.added?'Ajouté à ta banque':'Ajouter à ma banque d\'exemples'}</button>${G.ev?'':'<button class="pill ghost" id="pc">Faire reformuler par Claude</button>'}</div></div>`}
 function bindProp(et,s,ids){const rd=()=>{G.prop={t:$('#pt').value,y:$('#py').value,f:$('#pf').value,an:$('#pn').value,lim:$('#pl').value}};
   ['#pt','#py','#pf','#pn','#pl'].forEach(q=>$(q).oninput=rd);
   $('#pa').onclick=()=>{rd();const P=G.prop;if(!P.f.trim()){toast('Le fait est vide');return}
     const ent={t:P.t.trim()||shortT(P.f),y:String(P.y).trim(),f:cap(P.f),an:cap(P.an),lim:cap(P.lim),au:ids,sid:s.id};
     const old=S.mex.find(x=>x.id===G.eid);if(old)Object.assign(old,ent);else{const n=Object.assign({id:'e'+Date.now()},ent);S.mex.push(n);G.eid=n.id}
     G.added=true;if(!G.saved&&$('#sv'))$('#sv').click();save();toast('Ajouté à ta banque d\'exemples');exFeed()};
-  $('#pc').onclick=()=>{rd();const P=G.prop;const pr=`Je prépare le concours du CELSA (L3, parcours Marque). Reformule correctement cet exemple pour une copie, sans inventer de faits : si une date ou un détail te paraît faux ou incertain, signale-le au lieu de le corriger au hasard.\n\nSujet : ${s.t}\nExemple : ${P.f}\nIdée que l'exemple sert : ${P.an}\nAuteurs mobilisés : ${ids.map(i=>byId(i).a+', '+byId(i).o).join(' ; ')}\nLimite : ${P.lim||'(à proposer)'}\n\nRends : 1) le fait en une phrase datée, 2) l'analyse en deux phrases maximum, 3) la limite en une phrase. Pas de tirets longs, pas de gras.`;
+  if($('#pc'))$('#pc').onclick=()=>{rd();const P=G.prop;const pr=`Je prépare le concours du CELSA (L3, parcours Marque). Reformule correctement cet exemple pour une copie, sans inventer de faits : si une date ou un détail te paraît faux ou incertain, signale-le au lieu de le corriger au hasard.\n\nSujet : ${s.t}\nExemple : ${P.f}\nIdée que l'exemple sert : ${P.an}\nAuteurs mobilisés : ${ids.map(i=>byId(i).a+', '+byId(i).o).join(' ; ')}\nLimite : ${P.lim||'(à proposer)'}\n\nRends : 1) le fait en une phrase datée, 2) l'analyse en deux phrases maximum, 3) la limite en une phrase. Pas de tirets longs, pas de gras.`;
     try{navigator.clipboard.writeText(pr)}catch(x){}window.open('https://claude.ai/new?q='+encodeURIComponent(pr),'_blank','noopener');toast('Demande copiée : colle-la dans Claude si elle n\'apparaît pas')};
 }
 function exFeed(){
@@ -739,27 +784,33 @@ function exFeed(){
   const ids=G.au.filter(a=>a.id).map(a=>a.id),free=G.au.filter(a=>!a.id).map(a=>a.v);
   const near=s.n?ALL().filter(x=>(x.n||[]).includes(s.n)&&!ids.includes(x.id)).sort((a,b)=>a.pr-b.pr).slice(0,6):[];
   const cited=s.au.map(byId).filter(Boolean);
-  const good=scN>=3&&G.txt.trim().length>=40;
+  const good=G.ev?!!G.ev.ajouter:(!HASCL()&&G.txt.trim().length>=20)||scN>=3;
   const CR=["L'exemple est précis : qui, quoi, quand.","Ma phrase dit une idée sur le sujet, elle ne décrit pas seulement l'exemple.","Chaque auteur choisi éclaire vraiment l'exemple (vérifie sa thèse ci-dessous).","J'ai donné une limite ou un contre-exemple."];
   app.innerHTML=panel(top(1,'Exemples · retour')+`<div class="case"><span class="tag">${esc(s.src)}</span><p>${esc(s.t)}</p></div>
   <div class="lab">Ta réponse</div><div class="box" style="background:var(--lime)"><b>${esc(et)}</b><p>${esc(G.txt)}</p>${G.lim.trim()?`<p><i>Limite : ${esc(G.lim.trim().replace(/^limite\s*:\s*/i,''))}</i></p>`:''}</div>
+  ${evBox(s,et,ids)}
   <div class="lab">Les auteurs que tu as choisis</div>
   ${ids.length||free.length?`<div class="opts">${ids.map(byId).map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span> (${esc(d1(x))})${s.n&&(x.n||[]).includes(s.n)?' · déjà rangé dans cette notion':''}</small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}${free.map(v=>`<div class="opt" style="cursor:default"><span><b>${esc(v)}</b><small>Pas dans la banque : vérifie l'orthographe ou ajoute la fiche.</small></span></div>`).join('')}</div>
   <p style="font-size:14px;color:var(--soft)">Relis chaque thèse : ton exemple l'illustre-t-il vraiment, ou seulement le thème ?</p>`:'<p style="color:var(--ko);font-weight:600">Aucun auteur : au CELSA, un exemple sans référence reste une illustration. Ajoute-en un ici :</p>'}
   ${G.au.length<3&&!G.saved?`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><input id="fai" list="dlf" autocomplete="off" class="search" style="flex:1;min-width:220px;margin:0" placeholder="Ajouter un auteur (nom ou ouvrage)"><datalist id="dlf">${ALL().map(x=>`<option value="${esc(exLabel(x))}">`).join('')}</datalist><button class="pill ghost" id="faa" style="min-height:44px">Ajouter l'auteur</button></div>`:''}
+  ${G.au.length<3&&!G.saved?sugBox(s,et,ids):''}
   ${cited.length?`<div class="lab">Auteur du texte donné avec le sujet</div><div class="opts">${cited.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small>${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
   ${near.length?`<div class="lab">Autres pistes rangées dans la notion « ${esc(N[s.n])} »</div><div class="opts">${near.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span></small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
-  <div class="lab">Auto-évaluation</div><div class="opts">${CR.map((c,i)=>`<button class="opt${G.chk[i]?' ok':''}" data-c="${i}"><span class="bx">${G.chk[i]?'&#10003;':''}</span><span>${esc(c)}</span></button>`).join('')}</div>
-  ${good?propBox(et,s,ids):`<div class="box" style="background:var(--card);border:2px dashed var(--hair)"><b>Ajouter cet exemple à ta banque</b><p style="font-size:14px">Pour pouvoir l'ajouter, il manque : ${[scN<3?'cocher au moins 3 des 4 critères d\'auto-évaluation juste au-dessus':'',G.txt.trim().length>=40?'':'une idée d\'au moins une phrase'].filter(Boolean).join(' ; ')}.</p></div>`}
-  <div class="foot"><button class="pill" id="sv"${G.saved?' disabled':''}>${G.saved?'Enregistré':`Enregistrer (${G.chk.reduce((a,b)=>a+b,0)}/4)`}</button><button class="pill ghost" id="ag">Nouveau test</button><button class="pill ghost" id="eh">Mes exemples</button></div>`);
+  <details style="margin:14px 0"${G.ev?'':' '}><summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Auto-évaluation (facultatif)</summary><div class="opts">${CR.map((c,i)=>`<button class="opt${G.chk[i]?' ok':''}" data-c="${i}"><span class="bx">${G.chk[i]?'&#10003;':''}</span><span>${esc(c)}</span></button>`).join('')}</div></details>
+  ${good?propBox(et,s,ids):G.ev?`<div class="box" style="background:var(--card);border:2px dashed var(--hair)"><b>Pas encore prêt pour ta banque</b><p style="font-size:14px">Retravaille l'idée avec les remarques de l'évaluation, puis refais le test. <button id="force" style="border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;min-height:0">L'ajouter quand même</button></p></div>`:`<div class="box" style="background:var(--card);border:2px dashed var(--hair)"><b>Ajouter cet exemple à ta banque</b><p style="font-size:14px">Fais d'abord évaluer ton idée par Claude ci-dessus. Il manque : ${['l\'évaluation'].filter(Boolean).join(' ; ')}.</p></div>`}
+  <div class="foot"><button class="pill" id="sv"${G.saved?' disabled':''}>${G.saved?'Enregistré':G.ev?`Enregistrer (${G.ev.note}/20)`:'Enregistrer le test'}</button><button class="pill ghost" id="ag">Nouveau test</button><button class="pill ghost" id="eh">Mes exemples</button></div>`);
   bindBack();
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(G.saved)return;G.chk[+b.dataset.c]^=1;exFeed()});
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>nav(()=>fiche(b.dataset.f)));
-  $('#sv').onclick=()=>{const sc=G.chk.reduce((a,b)=>a+b,0);S.mtest.push({tk:G.tk,d:new Date().toLocaleDateString('fr-FR'),sid:s.id,st:s.t,eid:G.eid,et,txt:G.txt,au:G.au,lim:G.lim,sc});S.mtest=S.mtest.slice(-200);
+  $('#sv').onclick=()=>{const sc=G.ev?Math.round(G.ev.note/5):G.chk.reduce((a,b)=>a+b,0);S.mtest.push({tk:G.tk,d:new Date().toLocaleDateString('fr-FR'),sid:s.id,st:s.t,eid:G.eid,et,txt:G.txt,au:G.au,lim:G.lim,sc});S.mtest=S.mtest.slice(-200);
     if(sc>=3)ids.forEach(id=>skill(byId(id),'ap',true));save();G.saved=true;toast('Test enregistré');if(sc===4)confetti();exFeed()};
   $('#ag').onclick=()=>{G={sid:shuf(allSuj().filter(x=>x.id!==s.id))[0].id,eid:'',free:'',keep:true,txt:'',au:[],lim:''};nav(exTest)};
   $('#eh').onclick=()=>nav(exHome);
   if(good&&$('#pa'))bindProp(et,s,ids);
+  bindEv(s,et,ids);
+  {const fo=$('#force');if(fo)fo.onclick=()=>{G.ev.ajouter=true;exFeed()}}
+  app.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const id=b.dataset.sa;if(G.au.length<3&&!G.au.some(a=>a.id===id))G.au.push({id});const h=H[H.length-2];if(h&&h.g)h.g.au=G.au.slice();exFeed()});
+  {const sg=$('#sugb');if(sg)sg.onclick=()=>{G.sugOpen=true;exFeed()}}
   {const f=$('#faa');if(f){const go=()=>{const v=$('#fai').value.trim();if(!v)return;const id=findAuthor(v);if(!G.au.some(a=>id?a.id===id:a.v===v))G.au.push(id?{id}:{v});const h=H[H.length-2];if(h&&h.g)h.g.au=G.au.slice();exFeed()};f.onclick=go;$('#fai').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();go()}}}}
 }
 
