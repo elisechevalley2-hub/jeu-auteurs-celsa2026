@@ -708,14 +708,38 @@ function exTest(){
   $('#aa').onclick=add;$('#ai').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();add()}};
   app.querySelectorAll('[data-ra]').forEach(b=>b.onclick=()=>{keep();G.au.splice(+b.dataset.ra,1);exTest()});
   $('#val').onclick=()=>{keep();if(!G.eid&&!G.free.trim()){toast('Choisis ou tape un exemple');return}if(!G.txt.trim()){toast('Écris l\'idée que sert l\'exemple');return}
-    if(!G.eid&&G.keep){const e={id:'e'+Date.now(),t:G.free.trim(),y:'',f:''};S.mex.push(e);G.eid=e.id;save()}G.chk=[0,0,0,0];G.saved=false;G.tk='t'+Date.now();nav(exFeed)};
+    if(!G.eid&&G.keep){const e={id:'e'+Date.now(),t:shortT(G.free.trim()),y:String(yOf(G.free)||''),f:G.free.trim()};S.mex.push(e);G.eid=e.id;save()}G.chk=[0,0,0,0];G.saved=false;G.prop=null;G.added=false;G.tk='t'+Date.now();nav(exFeed)};
+}
+
+// ---------- proposer d'ajouter un exemple réussi à la banque ----------
+const cap=t=>{t=String(t||'').trim().replace(/^(il faut |cela permet de |ça permet de )?(d[ée]montrer|montrer|prouver|expliquer)\s+(que|qu')\s*/i,'').replace(/\s+/g,' ').replace(/\s+([,.])/g,'$1').replace(/ ?([:;!?])(?=\S|$)/g,' $1').replace(/\s+([:;!?])/g,' $1');if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return /[.!?…»"]$/.test(t)?t:t+'.'};
+const shortT=f=>{const a=String(f).split(/[,:;(]/)[0].trim();return a.length>4&&a.length<70?a:String(f).slice(0,60).trim()};
+function propBox(et,s,ids){const e0=S.mex.find(x=>x.id===G.eid)||{};const P=G.prop=G.prop||{t:e0.t||shortT(et),y:e0.y||(yOf(et)||''),f:cap(e0.f||et),an:cap(G.txt),lim:cap(G.lim)};
+  return `<div class="box" style="background:var(--lime);border:2px solid var(--navy)"><b>Bonne idée : l'ajouter à ta banque d'exemples ?</b>
+  <p style="font-size:14px">Ton auto-évaluation est d'au moins 3/4 et tu as relié l'exemple à un auteur de la banque. J'ai remis ton texte au propre (majuscules, ponctuation, structure) : relis et corrige avant d'ajouter. Pour une vraie reformulation, utilise « Faire reformuler par Claude », puis colle le résultat dans les champs.</p>
+  <div class="two"><label class="fld">Nom court de l'exemple<input id="pt" value="${esc(P.t)}"></label><label class="fld">Année<input id="py" inputmode="numeric" value="${esc(String(P.y||''))}"></label></div>
+  <label class="fld">Le fait<textarea id="pf" class="ta" rows="2">${esc(P.f)}</textarea></label>
+  <label class="fld">Analyse (l'idée que l'exemple sert)<textarea id="pn" class="ta" rows="3">${esc(P.an)}</textarea></label>
+  <label class="fld">Limite<textarea id="pl" class="ta" rows="2">${esc(P.lim)}</textarea></label>
+  <p style="font-size:14px;margin:0 0 10px">Auteurs liés : ${ids.map(i=>esc(byId(i).a)).join(', ')} · Sujet : ${esc(s.t.length>80?s.t.slice(0,78)+'…':s.t)}</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill" id="pa"${G.added?' disabled':''}>${G.added?'Ajouté à ta banque':'Ajouter à ma banque d\'exemples'}</button><button class="pill ghost" id="pc">Faire reformuler par Claude</button></div></div>`}
+function bindProp(et,s,ids){const rd=()=>{G.prop={t:$('#pt').value,y:$('#py').value,f:$('#pf').value,an:$('#pn').value,lim:$('#pl').value}};
+  ['#pt','#py','#pf','#pn','#pl'].forEach(q=>$(q).oninput=rd);
+  $('#pa').onclick=()=>{rd();const P=G.prop;if(!P.f.trim()){toast('Le fait est vide');return}
+    const ent={t:P.t.trim()||shortT(P.f),y:String(P.y).trim(),f:cap(P.f),an:cap(P.an),lim:cap(P.lim),au:ids,sid:s.id};
+    const old=S.mex.find(x=>x.id===G.eid);if(old)Object.assign(old,ent);else{const n=Object.assign({id:'e'+Date.now()},ent);S.mex.push(n);G.eid=n.id}
+    G.added=true;save();toast('Ajouté à ta banque d\'exemples');exFeed()};
+  $('#pc').onclick=()=>{rd();const P=G.prop;const pr=`Je prépare le concours du CELSA (L3, parcours Marque). Reformule correctement cet exemple pour une copie, sans inventer de faits : si une date ou un détail te paraît faux ou incertain, signale-le au lieu de le corriger au hasard.\n\nSujet : ${s.t}\nExemple : ${P.f}\nIdée que l'exemple sert : ${P.an}\nAuteurs mobilisés : ${ids.map(i=>byId(i).a+', '+byId(i).o).join(' ; ')}\nLimite : ${P.lim||'(à proposer)'}\n\nRends : 1) le fait en une phrase datée, 2) l'analyse en deux phrases maximum, 3) la limite en une phrase. Pas de tirets longs, pas de gras.`;
+    try{navigator.clipboard.writeText(pr)}catch(x){}window.open('https://claude.ai/new?q='+encodeURIComponent(pr),'_blank','noopener');toast('Demande copiée : colle-la dans Claude si elle n\'apparaît pas')};
 }
 function exFeed(){
   if(S.mtest.some(t=>t.tk===G.tk))G.saved=true;
+  const scN=G.chk.reduce((a,b)=>a+b,0);
   const s=sujBy(G.sid)||allSuj()[0],e=S.mex.find(x=>x.id===G.eid),et=e?e.t:G.free.trim();
   const ids=G.au.filter(a=>a.id).map(a=>a.id),free=G.au.filter(a=>!a.id).map(a=>a.v);
   const near=s.n?ALL().filter(x=>(x.n||[]).includes(s.n)&&!ids.includes(x.id)).sort((a,b)=>a.pr-b.pr).slice(0,6):[];
   const cited=s.au.map(byId).filter(Boolean);
+  const good=scN>=3&&G.au.some(a=>a.id)&&G.txt.trim().length>=40;
   const CR=["L'exemple est précis : qui, quoi, quand.","Ma phrase dit une idée sur le sujet, elle ne décrit pas seulement l'exemple.","Chaque auteur choisi éclaire vraiment l'exemple (vérifie sa thèse ci-dessous).","J'ai donné une limite ou un contre-exemple."];
   app.innerHTML=panel(top(1,'Exemples · retour')+`<div class="case"><span class="tag">${esc(s.src)}</span><p>${esc(s.t)}</p></div>
   <div class="lab">Ta réponse</div><div class="box" style="background:var(--lime)"><b>${esc(et)}</b><p>${esc(G.txt)}</p>${G.lim.trim()?`<p><i>Limite : ${esc(G.lim)}</i></p>`:''}</div>
@@ -725,6 +749,7 @@ function exFeed(){
   ${cited.length?`<div class="lab">Auteur du texte donné avec le sujet</div><div class="opts">${cited.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small>${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
   ${near.length?`<div class="lab">Autres pistes rangées dans la notion « ${esc(N[s.n])} »</div><div class="opts">${near.map(x=>`<button class="opt" data-f="${x.id}">${av(x)}<span><b>${esc(x.a)}</b><small><span class="u">${esc(x.o)}</span></small><small style="color:var(--ink)">${esc(x.t)}</small></span></button>`).join('')}</div>`:''}
   <div class="lab">Auto-évaluation</div><div class="opts">${CR.map((c,i)=>`<button class="opt${G.chk[i]?' ok':''}" data-c="${i}"><span class="bx">${G.chk[i]?'&#10003;':''}</span><span>${esc(c)}</span></button>`).join('')}</div>
+  ${G.saved&&good?propBox(et,s,ids):''}
   <div class="foot"><button class="pill" id="sv"${G.saved?' disabled':''}>${G.saved?'Enregistré':`Enregistrer (${G.chk.reduce((a,b)=>a+b,0)}/4)`}</button><button class="pill ghost" id="ag">Nouveau test</button><button class="pill ghost" id="eh">Mes exemples</button></div>`);
   bindBack();
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(G.saved)return;G.chk[+b.dataset.c]^=1;exFeed()});
@@ -733,6 +758,7 @@ function exFeed(){
     if(sc>=3)ids.forEach(id=>skill(byId(id),'ap',true));save();G.saved=true;toast('Test enregistré');if(sc===4)confetti();exFeed()};
   $('#ag').onclick=()=>{G={sid:shuf(allSuj().filter(x=>x.id!==s.id))[0].id,eid:'',free:'',keep:true,txt:'',au:[],lim:''};nav(exTest)};
   $('#eh').onclick=()=>nav(exHome);
+  if(G.saved&&good&&$('#pa'))bindProp(et,s,ids);
 }
 
 // ---------- PLANS TYPES ----------
@@ -802,9 +828,9 @@ function EXB(){const m=new Map();
     if(!t){out.push(x);return}
     x.l.forEach(k=>{if(!t.l.some(z=>z.fid===k.fid))t.l.push(k)});if(x.cas&&!t.cas){t.id=x.id;t.f=x.f;t.cas=true}else if(!t.cas&&x.f.length>t.f.length)t.f=x.f;if(!t.lim&&x.lim)t.lim=x.lim;x._s.forEach(w=>t._s.add(w))});
   m.clear();out.forEach(x=>m.set(x.id,x));
-  (S.mex||[]).forEach(e=>m.set('m_'+e.id,{id:'m_'+e.id,f:e.t+(e.f?' : '+e.f:''),y:+e.y||yOf(e.t+' '+e.f),mine:true,l:[],eid:e.id}));
+  (S.mex||[]).forEach(e=>m.set('m_'+e.id,{id:'m_'+e.id,f:e.f?(e.f.toLowerCase().includes(String(e.t).toLowerCase().slice(0,12))?e.f:e.t+' : '+e.f):e.t,y:+e.y||yOf(e.t+' '+(e.f||'')),mine:true,lim:e.lim||'',l:(e.au||[]).map(a=>({fid:a,an:e.an||''})),eid:e.id}));
   return [...m.values()]}
-function exIn(pool){const ids=new Set(pool.map(x=>x.id)),all=!theme&&!mode;return EXB().filter(x=>x.mine?all:x.l.some(k=>ids.has(k.fid))).sort((a,b)=>(b.y||0)-(a.y||0))}
+function exIn(pool){const ids=new Set(pool.map(x=>x.id)),all=!theme&&!mode;return EXB().filter(x=>x.mine&&!x.l.length?all:x.l.some(k=>ids.has(k.fid))).sort((a,b)=>(b.y||0)-(a.y||0))}
 function exPage(id){const x=EXB().find(z=>z.id===id);if(!x){back();return}
   const fs=x.l.map(k=>({k,y:byId(k.fid)})).filter(z=>z.y);
   const nn=[...new Set(fs.flatMap(z=>(z.y.n||[]).filter(k=>N[k]&&k!=='theories')))].map(k=>N[k]);
